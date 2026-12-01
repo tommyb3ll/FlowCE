@@ -1,0 +1,7 @@
+# selftest: pass
+== factor(-x^2+7x*y)   [ok, 4 steps, 0 ms]
+  Common factor in every term:  -x
+  Factor out the greatest common factor:  -x^2+7*x*y=(-x*(x-7*y))
+  Write it with the answer's signs:  -x*(x-7*y)=x*(7*y-x)
+  Check: multiply the factors:  x*(7*y-x)=(-x^2+7*x*y)
+   FlowCE answer: x*(7*y-x)

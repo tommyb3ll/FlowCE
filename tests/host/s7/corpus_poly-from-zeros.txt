@@ -1,0 +1,120 @@
+# Writing a polynomial in standard form from its zeros (Algebra 2 Standard 7, 7-1 to 7-3):
+# expand(product of factors) and pcoeff([zeros]). One problem per line; "# expect: steps" or
+# "# expect: nosteps" (a problem the engine must refuse). Checked by tools/hostgiac/polyzeroscheck.py.
+# ---- real zeros, two to five of them
+expand((x-3)*(x-5))  # expect: steps
+expand((x+2)(x-7))  # expect: steps
+expand((x-1)(x+1)(x-4))  # expect: steps
+expand((x+1)(x+2)(x+3)(x+4))  # expect: steps
+expand((x-1)(x-2)(x-3)(x-4)(x-5))  # expect: steps
+pcoeff([3,5])  # expect: steps
+pcoeff([-2,7])  # expect: steps
+pcoeff([1,2,3])  # expect: steps
+pcoeff([-1,0,4])  # expect: steps
+pcoeff([1,2,3,4,5])  # expect: steps
+# ---- repeated zeros, the zero 0
+expand((x-3)^2)  # expect: steps
+expand((x+4)^2(x-1))  # expect: steps
+expand((x-2)^3)  # expect: steps
+expand(x(x-1)(x+2))  # expect: steps
+expand(x^2(x-3))  # expect: steps
+pcoeff([0,0,3])  # expect: steps
+pcoeff([2,2,-5])  # expect: steps
+pcoeff([0])  # expect: nosteps
+# ---- fractions as zeros, factors with a leading number, a quadratic factor
+expand((2x-1)(x+3))  # expect: steps
+expand((3x-2)(2x+5))  # expect: steps
+expand((x-1/2)(x+1/3))  # expect: steps
+expand((x/2-1)(x+4))  # expect: steps
+expand((x+1)(x^2-x+1))  # expect: steps
+expand((x^2+1)(x^2-1))  # expect: steps
+pcoeff([1/2,-3])  # expect: steps
+pcoeff([1/2,1/3,-1/4])  # expect: steps
+# ---- complex conjugate pairs
+expand((x-(2+3i))(x-(2-3i)))  # expect: steps
+expand((x-(2-3i))(x-(2+3i)))  # expect: steps
+expand((x-(-1+2i))(x-(-1-2i)))  # expect: steps
+expand((x-1)(x-(2+3i))(x-(2-3i)))  # expect: steps
+expand((x-(2+3i))(x-1)(x-(2-3i)))  # expect: steps
+expand((x-1)(x+1)(x-(2+3i))(x-(2-3i)))  # expect: steps
+pcoeff([1,-1,2+3i,2-3i])  # expect: steps
+pcoeff([2+3i,2-3i])  # expect: steps
+pcoeff([1+i,1-i,2])  # expect: steps
+pcoeff([-2+5i,-2-5i,0])  # expect: steps
+pcoeff([1/2+i,1/2-i])  # expect: steps
+# ---- pure imaginary pairs
+expand((x-i)(x+i))  # expect: steps
+expand((x-3i)(x+3i))  # expect: steps
+expand((x+2i)(x-2i))  # expect: steps
+pcoeff([i,-i,5])  # expect: steps
+pcoeff([3i,-3i])  # expect: steps
+# ---- irrational pairs
+expand((x-(1+sqrt(2)))(x-(1-sqrt(2))))  # expect: steps
+expand((x-sqrt(5))(x+sqrt(5)))  # expect: steps
+expand((x-(2+sqrt(3)))(x-(2-sqrt(3)))(x+1))  # expect: steps
+pcoeff([1+sqrt(2),1-sqrt(2)])  # expect: steps
+pcoeff([sqrt(7),-sqrt(7),2])  # expect: steps
+pcoeff([-3+2sqrt(5),-3-2sqrt(5)])  # expect: steps
+pcoeff([1/2+sqrt(2),1/2-sqrt(2)])  # expect: steps
+# ---- two pairs at once
+pcoeff([1+2i,1-2i,3+i,3-i])  # expect: steps
+expand((x-(1+2i))(x-(1-2i))(x-(3+i))(x-(3-i)))  # expect: steps
+pcoeff([i,i,-i,-i])  # expect: steps
+pcoeff([sqrt(2),-sqrt(2),i,-i])  # expect: steps
+expand((x-(1+sqrt(2)))(x-(1-sqrt(2)))(x-(2+3i))(x-(2-3i)))  # expect: steps
+# ---- stretch factors: positive, negative, fractional
+expand(5(x-2)(x+1)(x-3))  # expect: steps
+expand(-2(x-1)(x+4))  # expect: steps
+expand(-(x-3)(x+3))  # expect: steps
+expand(1/2*(x-2)(x+4))  # expect: steps
+expand(-3/4*(x-4)(x+4))  # expect: steps
+expand(3(x-(2+3i))(x-(2-3i)))  # expect: steps
+expand(2*(x-1)(x+1)(x-(2+3i))(x-(2-3i)))  # expect: steps
+expand((x-1)(x+1)*3)  # expect: steps
+expand(2(x+1))  # expect: steps
+# ---- a zero without its conjugate
+pcoeff([2+3i,5])  # expect: steps
+pcoeff([2+3i])  # expect: steps
+pcoeff([1+sqrt(2),3])  # expect: steps
+pcoeff([2+3i,2-3i,1+sqrt(2)])  # expect: steps
+pcoeff([3i,1])  # expect: steps
+pcoeff([sqrt(2),4])  # expect: steps
+pcoeff([2+3i,2+3i,2-3i])  # expect: steps
+expand((x-(2+3i))(x-1))  # expect: steps
+expand((x-i)(x-2i))  # expect: steps
+expand((x-sqrt(2))(x-sqrt(3)))  # expect: steps
+# ---- (restore) the conjugate theorems: a zero without its conjugate is named, the zeros typed are used
+pcoeff([1,-1,2+3i])  # expect: steps
+pcoeff([2,1+sqrt(3)])  # expect: steps
+pcoeff([(1+sqrt(5))/2])  # expect: steps
+pcoeff([(1+sqrt(5))/2,3])  # expect: steps
+expand((x-2)(x-(1+sqrt(3))))  # expect: steps
+expand((x-(2+3i))(x+1))  # expect: steps
+pcoeff([1-sqrt(2),i])  # expect: steps
+expand((x-(1+sqrt(2)))(x-(2-sqrt(3))))  # expect: steps
+pcoeff([-1-2i,4])  # expect: steps
+pcoeff([1/2-i/2])  # expect: steps
+pcoeff([2-sqrt(7),2-sqrt(7)])  # expect: steps
+pcoeff([1+i*sqrt(2),0])  # expect: steps
+pcoeff([3i,1-sqrt(2),1+sqrt(2)])  # expect: steps
+pcoeff([-sqrt(3),i])  # expect: steps
+pcoeff([1+sqrt(2),1-sqrt(2),2+i])  # expect: steps
+pcoeff([2^(1/3),1])  # expect: steps
+pcoeff([sqrt(4),1])  # expect: steps
+# ---- the engine refuses these
+expand(x^2+2x+1)  # expect: nosteps
+expand((x+1)(x-1)+3)  # expect: nosteps
+expand(sin(x)(x+1))  # expect: nosteps
+expand((x+y)(x-y))  # expect: nosteps
+expand((x+1)/(x-1))  # expect: nosteps
+expand((x+1)^2+(x-1)^2)  # expect: nosteps
+expand(3x)  # expect: nosteps
+expand((x-1))  # expect: nosteps
+expand((x+1)^(1/2))  # expect: nosteps
+expand(2(1+3))  # expect: nosteps
+expand((2+i)(x-1))  # expect: nosteps
+expand((x+1)(x-1),x)  # expect: nosteps
+pcoeff([x,2])  # expect: nosteps
+pcoeff([ ])  # expect: nosteps
+expand(sqrt(2)(x+1))  # expect: nosteps
+expand(ln(x)(x+1))  # expect: nosteps

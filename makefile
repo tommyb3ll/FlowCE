@@ -12,7 +12,9 @@
 # STEPS=1 (step-by-step solutions instead of Python syntax: neither Python nor units)
 # TILOOK=1 (the TI-84 look: the interface drawn like the TI-84 Plus CE's own, with its fonts)
 # KHICAS=1 (with STEPS=0: KhiCAS's arrangement, menus, keys and applications, drawn in FlowCE's look)
+# OUTLINE=1 (default; CE toolchain v15 and newer): the link outlines repeated code (see LTOFLAGS); OUTLINE=0: 3.0's flags
 
+OUTLINE ?= 1
 APPLANG ?= en
 VARIANT ?= normal
 UNITS ?= 0
@@ -139,6 +141,13 @@ CXXFLAGS += -include src/toolchain_compat.h
 # (3.0: -10 at the link, as DeltaCE 2.2: about 29 KB less, no slower; the
 # nightly toolchain, whose clang 22 has not shown v15's miscompile, tools/dev/v15_biascheck.py)
 LTOFLAGS = $(CFLAGS) -Xclang -fmerge-functions -mllvm -z80-frame-bias-policy=auto -mllvm -inline-threshold=$(LTOINL)
+# OUTLINE=1: the LTO step also moves repeated instruction sequences, calls included, into shared
+# functions (-ir-outliner, -ir-sim-calls-by-name) and lets the frame bias apply to bigger frames
+# (-z80-frame-bias-auto-max-fixed-overflow): 3.0's own 0011 (FlowCE.b84) 105 KB smaller (2,813,767 B
+# -> 2,708,471 B), which the Algebra 2 steps need to fit; both miscompile checks pass
+ifeq ($(OUTLINE),1)
+LTOFLAGS += -mllvm -ir-outliner -mllvm -ir-sim-calls-by-name -mllvm -z80-frame-bias-auto-max-fixed-overflow=100000
+endif
 endif
 LTOINL ?= -10 # (tools/dev/packs_build.sh: -20 or -30 for a pack combination that does not fit at -10; the series pack alone: -20)
 # BARRETT=1: tommath's modular powers by Barrett's reduction only (src/tommath/bn_mp_exptmod.c: 7.6 KB less,

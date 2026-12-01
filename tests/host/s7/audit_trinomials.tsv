@@ -1,0 +1,596 @@
+a1_++	factor(x^2+18x+77)	steps	(x+7)(x+11)
+a1_++	factor(x^2+11x+18)	steps	(x+9)(x+2)
+a1_++	factor(x^2+16x+60)	steps	(x+6)(x+10)
+a1_++	factor(x^2+10x+9)	steps	(x+1)(x+9)
+a1_++	factor(x^2+5x+4)	steps	(x+4)(x+1)
+a1_++	factor(x^2+6x+8)	steps	(x+4)(x+2)
+a1_++	factor(x^2+22x+121)	steps	(x+11)(x+11)
+a1_++	factor(x^2+20x+100)	steps	(x+10)(x+10)
+a1_++	factor(x^2+8x+7)	steps	(x+7)(x+1)
+a1_++	factor(x^2+12x+27)	steps	(x+9)(x+3)
+a1_++	factor(x^2+12x+35)	steps	(x+5)(x+7)
+a1_++	factor(x^2+12x+20)	steps	(x+2)(x+10)
+a1_-+	factor(x^2-14x+45)	steps	(x-5)(x-9)
+a1_-+	factor(x^2-14x+33)	steps	(x-11)(x-3)
+a1_-+	factor(x^2-12x+20)	steps	(x-2)(x-10)
+a1_-+	factor(x^2-21x+110)	steps	(x-10)(x-11)
+a1_-+	factor(x^2-10x+24)	steps	(x-4)(x-6)
+a1_-+	factor(x^2-11x+18)	steps	(x-2)(x-9)
+a1_-+	factor(x^2-14x+24)	steps	(x-12)(x-2)
+a1_-+	factor(x^2-11x+10)	steps	(x-10)(x-1)
+a1_-+	factor(x^2-14x+40)	steps	(x-10)(x-4)
+a1_-+	factor(x^2-14x+48)	steps	(x-6)(x-8)
+a1_-+	factor(x^2-18x+80)	steps	(x-10)(x-8)
+a1_-+	factor(x^2-11x+30)	steps	(x-6)(x-5)
+a1_+-	factor(x^2+8x-48)	steps	(x+12)(x-4)
+a1_+-	factor(x^2+8x-20)	steps	(x+10)(x-2)
+a1_+-	factor(x^2+4x-45)	steps	(x+9)(x-5)
+a1_+-	factor(x^2+2x-48)	steps	(x+8)(x-6)
+a1_+-	factor(x^2+4x-96)	steps	(x+12)(x-8)
+a1_+-	factor(x^2+5x-50)	steps	(x+10)(x-5)
+a1_+-	factor(x^2+2x-63)	steps	(x+9)(x-7)
+a1_+-	factor(x^2+3x-18)	steps	(x+6)(x-3)
+a1_+-	factor(x^2+5x-24)	steps	(x+8)(x-3)
+a1_+-	factor(x^2+6x-7)	steps	(x+7)(x-1)
+a1_+-	factor(x^2+9x-22)	steps	(x+11)(x-2)
+a1_+-	factor(x^2+x-90)	steps	(x+10)(x-9)
+a1_--	factor(x^2-6x-72)	steps	(x-12)(x+6)
+a1_--	factor(x^2-2x-80)	steps	(x-10)(x+8)
+a1_--	factor(x^2-3x-40)	steps	(x-8)(x+5)
+a1_--	factor(x^2-x-132)	steps	(x-12)(x+11)
+a1_--	factor(x^2-x-2)	steps	(x-2)(x+1)
+a1_--	factor(x^2-6x-55)	steps	(x-11)(x+5)
+a1_--	factor(x^2-x-110)	steps	(x-11)(x+10)
+a1_--	factor(x^2-5x-66)	steps	(x-11)(x+6)
+a1_--	factor(x^2-7x-8)	steps	(x-8)(x+1)
+a1_--	factor(x^2-3x-18)	steps	(x-6)(x+3)
+a1_--	factor(x^2-8x-20)	steps	(x-10)(x+2)
+a1_--	factor(x^2-x-20)	steps	(x-5)(x+4)
+a1_largec	factor(x^2-32x-144)	steps	(x+4)(x-36)
+a1_largec	factor(x^2+64x+540)	steps	(x+10)(x+54)
+a1_largec	factor(x^2-35x+96)	steps	(x-3)(x-32)
+a1_largec	factor(x^2-19x-840)	steps	(x+21)(x-40)
+a1_largec	factor(x^2-67x-600)	steps	(x+8)(x-75)
+a1_largec	factor(x^2-71x+504)	steps	(x-8)(x-63)
+a1_largec	factor(x^2-74x+144)	steps	(x-2)(x-72)
+a1_largec	factor(x^2-40x+144)	steps	(x-4)(x-36)
+a1_largec	factor(x^2-49x+360)	steps	(x-9)(x-40)
+a1_largec	factor(x^2+41x+180)	steps	(x+5)(x+36)
+a1_largec	factor(x^2-7x-144)	steps	(x+9)(x-16)
+a1_largec	factor(x^2-44x+288)	steps	(x-8)(x-36)
+a1_largec	factor(x^2+62x+600)	steps	(x+12)(x+50)
+a1_largec	factor(x^2-7x-120)	steps	(x+8)(x-15)
+a1_primec	factor(x^2+18x+17)	steps	(x+1)(x+17)
+a1_primec	factor(x^2+20x+19)	steps	(x+1)(x+19)
+a1_primec	factor(x^2-8x+7)	steps	(x-1)(x-7)
+a1_primec	factor(x^2+14x+13)	steps	(x+1)(x+13)
+a1_primec	factor(x^2-30x-31)	steps	(x+1)(x-31)
+a1_primec	factor(x^2+28x-29)	steps	(x-1)(x+29)
+a1_primec	factor(x^2+2x-3)	steps	(x-1)(x+3)
+a1_primec	factor(x^2+18x-19)	steps	(x-1)(x+19)
+a1_primec	factor(x^2-12x+11)	steps	(x-1)(x-11)
+a1_primec	factor(x^2-2x-3)	steps	(x+1)(x-3)
+a1_primec	factor(x^2-36x-37)	steps	(x+1)(x-37)
+a1_primec	factor(x^2-24x+23)	steps	(x-1)(x-23)
+ac_prime_++	factor(5x^2+49x+36)	steps	(1x+9)(5x+4)
+ac_prime_++	factor(3x^2+31x+36)	steps	(3x+4)(1x+9)
+ac_prime_++	factor(5x^2+13x+8)	steps	(1x+1)(5x+8)
+ac_prime_++	factor(3x^2+26x+48)	steps	(3x+8)(1x+6)
+ac_prime_++	factor(3x^2+16x+16)	steps	(1x+4)(3x+4)
+ac_prime_++	factor(3x^2+19x+6)	steps	(3x+1)(1x+6)
+ac_prime_++	factor(5x^2+42x+49)	steps	(1x+7)(5x+7)
+ac_prime_-+	factor(2x^2-11x+14)	steps	(1x-2)(2x-7)
+ac_prime_-+	factor(3x^2-20x+25)	steps	(1x-5)(3x-5)
+ac_prime_-+	factor(5x^2-24x+27)	steps	(5x-9)(1x-3)
+ac_prime_-+	factor(5x^2-54x+81)	steps	(5x-9)(1x-9)
+ac_prime_-+	factor(3x^2-25x+8)	steps	(1x-8)(3x-1)
+ac_prime_-+	factor(5x^2-22x+8)	steps	(5x-2)(1x-4)
+ac_prime_-+	factor(5x^2-19x+18)	steps	(1x-2)(5x-9)
+ac_prime_mixed	factor(7x^2-54x-81)	steps	(1x-9)(7x+9)
+ac_prime_mixed	factor(5x^2-18x-8)	steps	(1x-4)(5x+2)
+ac_prime_mixed	factor(5x^2-18x+9)	steps	(1x-3)(5x-3)
+ac_prime_mixed	factor(3x^2-17x-28)	steps	(3x+4)(1x-7)
+ac_prime_mixed	factor(5x^2+26x-24)	steps	(5x-4)(1x+6)
+ac_prime_mixed	factor(5x^2-22x-48)	steps	(1x-6)(5x+8)
+ac_prime_mixed	factor(7x^2+54x-81)	steps	(7x-9)(1x+9)
+ac_prime_mixed	factor(2x^2-x-10)	steps	(1x+2)(2x-5)
+ac_prime_mixed	factor(2x^2+3x-35)	steps	(1x+5)(2x-7)
+ac_prime_mixed	factor(7x^2-57x-54)	steps	(1x-9)(7x+6)
+ac_prime_mixed	factor(5x^2+34x-48)	steps	(1x+8)(5x-6)
+ac_prime_mixed	factor(5x^2+7x+2)	steps	(1x+1)(5x+2)
+ac_prime_mixed	factor(3x^2-7x-40)	steps	(3x+8)(1x-5)
+ac_prime_mixed	factor(2x^2+3x+1)	steps	(2x+1)(1x+1)
+ac_comp_++	factor(12x^2+41x+15)	steps	(12x+5)(1x+3)
+ac_comp_++	factor(4x^2+23x+28)	steps	(4x+7)(1x+4)
+ac_comp_++	factor(4x^2+16x+15)	steps	(2x+3)(2x+5)
+ac_comp_++	factor(4x^2+35x+49)	steps	(1x+7)(4x+7)
+ac_comp_++	factor(12x^2+103x+56)	steps	(12x+7)(1x+8)
+ac_comp_++	factor(8x^2+22x+9)	steps	(2x+1)(4x+9)
+ac_comp_++	factor(10x^2+41x+4)	steps	(1x+4)(10x+1)
+ac_comp_-+	factor(4x^2-12x+5)	steps	(2x-1)(2x-5)
+ac_comp_-+	factor(8x^2-69x+40)	steps	(1x-8)(8x-5)
+ac_comp_-+	factor(9x^2-27x+14)	steps	(3x-7)(3x-2)
+ac_comp_-+	factor(9x^2-65x+14)	steps	(1x-7)(9x-2)
+ac_comp_-+	factor(4x^2-35x+24)	steps	(4x-3)(1x-8)
+ac_comp_-+	factor(8x^2-30x+25)	steps	(4x-5)(2x-5)
+ac_comp_-+	factor(10x^2-19x+7)	steps	(2x-1)(5x-7)
+ac_comp_mixed	factor(9x^2-18x+5)	steps	(3x-5)(3x-1)
+ac_comp_mixed	factor(9x^2-42x+49)	steps	(3x-7)(3x-7)
+ac_comp_mixed	factor(16x^2+145x+9)	steps	(1x+9)(16x+1)
+ac_comp_mixed	factor(9x^2-28x+3)	steps	(9x-1)(1x-3)
+ac_comp_mixed	factor(15x^2+7x-4)	steps	(5x+4)(3x-1)
+ac_comp_mixed	factor(9x^2-62x-7)	steps	(1x-7)(9x+1)
+ac_comp_mixed	factor(9x^2+36x+35)	steps	(3x+7)(3x+5)
+ac_comp_mixed	factor(15x^2-17x+4)	steps	(5x-4)(3x-1)
+ac_comp_mixed	factor(15x^2+16x-7)	steps	(5x+7)(3x-1)
+ac_comp_mixed	factor(9x^2+3x-20)	steps	(3x-4)(3x+5)
+ac_comp_mixed	factor(16x^2-125x-24)	steps	(16x+3)(1x-8)
+ac_comp_mixed	factor(4x^2+x-3)	steps	(4x-3)(1x+1)
+ac_comp_mixed	factor(8x^2+13x+5)	steps	(1x+1)(8x+5)
+ac_comp_mixed	factor(16x^2+119x+49)	steps	(1x+7)(16x+7)
+ac_comp_mixed	factor(15x^2+119x-8)	steps	(1x+8)(15x-1)
+ac_comp_mixed	factor(9x^2-56x+12)	steps	(9x-2)(1x-6)
+a_neg_-1	factor(-x^2+9x-8)	steps	-(...)
+a_neg_-1	factor(-x^2+10x-9)	steps	-(...)
+a_neg_-1	factor(-x^2+11x-18)	steps	-(...)
+a_neg_-1	factor(-x^2-11x-30)	steps	-(...)
+a_neg_-1	factor(-x^2-3x+4)	steps	-(...)
+a_neg_-1	factor(-x^2-x+30)	steps	-(...)
+a_neg_-1	factor(-x^2+14x-45)	steps	-(...)
+a_neg_-1	factor(-x^2-2x-1)	steps	-(...)
+a_neg_-1	factor(-x^2+5x+14)	steps	-(...)
+a_neg_-1	factor(-x^2+x+12)	steps	-(...)
+a_neg_-1	factor(-x^2+3x+28)	steps	-(...)
+a_neg_-1	factor(-x^2-14x-48)	steps	-(...)
+a_neg_-a	factor(-5x^2-44x+9)	steps	-(...)
+a_neg_-a	factor(-5x^2+16x+45)	steps	-(...)
+a_neg_-a	factor(-5x^2+11x-2)	steps	-(...)
+a_neg_-a	factor(-8x^2+67x-24)	steps	-(...)
+a_neg_-a	factor(-5x^2-24x+5)	steps	-(...)
+a_neg_-a	factor(-5x^2+18x+8)	steps	-(...)
+a_neg_-a	factor(-3x^2+7x+20)	steps	-(...)
+a_neg_-a	factor(-4x^2-7x+15)	steps	-(...)
+a_neg_-a	factor(-3x^2+13x+10)	steps	-(...)
+a_neg_-a	factor(-9x^2+39x-40)	steps	-(...)
+a_neg_-a	factor(-10x^2+47x-28)	steps	-(...)
+a_neg_-a	factor(-5x^2-41x+36)	steps	-(...)
+a_neg_-a	factor(-3x^2+16x+64)	steps	-(...)
+a_neg_-a	factor(-2x^2-21x-40)	steps	-(...)
+a_neg_-a	factor(-2x^2-15x-25)	steps	-(...)
+a_neg_-a	factor(-4x^2+33x-35)	steps	-(...)
+a_neg_-a	factor(-8x^2-47x-35)	steps	-(...)
+a_neg_-a	factor(-12x^2+89x-35)	steps	-(...)
+gcf_number	factor(14x^2+77x+35)	steps	gcf 7 x^0
+gcf_number	factor(24x^2-36x-420)	steps	gcf 12 x^0
+gcf_number	factor(9x^2-36x+27)	steps	gcf 9 x^0
+gcf_number	factor(15x^2-9x-42)	steps	gcf 3 x^0
+gcf_number	factor(12x^2+24x-288)	steps	gcf 12 x^0
+gcf_number	factor(60x^2-324x+336)	steps	gcf 12 x^0
+gcf_number	factor(4x^2+24x+32)	steps	gcf 4 x^0
+gcf_number	factor(20x^2+104x+20)	steps	gcf 4 x^0
+gcf_number	factor(10x^2+12x+2)	steps	gcf 2 x^0
+gcf_number	factor(24x^2+84x+36)	steps	gcf 12 x^0
+gcf_power	factor(5x^3-11x^2+2x)	steps	gcf 1 x^1
+gcf_power	factor(x^3-6x^2-7x)	steps	gcf 1 x^1
+gcf_power	factor(x^3-6x^2-16x)	steps	gcf 1 x^1
+gcf_power	factor(x^3+10x^2+25x)	steps	gcf 1 x^1
+gcf_power	factor(-x^3+8x^2-7x)	steps	gcf -1 x^1
+gcf_power	factor(5x^3+3x^2-2x)	steps	gcf 1 x^1
+gcf_power	factor(3x^3-4x^2-4x)	steps	gcf 1 x^1
+gcf_power	factor(x^3-5x^2+4x)	steps	gcf 1 x^1
+gcf_power	factor(x^3+9x^2+18x)	steps	gcf 1 x^1
+gcf_power	factor(-3x^4-14x^3+49x^2)	steps	gcf -1 x^2
+gcf_both	factor(10x^3-40x^2+30x)	steps	gcf 10 x^1
+gcf_both	factor(2x^3-12x^2+16x)	steps	gcf 2 x^1
+gcf_both	factor(16x^4-104x^3+160x^2)	steps	gcf 8 x^2
+gcf_both	factor(3x^3-36x^2+105x)	steps	gcf 3 x^1
+gcf_both	factor(35x^4-84x^3-63x^2)	steps	gcf 7 x^2
+gcf_both	factor(10x^4+90x^3+80x^2)	steps	gcf 10 x^2
+gcf_both	factor(10x^3+5x^2-105x)	steps	gcf 5 x^1
+gcf_both	factor(5x^4-5x^3-30x^2)	steps	gcf 5 x^2
+gcf_both	factor(5x^3+15x^2-20x)	steps	gcf 5 x^1
+gcf_both	factor(6x^3-14x^2-40x)	steps	gcf 2 x^1
+gcf_negative	factor(-2x^2+17x-35)	steps	gcf -1 x^0
+gcf_negative	factor(-3x^2-7x+20)	steps	gcf -1 x^0
+gcf_negative	factor(-2x^2+26x-84)	steps	gcf -2 x^0
+gcf_negative	factor(-15x^2-108x-108)	steps	gcf -3 x^0
+gcf_negative	factor(-5x^2+65x-210)	steps	gcf -5 x^0
+gcf_negative	factor(-6x^2+54x-120)	steps	gcf -6 x^0
+gcf_negative	factor(-x^2-7x-10)	steps	gcf -1 x^0
+gcf_negative	factor(-7x^2+42x+49)	steps	gcf -7 x^0
+gcf_negative	factor(-2x^2-11x-5)	steps	gcf -1 x^0
+gcf_negative	factor(-x^2+15x-56)	steps	gcf -1 x^0
+psq_a1	factor(x^2-12x+36)	steps	(1x-6)^2
+psq_a1	factor(x^2+14x+49)	steps	(1x+7)^2
+psq_a1	factor(x^2-8x+16)	steps	(1x-4)^2
+psq_a1	factor(x^2+18x+81)	steps	(1x+9)^2
+psq_a1	factor(x^2+12x+36)	steps	(1x+6)^2
+psq_a1	factor(x^2-16x+64)	steps	(1x-8)^2
+psq_a1	factor(x^2+8x+16)	steps	(1x+4)^2
+psq_a>1	factor(36x^2-60x+25)	steps	(6x-5)^2
+psq_a>1	factor(49x^2+126x+81)	steps	(7x+9)^2
+psq_a>1	factor(36x^2+36x+9)	steps	(6x+3)^2
+psq_a>1	factor(4x^2-24x+36)	steps	(2x-6)^2
+psq_a>1	factor(16x^2+32x+16)	steps	(4x+4)^2
+psq_a>1	factor(36x^2-24x+4)	steps	(6x-2)^2
+psq_a>1	factor(9x^2+12x+4)	steps	(3x+2)^2
+psq_a>1	factor(4x^2+16x+16)	steps	(2x+4)^2
+psq_a>1	factor(4x^2+32x+64)	steps	(2x+8)^2
+psq_a>1	factor(25x^2-30x+9)	steps	(5x-3)^2
+psq_gcf	factor(12x^2-36x+27)	steps	3*(2x-3)^2
+psq_gcf	factor(20x^2+60x+45)	steps	5*(2x+3)^2
+psq_gcf	factor(45x^2-60x+20)	steps	5*(3x-2)^2
+psq_gcf	factor(20x^2+40x+20)	steps	5*(2x+2)^2
+psq_gcf	factor(2x^2+24x+72)	steps	2*(1x+6)^2
+psq_gcf	factor(27x^2-126x+147)	steps	3*(3x-7)^2
+psq_gcf	factor(5x^2-80x+320)	steps	5*(1x-8)^2
+psq_gcf	factor(3x^2+54x+243)	steps	3*(1x+9)^2
+var2_a1	factor(m^2-4m*n+4n^2)	steps	two vars
+var2_a1	factor(a^2+8a*b+15b^2)	steps	two vars
+var2_a1	factor(r^2+10r*s+24s^2)	steps	two vars
+var2_a1	factor(r^2-8r*s+15s^2)	steps	two vars
+var2_a1	factor(a^2+3a*b+2b^2)	steps	two vars
+var2_a1	factor(x^2-13x*y+42y^2)	steps	two vars
+var2_a1	factor(p^2+p*q-20q^2)	steps	two vars
+var2_a1	factor(u^2-4u*v-45v^2)	steps	two vars
+var2_a1	factor(p^2+2p*q-63q^2)	steps	two vars
+var2_a1	factor(x^2+11x*y+28y^2)	steps	two vars
+var2_a1	factor(a^2-2a*b-63b^2)	steps	two vars
+var2_a1	factor(u^2-8u*v+15v^2)	steps	two vars
+var2_ac	factor(6m^2+17m*n+7n^2)	steps	two vars
+var2_ac	factor(3m^2-14m*n+8n^2)	steps	two vars
+var2_ac	factor(2m^2-9m*n-35n^2)	steps	two vars
+var2_ac	factor(2s^2-s*t-10t^2)	steps	two vars
+var2_ac	factor(3x^2+4x*y-4y^2)	steps	two vars
+var2_ac	factor(6m^2-25m*n+21n^2)	steps	two vars
+var2_ac	factor(4m^2-19m*n-30n^2)	steps	two vars
+var2_ac	factor(5x^2+4x*y-y^2)	steps	two vars
+var2_ac	factor(2s^2+17s*t+30t^2)	steps	two vars
+var2_ac	factor(2s^2-13s*t+21t^2)	steps	two vars
+var2_ac	factor(6s^2+13s*t+5t^2)	steps	two vars
+var2_ac	factor(2u^2-5u*v-25v^2)	steps	two vars
+var2_gcf	factor(3a^2*b-21a*b^2+36b^3)	steps	gcf
+var2_gcf	factor(5p^3*q-35p^2*q^2+30p*q^3)	steps	gcf
+var2_gcf	factor(2a^3*b+6a^2*b^2+4a*b^3)	steps	gcf
+var2_gcf	factor(2m^2*n-8m*n^2-24n^3)	steps	gcf
+var2_gcf	factor(5p^3*q+10p^2*q^2-75p*q^3)	steps	gcf
+var2_gcf	factor(3a^3*b-24a^2*b^2+36a*b^3)	steps	gcf
+var2_gcf	factor(p^3-10p^2*q+25p*q^2)	steps	gcf
+var2_gcf	factor(5m^3-15m^2*n-50m*n^2)	steps	gcf
+var2_gcf	factor(2x^3*y+2x^2*y^2-40x*y^3)	steps	gcf
+var2_gcf	factor(3r^3-15r^2*s+18r*s^2)	steps	gcf
+var2_psq	factor(16a^2-24a*b+9b^2)	steps	two vars
+var2_psq	factor(9x^2+12x*y+4y^2)	steps	two vars
+var2_psq	factor(9p^2-30p*q+25q^2)	steps	two vars
+var2_psq	factor(u^2+12u*v+36v^2)	steps	two vars
+var2_psq	factor(x^2+4x*y+4y^2)	steps	two vars
+var2_psq	factor(s^2-4s*t+4t^2)	steps	two vars
+order	factor(-3-4x+4x^2)	steps	terms shuffled
+order	factor(x^2-2+x)	steps	terms shuffled
+order	factor(4+9x+2x^2)	steps	terms shuffled
+order	factor(-37x+6+6x^2)	steps	terms shuffled
+order	factor(12x+32+x^2)	steps	terms shuffled
+order	factor(x-1+2x^2)	steps	terms shuffled
+order	factor(2x+x^2-8)	steps	terms shuffled
+order	factor(-5+x^2+4x)	steps	terms shuffled
+order	factor(40+13x+x^2)	steps	terms shuffled
+order	factor(-10x-8+3x^2)	steps	terms shuffled
+order	factor(x^2+12-7x)	steps	terms shuffled
+order	factor(30+x^2-11x)	steps	terms shuffled
+order	factor(11x+4x^2+6)	steps	terms shuffled
+order	factor(3+10x+3x^2)	steps	terms shuffled
+order_2var	factor(x*y+x^2-20y^2)	steps	terms shuffled
+order_2var	factor(x^2-5y^2+4x*y)	steps	terms shuffled
+order_2var	factor(x^2-12y^2+x*y)	steps	terms shuffled
+order_2var	factor(12y^2+x^2+7x*y)	steps	terms shuffled
+order_2var	factor(-2y^2-x*y+x^2)	steps	terms shuffled
+order_2var	factor(x^2-5y^2-4x*y)	steps	terms shuffled
+qf_x4_a1	factor(x^4+x^2-42)	steps	qform
+qf_x4_a1	factor(x^4+16x^2+64)	steps	qform
+qf_x4_a1	factor(x^4+2x^2-24)	steps	qform
+qf_x4_a1	factor(x^4+4x^2+3)	steps	qform
+qf_x4_a1	factor(x^4+4x^2+4)	steps	qform
+qf_x4_a1	factor(x^4-12x^2+32)	steps	qform
+qf_x4_a1	factor(x^4+2x^2-3)	steps	qform
+qf_x4_a1	factor(x^4+x^2-2)	steps	qform
+qf_x4_a1	factor(x^4-5x^2-6)	steps	qform
+qf_x4_a1	factor(x^4+8x^2+7)	steps	qform
+qf_x4_a1	factor(x^4+6x^2-16)	steps	qform
+qf_x4_a1	factor(x^4+4x^2-21)	steps	qform
+qf_x4_ac	factor(6x^4-5x^2-14)	steps	qform
+qf_x4_ac	factor(2x^4+13x^2+21)	steps	qform
+qf_x4_ac	factor(3x^4-11x^2+6)	steps	qform
+qf_x4_ac	factor(6x^4+11x^2-7)	steps	qform
+qf_x4_ac	factor(4x^4-3x^2-7)	steps	qform
+qf_x4_ac	factor(4x^4-7x^2+3)	steps	qform
+qf_x4_ac	factor(3x^4+17x^2-28)	steps	qform
+qf_x4_ac	factor(2x^4-x^2-6)	steps	qform
+qf_x4_ac	factor(3x^4+22x^2-16)	steps	qform
+qf_x4_ac	factor(6x^4-11x^2-10)	steps	qform
+qf_x6_a1	factor(x^6+12x^3+32)	steps	qform
+qf_x6_a1	factor(x^6-11x^3+30)	steps	qform
+qf_x6_a1	factor(x^6-4x^3+3)	steps	qform
+qf_x6_a1	factor(x^6-8x^3+7)	steps	qform
+qf_x6_a1	factor(x^6+x^3-56)	steps	qform
+qf_x6_a1	factor(x^6+13x^3+42)	steps	qform
+qf_x6_a1	factor(x^6-4x^3-12)	steps	qform
+qf_x6_a1	factor(x^6-3x^3-10)	steps	qform
+qf_x4_refactors	factor(x^4+13x^2+36)	steps	refactors
+qf_x4_refactors	factor(x^4+3x^2-4)	steps	refactors
+qf_x4_refactors	factor(x^4-17x^2+16)	steps	refactors
+qf_x4_refactors	factor(x^4-20x^2+64)	steps	refactors
+qf_x4_refactors	factor(x^4-34x^2+225)	steps	refactors
+qf_x4_refactors	factor(x^4-5x^2-36)	steps	refactors
+qf_x6_refactors	factor(x^6+28x^3+27)	steps	cubes
+qf_x6_refactors	factor(x^6+9x^3+8)	steps	cubes
+qf_x6_refactors	factor(x^6-35x^3+216)	steps	cubes
+qf_x6_refactors	factor(x^6+19x^3-216)	steps	cubes
+qf_x6_refactors	factor(x^6-28x^3+27)	steps	cubes
+qf_x6_refactors	factor(x^6+35x^3+216)	steps	cubes
+qf_x8	factor(x^8+8x^4+15)	steps	qform
+qf_x8	factor(x^8+x^4-20)	steps	qform
+qf_x10	factor(x^10-4x^5-12)	steps	qform
+qf_x10	factor(x^10+7x^5+12)	steps	qform
+fraction	factor(x^2/2-2x+3/2)	steps	1/2 (x-1)(x-3)
+fraction	factor(x^2/5+11x/5+6)	steps	1/5 (x+6)(x+5)
+fraction	factor(x^2/3+3x+20/3)	steps	1/3 (x+5)(x+4)
+fraction	factor(x^2/5-2x+24/5)	steps	1/5 (x-6)(x-4)
+fraction	factor(x^2/3+2x/3-8/3)	steps	1/3 (x+4)(x-2)
+fraction	factor(x^2/5+x+6/5)	steps	1/5 (x+3)(x+2)
+fraction	factor(x^2/2-3x+5/2)	steps	1/2 (x-5)(x-1)
+fraction	factor(x^2/4+x/4-1/2)	steps	1/4 (x+2)(x-1)
+fraction	factor(x^2/2+5x/2-3)	steps	1/2 (x+6)(x-1)
+fraction	factor(x^2/3+10x/3+8)	steps	1/3 (x+4)(x+6)
+decimal	factor(0.5x^2+1x-4)	nosteps-ok	decimal: the gate refuses
+decimal	factor(0.5x^2+3.5x+3)	nosteps-ok	decimal: the gate refuses
+decimal	factor(2.5x^2-25x+62.5)	nosteps-ok	decimal: the gate refuses
+decimal	factor(0.25x^2-2.5x+6)	nosteps-ok	decimal: the gate refuses
+decimal	factor(0.5x^2-0.5x-15)	nosteps-ok	decimal: the gate refuses
+decimal	factor(0.5x^2-1.5x+1)	nosteps-ok	decimal: the gate refuses
+decimal	factor(0.25x^2+1.75x+1.5)	nosteps-ok	decimal: the gate refuses
+decimal	factor(0.25x^2+0.25x-0.5)	nosteps-ok	decimal: the gate refuses
+prime_irrational	factor(3x^2-4x-6)	prime	disc 88
+prime_irrational	factor(2x^2+9x+5)	prime	disc 41
+prime_irrational	factor(3x^2-9x+4)	prime	disc 33
+prime_irrational	factor(x^2+3x-8)	prime	disc 41
+prime_irrational	factor(2x^2+8x-9)	prime	disc 136
+prime_irrational	factor(2x^2-9x-9)	prime	disc 153
+prime_irrational	factor(x^2+5x-4)	prime	disc 41
+prime_irrational	factor(x^2-9x-3)	prime	disc 93
+prime_irrational	factor(2x^2-7x-7)	prime	disc 105
+prime_irrational	factor(3x^2-5x-7)	prime	disc 109
+prime_irrational	factor(2x^2-6x+1)	prime	disc 28
+prime_irrational	factor(x^2+7x-7)	prime	disc 77
+prime_irrational	factor(3x^2-2x-2)	prime	disc 28
+prime_irrational	factor(x^2+4x-2)	prime	disc 24
+prime_irrational	factor(2x^2-5x-5)	prime	disc 65
+prime_irrational	factor(3x^2-4x-8)	prime	disc 112
+prime_noreal	factor(4x^2-3x+1)	prime	disc -7
+prime_noreal	factor(3x^2-2x+8)	prime	disc -92
+prime_noreal	factor(3x^2-2x+2)	prime	disc -20
+prime_noreal	factor(5x^2+3x+4)	prime	disc -71
+prime_noreal	factor(2x^2-4x+7)	prime	disc -40
+prime_noreal	factor(x^2-2x+8)	prime	disc -28
+prime_noreal	factor(5x^2-4x+8)	prime	disc -144
+prime_noreal	factor(4x^2-5x+9)	prime	disc -119
+prime_noreal	factor(x^2+3x+9)	prime	disc -27
+prime_noreal	factor(x^2-3x+9)	prime	disc -27
+prime_noreal	factor(5x^2-2x+4)	prime	disc -76
+prime_noreal	factor(x^2-2x+4)	prime	disc -12
+prime_noreal	factor(5x^2+6x+9)	prime	disc -144
+prime_noreal	factor(2x^2+3x+6)	prime	disc -39
+prime_2var	factor(2x^2+3x*y+4y^2)	prime	
+prime_2var	factor(a^2+3a*b+5b^2)	prime	
+prime_qf	factor(x^4+3x^2+5)	prime	
+prime_qf	factor(x^4+x^2+2)	prime	
+prime_qf	factor(x^4-3x^2-1)	prime	real irrational roots in u; x^2 factor irrational
+prime_qf	factor(x^6+5x^3+7)	prime	
+prime_qf	factor(2x^4+3x^2+4)	prime	
+solve_a1_++	solve(x^2+12x+27=0)	steps	solve
+solve_a1_++	solve(x^2+6x+8=0)	steps	solve
+solve_a1_-+	solve(x^2-14x+48=0)	steps	solve
+solve_a1_-+	solve(x^2-18x+80=0)	steps	solve
+solve_a1_+-	solve(x^2+5x-50=0)	steps	solve
+solve_a1_+-	solve(x^2+8x-20=0)	steps	solve
+solve_a1_--	solve(x^2-7x-8=0)	steps	solve
+solve_a1_--	solve(x^2-5x-66=0)	steps	solve
+solve_a1_largec	solve(x^2+41x+180=0)	steps	solve
+solve_a1_largec	solve(x^2+62x+600=0)	steps	solve
+solve_a1_primec	solve(x^2-30x-31=0)	steps	solve
+solve_a1_primec	solve(x^2+14x+13=0)	steps	solve
+solve_ac_prime_mixed	solve(5x^2+26x-24=0)	steps	solve
+solve_ac_prime_mixed	solve(5x^2+34x-48=0)	steps	solve
+solve_ac_comp_mixed	solve(15x^2+16x-7=0)	steps	solve
+solve_ac_comp_mixed	solve(9x^2-42x+49=0)	steps	solve
+solve_a_neg_-1	solve(-x^2-x+30=0)	steps	solve
+solve_a_neg_-1	solve(-x^2-2x-1=0)	steps	solve
+solve_a_neg_-a	solve(-5x^2-44x+9=0)	steps	solve
+solve_a_neg_-a	solve(-5x^2-41x+36=0)	steps	solve
+solve_gcf_number	solve(10x^2+12x+2=0)	steps	solve
+solve_gcf_number	solve(9x^2-36x+27=0)	steps	solve
+solve_gcf_both	solve(3x^3-36x^2+105x=0)	steps	solve
+solve_gcf_both	solve(10x^3+5x^2-105x=0)	steps	solve
+solve_psq_a1	solve(x^2+14x+49=0)	steps	solve
+solve_psq_a1	solve(x^2-12x+36=0)	steps	solve
+solve_psq_a>1	solve(25x^2-30x+9=0)	steps	solve
+solve_psq_a>1	solve(4x^2-24x+36=0)	steps	solve
+solve_order	solve(30+x^2-11x=0)	steps	solve
+solve_order	solve(-5+x^2+4x=0)	steps	solve
+solve_prime_irrational	solve(3x^2-4x-8=0)	steps	solve
+solve_prime_irrational	solve(2x^2-7x-7=0)	steps	solve
+solve_prime_noreal	solve(5x^2+6x+9=0)	steps	solve
+solve_prime_noreal	solve(5x^2-2x+4=0)	steps	solve
+solve_qf_x4_a1	solve(x^4+16x^2+64=0)	steps	solve
+solve_qf_x4_a1	solve(x^4+6x^2-16=0)	steps	solve
+solve_qf_x6_a1	solve(x^6+13x^3+42=0)	nosteps-ok	solve
+solve_qf_x6_a1	solve(x^6-11x^3+30=0)	nosteps-ok	solve
+solve_var2_a1	solve(r^2+10r*s+24s^2=0)	nosteps-ok	solve
+solve_var2_a1	solve(x^2-13x*y+42y^2=0)	nosteps-ok	solve
+solve_fraction	solve(x^2/4+x/4-1/2=0)	steps	solve
+solve_fraction	solve(x^2/5+x+6/5=0)	steps	solve
+solve_var	solve(x^2+4x-45=0,x)	steps	solve
+solve_var	solve(x^2+2x-48=0,x)	steps	solve
+solve_var	solve(5x^2-18x+9=0,x)	steps	solve
+solve_var	solve(3x^2-17x-28=0,x)	steps	solve
+solve_var	solve(9x^2-36x+27=0,x)	steps	solve
+solve_var	solve(15x^2-9x-42=0,x)	steps	solve
+solve_rhs	solve(x^2+5x=-6)	steps	moved
+solve_rhs	solve(x^2=5x-6)	steps	moved
+solve_rhs	solve(2x^2=7x+4)	steps	moved
+solve_rhs	solve(x^2-5x=-6,x)	steps	moved
+var2o_a1	factor(s^2-5s*r+4r^2)	steps	var2o 1 -5 4
+var2o_a1	factor(y^2-3y*x-4x^2)	steps	var2o 1 -3 -4
+var2o_a1	factor(r^2+3r*s-4s^2)	steps	var2o 1 3 -4
+var2o_a1	factor(q^2-q*p-6p^2)	steps	var2o 1 -1 -6
+var2o_a1	factor(p^2+p*q-12q^2)	steps	var2o 1 1 -12
+var2o_a1	factor(p^2+5p*q+4q^2)	steps	var2o 1 5 4
+var2o_a1	factor(s^2+5s*r+4r^2)	steps	var2o 1 5 4
+var2o_a1	factor(p^2+6q^2+5p*q)	steps	var2o 1 5 6
+var2o_a1	factor(v^2+6u^2-5v*u)	steps	var2o 1 -5 6
+var2o_a1	factor(a^2-12b^2-a*b)	steps	var2o 1 -1 -12
+var2o_a1	factor(b^2+6a^2+5b*a)	steps	var2o 1 5 6
+var2o_a1	factor(v^2+4u^2+5v*u)	steps	var2o 1 5 4
+var2o_a1	factor(x^2-6y^2+x*y)	steps	var2o 1 1 -6
+var2o_a1	factor(p^2-6q^2-p*q)	steps	var2o 1 -1 -6
+var2o_a1	factor(-5a*b+a^2+4b^2)	steps	var2o 1 -5 4
+var2o_a1	factor(-p*q+p^2-6q^2)	steps	var2o 1 -1 -6
+var2o_a1	factor(-2t*s+t^2-3s^2)	steps	var2o 1 -2 -3
+var2o_a1	factor(-2r*s+r^2-8s^2)	steps	var2o 1 -2 -8
+var2o_a1	factor(3q*p+q^2-4p^2)	steps	var2o 1 3 -4
+var2o_a1	factor(-v*u+v^2-12u^2)	steps	var2o 1 -1 -12
+var2o_a1	factor(-7b*a+b^2+12a^2)	steps	var2o 1 -7 12
+var2o_a1	factor(-a*b-2b^2+a^2)	steps	var2o 1 -1 -2
+var2o_a1	factor(5a*b+4b^2+a^2)	steps	var2o 1 5 4
+var2o_a1	factor(-v*u-12u^2+v^2)	steps	var2o 1 -1 -12
+var2o_a1	factor(-u*v-12v^2+u^2)	steps	var2o 1 -1 -12
+var2o_a1	factor(2x*y-8y^2+x^2)	steps	var2o 1 2 -8
+var2o_a1	factor(5y*x+6x^2+y^2)	steps	var2o 1 5 6
+var2o_a1	factor(7s*r+12r^2+s^2)	steps	var2o 1 7 12
+var2o_a1	factor(-8t^2+s^2+2s*t)	steps	var2o 1 2 -8
+var2o_a1	factor(4x^2+y^2-5y*x)	steps	var2o 1 -5 4
+var2o_a1	factor(-4s^2+r^2+3r*s)	steps	var2o 1 3 -4
+var2o_a1	factor(2y^2+x^2-3x*y)	steps	var2o 1 -3 2
+var2o_a1	factor(-4r^2+s^2-3s*r)	steps	var2o 1 -3 -4
+var2o_a1	factor(2p^2+q^2-3q*p)	steps	var2o 1 -3 2
+var2o_a1	factor(-3s^2+t^2+2t*s)	steps	var2o 1 2 -3
+var2o_a1	factor(8y^2-6x*y+x^2)	steps	var2o 1 -6 8
+var2o_a1	factor(8x^2-6y*x+y^2)	steps	var2o 1 -6 8
+var2o_a1	factor(-2x^2+y*x+y^2)	steps	var2o 1 1 -2
+var2o_a1	factor(-4a^2+3b*a+b^2)	steps	var2o 1 3 -4
+var2o_a1	factor(-4s^2+3t*s+t^2)	steps	var2o 1 3 -4
+var2o_a1	factor(-6u^2-v*u+v^2)	steps	var2o 1 -1 -6
+var2o_a1	factor(-12a^2-b*a+b^2)	steps	var2o 1 -1 -12
+var2o_c1	factor(6p^2-5p*q+q^2)	steps	var2o 6 -5 1
+var2o_c1	factor(2b^2+3b*a+a^2)	steps	var2o 2 3 1
+var2o_c1	factor(4m^2-5m*n+n^2)	steps	var2o 4 -5 1
+var2o_c1	factor(3u^2+4u*v+v^2)	steps	var2o 3 4 1
+var2o_c1	factor(3t^2-4t*s+s^2)	steps	var2o 3 -4 1
+var2o_c1	factor(8r^2+6r*s+s^2)	steps	var2o 8 6 1
+var2o_c1	factor(3s^2+4s*r+r^2)	steps	var2o 3 4 1
+var2o_c1	factor(4u^2+v^2-5u*v)	steps	var2o 4 -5 1
+var2o_c1	factor(2s^2+t^2-3s*t)	steps	var2o 2 -3 1
+var2o_c1	factor(2b^2+a^2+3b*a)	steps	var2o 2 3 1
+var2o_c1	factor(4s^2+r^2-5s*r)	steps	var2o 4 -5 1
+var2o_c1	factor(6t^2+s^2-5t*s)	steps	var2o 6 -5 1
+var2o_c1	factor(4q^2+p^2-5q*p)	steps	var2o 4 -5 1
+var2o_c1	factor(2a^2+b^2+3a*b)	steps	var2o 2 3 1
+var2o_c1	factor(7v*u+12v^2+u^2)	steps	var2o 12 7 1
+var2o_c1	factor(-4q*p+3q^2+p^2)	steps	var2o 3 -4 1
+var2o_c1	factor(3n*m+2n^2+m^2)	steps	var2o 2 3 1
+var2o_c1	factor(-7b*a+12b^2+a^2)	steps	var2o 12 -7 1
+var2o_c1	factor(4x*y+3x^2+y^2)	steps	var2o 3 4 1
+var2o_c1	factor(5s*r+4s^2+r^2)	steps	var2o 4 5 1
+var2o_c1	factor(-7v*u+12v^2+u^2)	steps	var2o 12 -7 1
+var2o_c1	factor(3t*s+s^2+2t^2)	steps	var2o 2 3 1
+var2o_c1	factor(5u*v+v^2+4u^2)	steps	var2o 4 5 1
+var2o_c1	factor(4q*p+p^2+3q^2)	steps	var2o 3 4 1
+var2o_c1	factor(-3a*b+b^2+2a^2)	steps	var2o 2 -3 1
+var2o_c1	factor(-4x*y+y^2+3x^2)	steps	var2o 3 -4 1
+var2o_c1	factor(4u*v+v^2+3u^2)	steps	var2o 3 4 1
+var2o_c1	factor(-7p*q+q^2+12p^2)	steps	var2o 12 -7 1
+var2o_c1	factor(r^2+6s^2+5s*r)	steps	var2o 6 5 1
+var2o_c1	factor(u^2+8v^2+6v*u)	steps	var2o 8 6 1
+var2o_c1	factor(s^2+4r^2+5r*s)	steps	var2o 4 5 1
+var2o_c1	factor(y^2+2x^2-3x*y)	steps	var2o 2 -3 1
+var2o_c1	factor(a^2+8b^2+6b*a)	steps	var2o 8 6 1
+var2o_c1	factor(b^2+8a^2+6a*b)	steps	var2o 8 6 1
+var2o_c1	factor(p^2+4q^2+5q*p)	steps	var2o 4 5 1
+var2o_c1	factor(t^2-5s*t+6s^2)	steps	var2o 6 -5 1
+var2o_c1	factor(s^2+4r*s+3r^2)	steps	var2o 3 4 1
+var2o_c1	factor(q^2+4p*q+3p^2)	steps	var2o 3 4 1
+var2o_c1	factor(m^2-7n*m+12n^2)	steps	var2o 12 -7 1
+var2o_c1	factor(a^2+5b*a+4b^2)	steps	var2o 4 5 1
+var2o_c1	factor(y^2-5x*y+4x^2)	steps	var2o 4 -5 1
+var2o_c1	factor(a^2-7b*a+12b^2)	steps	var2o 12 -7 1
+var2o_both	factor(v^2-v*u-2u^2)	steps	var2o 1 -1 -2
+var2o_both	factor(a^2-2a*b-3b^2)	steps	var2o 1 -2 -3
+var2o_both	factor(x^2-2x*y-3y^2)	steps	var2o 1 -2 -3
+var2o_both	factor(v^2+4v*u+3u^2)	steps	var2o 1 4 3
+var2o_both	factor(v^2-2v*u-3u^2)	steps	var2o 1 -2 -3
+var2o_both	factor(q^2-3p^2-2q*p)	steps	var2o 1 -2 -3
+var2o_both	factor(t^2-2s^2-t*s)	steps	var2o 1 -1 -2
+var2o_both	factor(s^2+2t^2+3s*t)	steps	var2o 1 3 2
+var2o_both	factor(q^2-2p^2-q*p)	steps	var2o 1 -1 -2
+var2o_both	factor(x^2-2y^2-x*y)	steps	var2o 1 -1 -2
+var2o_both	factor(4t*s+t^2+3s^2)	steps	var2o 1 4 3
+var2o_both	factor(-x*y+x^2-2y^2)	steps	var2o 1 -1 -2
+var2o_both	factor(4p*q+p^2+3q^2)	steps	var2o 1 4 3
+var2o_both	factor(-b*a+b^2-2a^2)	steps	var2o 1 -1 -2
+var2o_both	factor(4s*t+s^2+3t^2)	steps	var2o 1 4 3
+var2o_both	factor(-q*p-2p^2+q^2)	steps	var2o 1 -1 -2
+var2o_both	factor(-m*n-2n^2+m^2)	steps	var2o 1 -1 -2
+var2o_both	factor(-2n*m-3m^2+n^2)	steps	var2o 1 -2 -3
+var2o_both	factor(-2b*a-3a^2+b^2)	steps	var2o 1 -2 -3
+var2o_both	factor(-2x*y-3y^2+x^2)	steps	var2o 1 -2 -3
+var2o_both	factor(3y^2+x^2+4x*y)	steps	var2o 1 4 3
+var2o_both	factor(-3p^2+q^2-2q*p)	steps	var2o 1 -2 -3
+var2o_both	factor(2y^2+x^2+3x*y)	steps	var2o 1 3 2
+var2o_both	factor(2a^2+b^2+3b*a)	steps	var2o 1 3 2
+var2o_both	factor(3p^2+q^2+4q*p)	steps	var2o 1 4 3
+var2o_both	factor(3t^2+4s*t+s^2)	steps	var2o 1 4 3
+var2o_both	factor(2t^2+3s*t+s^2)	steps	var2o 1 3 2
+var2o_both	factor(-3s^2-2t*s+t^2)	steps	var2o 1 -2 -3
+var2o_both	factor(3x^2+4y*x+y^2)	steps	var2o 1 4 3
+var2o_both	factor(-2q^2-p*q+p^2)	steps	var2o 1 -1 -2
+var2o_neither	factor(9m^2+18m*n+8n^2)	steps	var2o 9 18 8
+var2o_neither	factor(4t^2+13t*s-12s^2)	steps	var2o 4 13 -12
+var2o_neither	factor(8y^2-2y*x-3x^2)	steps	var2o 8 -2 -3
+var2o_neither	factor(3x^2+14x*y+8y^2)	steps	var2o 3 14 8
+var2o_neither	factor(12s^2+11s*t+2t^2)	steps	var2o 12 11 2
+var2o_neither	factor(4s^2+17s*t+4t^2)	steps	var2o 4 17 4
+var2o_neither	factor(4x^2-13x*y+3y^2)	steps	var2o 4 -13 3
+var2o_neither	factor(3b^2-8a^2+10b*a)	steps	var2o 3 10 -8
+var2o_neither	factor(9v^2-2u^2-3v*u)	steps	var2o 9 -3 -2
+var2o_neither	factor(3r^2-12s^2+5r*s)	steps	var2o 3 5 -12
+var2o_neither	factor(3q^2+2p^2-7q*p)	steps	var2o 3 -7 2
+var2o_neither	factor(3n^2+4m^2-7n*m)	steps	var2o 3 -7 4
+var2o_neither	factor(9x^2+4y^2+15x*y)	steps	var2o 9 15 4
+var2o_neither	factor(4a^2+12b^2-19a*b)	steps	var2o 4 -19 12
+var2o_neither	factor(p*q+4p^2-3q^2)	steps	var2o 4 1 -3
+var2o_neither	factor(-7y*x+3y^2-6x^2)	steps	var2o 3 -7 -6
+var2o_neither	factor(-9v*u+2v^2+4u^2)	steps	var2o 2 -9 4
+var2o_neither	factor(-2x*y+8x^2-3y^2)	steps	var2o 8 -2 -3
+var2o_neither	factor(7q*p+3q^2-6p^2)	steps	var2o 3 7 -6
+var2o_neither	factor(-17v*u+12v^2+6u^2)	steps	var2o 12 -17 6
+var2o_neither	factor(7s*r+6s^2-3r^2)	steps	var2o 6 7 -3
+var2o_neither	factor(-9s*r-9r^2+4s^2)	steps	var2o 4 -9 -9
+var2o_neither	factor(-11t*s+6s^2+4t^2)	steps	var2o 4 -11 6
+var2o_neither	factor(16y*x+3x^2+16y^2)	steps	var2o 16 16 3
+var2o_neither	factor(-r*s-3s^2+2r^2)	steps	var2o 2 -1 -3
+var2o_neither	factor(9v*u-4u^2+9v^2)	steps	var2o 9 9 -4
+var2o_neither	factor(15b*a+4a^2+9b^2)	steps	var2o 9 15 4
+var2o_neither	factor(-y*x-12x^2+6y^2)	steps	var2o 6 -1 -12
+var2o_neither	factor(-12y^2+4x^2+13x*y)	steps	var2o 4 13 -12
+var2o_neither	factor(3p^2+12q^2-13q*p)	steps	var2o 12 -13 3
+var2o_neither	factor(3p^2+16q^2+16q*p)	steps	var2o 16 16 3
+var2o_neither	factor(-3x^2+2y^2+5y*x)	steps	var2o 2 5 -3
+var2o_neither	factor(3v^2+4u^2+7u*v)	steps	var2o 4 7 3
+var2o_neither	factor(9r^2+4s^2-15s*r)	steps	var2o 4 -15 9
+var2o_neither	factor(-2r^2+3s^2+s*r)	steps	var2o 3 1 -2
+var2o_neither	factor(-3p^2-10q*p+8q^2)	steps	var2o 8 -10 -3
+var2o_neither	factor(-12a^2+5b*a+3b^2)	steps	var2o 3 5 -12
+var2o_neither	factor(4v^2-11u*v+6u^2)	steps	var2o 6 -11 4
+var2o_neither	factor(3a^2+11b*a+6b^2)	steps	var2o 6 11 3
+var2o_neither	factor(3s^2+14r*s+8r^2)	steps	var2o 8 14 3
+var2o_neither	factor(-12p^2-5q*p+3q^2)	steps	var2o 3 -5 -12
+var2o_neither	factor(4u^2-17v*u+4v^2)	steps	var2o 4 -17 4

@@ -1,0 +1,94 @@
+# synthetic division corpus: problem (propfrac or quo/rem/quorem), the method asked for is STEPS_METHOD=1.
+# A line ending "  # nosynth" must not offer synthetic division (no "synthetic division" method in the header).
+# degree 2, c positive/negative, remainder zero and not
+propfrac((x^2-5x+6)/(x-2))
+propfrac((x^2-5x+6)/(x-3))
+propfrac((x^2+7x+10)/(x+5))
+propfrac((x^2+3x-4)/(x-2))
+propfrac((x^2+1)/(x-1))
+propfrac((3x^2-2x+7)/(x+4))
+propfrac((-x^2+4x-3)/(x-1))
+propfrac((x^2-9)/(x+3))
+# degree 3, missing powers
+propfrac((x^3-2x^2+4)/(x-3))
+propfrac((x^3-8)/(x-2))
+propfrac((x^3+1)/(x+1))
+propfrac((x^3+1)/(x-2))
+propfrac((x^3-7x-6)/(x+2))
+propfrac((x^3+x)/(x-1))
+propfrac((2x^3-5x+1)/(x-4))
+propfrac((x^3-x^2)/(x-1))
+propfrac((5x^3+2)/(x+3))
+# degree 4 and more, missing powers
+propfrac((x^4-16)/(x+2))
+propfrac((x^4-16)/(x-2))
+propfrac((x^4+x^2+1)/(x-1))
+propfrac((x^4-3x^3+2x-5)/(x-3))
+propfrac((2x^4-x^3+x-9)/(x+1))
+propfrac((x^5-32)/(x-2))
+propfrac((x^5+1)/(x+1))
+propfrac((x^5-x)/(x-1))
+propfrac((3x^5-4x^3+x^2-7)/(x+2))
+propfrac((x^6-1)/(x-1))
+propfrac((x^6-64)/(x+2))
+propfrac((x^6+x^3-2x+5)/(x-2))
+propfrac((2x^6-3x^4+x-1)/(x+1))
+propfrac((x^6-x^5+x^4-x^3+x^2-x+1)/(x+1))
+# c = 0: divisor x
+propfrac((x^3+2x^2-5x)/x)
+propfrac((x^4-x^2+3)/x)
+propfrac((x^2+x)/x)
+# c a fraction, divisor x-c written with fractions
+propfrac((x^3-2x^2+4)/(x-1/2))
+propfrac((x^2-1/4)/(x-1/2))  # nosynth (giac cancels it before the steps see it: no steps at all)
+propfrac((x^3+x^2-x+2)/(x+2/3))
+propfrac((x^4-1/16)/(x+1/2))  # nosynth (same)
+propfrac((x^3-3/2x+1)/(x-3/2))
+propfrac((x^2-3x+2)/(x-1/3))
+# fractional coefficients in the dividend
+propfrac((x^3/2-x+1/3)/(x-2))
+propfrac((x^2/3+x/2-1)/(x+1))
+propfrac((2/3x^4-x^2+5/4)/(x-1))
+propfrac((x^3-x^2/2+x/4)/(x-1/2))
+# a divisor with leading coefficient other than 1
+propfrac((2x^3-5x+1)/(2x-1))
+propfrac((6x^3-x^2+4)/(3x+1))
+propfrac((4x^2-1)/(2x-1))
+propfrac((4x^2-1)/(2x+1))
+propfrac((x^3+1)/(3x-2))
+propfrac((2x^4-x^3+x-3)/(2x+3))
+propfrac((x^2-4)/(-x+2))
+propfrac((x^3-2x)/(5x-1))
+# quo, rem, quorem (whole numbers): synthetic division is method 2 for x - c and a x + b
+quo(x^3-2x^2+4,x-3)
+rem(x^3-2x^2+4,x-3)
+quorem(x^3-2x^2+4,x-3)
+quo(x^4-16,x+2)
+rem(x^5-3x^2+1,x-1)
+quorem(2x^3+3x^2-5x+6,x+2)
+quo(6x^3-x^2+4,3x+1)
+quo(x^6-1,x-1)
+rem(2x^4+x,x)
+# negative leading coefficients and large coefficients
+propfrac((-2x^3+4x^2-x+9)/(x-5))
+propfrac((-x^4+3x)/(x+3))
+propfrac((100x^3-99x^2+17)/(x-7))
+# the remainder zero: the factors of the dividend
+propfrac((x^3-6x^2+11x-6)/(x-1))
+propfrac((x^3-6x^2+11x-6)/(x-2))
+propfrac((x^3-6x^2+11x-6)/(x-3))
+propfrac((2x^3-3x^2-3x+2)/(2x-1))
+propfrac((x^4-5x^2+4)/(x+1))
+# not offered: a divisor of degree 2 or more, dividend lower than the divisor
+propfrac((x^3+1)/(x^2-1))  # nosynth
+propfrac((x^4-1)/(x^2+1))  # nosynth
+propfrac((2x^3+3x^2-5x+6)/(x^2+1))  # nosynth
+quo(2x^3+3x^2-5x+6,x^2+1)  # nosynth
+rem(x^4+x,x^2-x+1)  # nosynth
+quorem(x^5-1,x^3-x)  # nosynth
+propfrac((x^4+2x^2+3)/(x^2+x+1))  # nosynth
+# the longest tableau offered (12 coefficients, degree 11); one more is long division only
+propfrac((x^11-3)/(x-1))
+propfrac((x^12-3)/(x-1))  # nosynth
+quo(x^12-2,x-1)  # nosynth
+quo(x^11-2,x+1)

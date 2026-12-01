@@ -6,3 +6,5 @@ tools/**/*.tsv  text eol=lf
 tests/**/*.sh   text eol=lf
 site/*.sh       text eol=lf
 tools/hostgiac/hk text eol=lf
+# Algebra 2 S6/S7 test data: the runners compare bytes, keep LF on every checkout
+tests/host/s7/** text eol=lf

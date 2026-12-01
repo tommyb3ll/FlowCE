@@ -1,0 +1,10 @@
+# selftest: pass
+== factor(4-x^2*y^2)   [ok, 7 steps, 2 ms]
+  Common factor in every term:  -1
+  Factor out the greatest common factor:  4-x^2*y^2=(-(x^2*y^2-4))
+  2 terms: squares, subtracted:  x^2*y^2,-4
+  Difference of squares:  x^2*y^2-4=(x*y)^2-2^2=(x*y-2)*(x*y+2)
+  = 4-x^2*y^2=(-(x*y-2)*(x*y+2))
+  Write it with the answer's signs:  -(x*y-2)*(x*y+2)=(2-x*y)*(x*y+2)
+  Check: multiply the factors:  (2-x*y)*(x*y+2)=(4-x^2*y^2)
+   FlowCE answer: (2-x*y)*(x*y+2)

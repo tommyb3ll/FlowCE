@@ -1,0 +1,6 @@
+# selftest: fail the middle term is not 2ab
+== factor(x^2+6x+9)   [ok, 3 steps]
+  3 terms: ends squares, middle 2ab:  x^2,5*x,9
+  Perfect square trinomial:  x^2+5*x+9=(x+3)^2
+  Check: multiply the factors:  (x+3)^2=(x^2+6*x+9)
+   FlowCE answer: (x+3)^2

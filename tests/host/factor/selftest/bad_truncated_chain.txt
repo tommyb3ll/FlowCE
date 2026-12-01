@@ -1,7 +1,9 @@
 # selftest: fail non-constant factors
-== factor(x^4-5x^2+4)   [ok, 4 steps]
+== factor(x^4-5x^2+4)   [ok, 6 steps]
+  3 terms, a = 1: two numbers:  x^4,-5*x^2,4
   Two numbers: product c, sum b:  (-1)*(-4)=4,(-1)+(-4)=-5
   = x^4-5*x^2+4=(x^2-1)*(x^2-4)
+  2 terms: squares, subtracted:  x^2,-1
   Difference of squares:  x^2-1=x^2-1^2=(x-1)*(x+1)
   = x^4-5*x^2+4=((x-1)*(x+1)*(x^2-4))
    FlowCE answer: (x-1)*(x+1)*(x-2)*(x+2)

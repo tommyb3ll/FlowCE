@@ -1298,13 +1298,17 @@ static void run(int r, int mode, int target) { // one place pass
 }
 static int clampc(int c) { return c < 0 ? 0 : c > L ? L : c; }
 
+bool mi_size_only;
 void mi_build(const char * s, int len, int caret, const mi_metrics & m, mi_layout & out) {
   int r = prep(s, len, m);
   out.ops.clear();
-  out.ops.reserve(nops + 1);
-  OUT = &out; lx = ly = lh = 0;
-  run(r, MD_LOC, caret < 0 ? -1 : clampc(caret));
-  OUT = 0;
+  lx = ly = lh = 0;
+  if (!mi_size_only) {
+    out.ops.reserve(nops + 1);
+    OUT = &out;
+    run(r, MD_LOC, caret < 0 ? -1 : clampc(caret));
+    OUT = 0;
+  }
   out.width = r ? T[r].w : 0;
   out.asc = mx(m.big.asc, r ? T[r].as : 0);
   out.desc = mx(m.big.desc, r ? T[r].ds : 0);

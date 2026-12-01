@@ -1,0 +1,555 @@
+# golden: the exact -S output of the engine, times stripped ("[ok, 5 steps, 12 ms]" is "[ok, 5 steps]").
+# Written by: bash tests/host/run_s7_tests.sh <binary> --regen   (problems: golden/poly-from-zeros.in). Only on purpose.
+== expand((x-3)*(x-5))   [ok, 1 steps]
+  Multiply two factors:  (x-3)*(x-5)=x^2-5*x-3*x+15=x^2-8*x+15
+   FlowCE answer: x^2-8*x+15
+== expand((x+2)(x-7))   [ok, 1 steps]
+  Multiply two factors:  (x+2)*(x-7)=x^2-7*x+2*x-14=x^2-5*x-14
+   FlowCE answer: x^2-5*x-14
+== expand((x-1)(x+1)(x-4))   [ok, 2 steps]
+  Multiply two factors:  (x-1)*(x+1)=x^2+x-x-1=x^2-1
+  Multiply two factors:  (x^2-1)*(x-4)=x^3-4*x^2-x+4
+   FlowCE answer: x^3-4*x^2-x+4
+== expand((x+1)(x+2)(x+3)(x+4))   [ok, 3 steps]
+  Multiply two factors:  (x+1)*(x+2)=x^2+2*x+x+2=x^2+3*x+2
+  Multiply two factors:  (x^2+3*x+2)*(x+3)=x^3+3*x^2+3*x^2+9*x+2*x+6=x^3+6*x^2+11*x+6
+  Multiply two factors:  (x^3+6*x^2+11*x+6)*(x+4)=x^4+4*x^3+6*x^3+24*x^2+11*x^2+44*x+6*x+24=x^4+10*x^3+35*x^2+50*x+24
+   FlowCE answer: x^4+10*x^3+35*x^2+50*x+24
+== expand((x-1)(x-2)(x-3)(x-4)(x-5))   [ok, 4 steps]
+  Multiply two factors:  (x-1)*(x-2)=x^2-2*x-x+2=x^2-3*x+2
+  Multiply two factors:  (x^2-3*x+2)*(x-3)=x^3-3*x^2-3*x^2+9*x+2*x-6=x^3-6*x^2+11*x-6
+  Multiply two factors:  (x^3-6*x^2+11*x-6)*(x-4)=x^4-4*x^3-6*x^3+24*x^2+11*x^2-44*x-6*x+24=x^4-10*x^3+35*x^2-50*x+24
+  Multiply two factors:  (x^4-10*x^3+35*x^2-50*x+24)*(x-5)=x^5-15*x^4+85*x^3-225*x^2+274*x-120
+   FlowCE answer: x^5-15*x^4+85*x^3-225*x^2+274*x-120
+== pcoeff([3,5])   [ok, 4 steps]
+  Write a factor for each zero:  (x-3)*(x-5)
+  Multiply two factors:  (x-3)*(x-5)=x^2-5*x-3*x+15=x^2-8*x+15
+  Coefficients, highest power first:  [1,-8,15]
+  = x^2-8*x+15
+   FlowCE answer: poly1[1, -8, 15]
+== pcoeff([-2,7])   [ok, 4 steps]
+  Write a factor for each zero:  (x+2)*(x-7)
+  Multiply two factors:  (x+2)*(x-7)=x^2-7*x+2*x-14=x^2-5*x-14
+  Coefficients, highest power first:  [1,-5,-14]
+  = x^2-5*x-14
+   FlowCE answer: poly1[1, -5, -14]
+== pcoeff([1,2,3])   [ok, 5 steps]
+  Write a factor for each zero:  (x-1)*(x-2)*(x-3)
+  Multiply two factors:  (x-1)*(x-2)=x^2-2*x-x+2=x^2-3*x+2
+  Multiply two factors:  (x^2-3*x+2)*(x-3)=x^3-3*x^2-3*x^2+9*x+2*x-6=x^3-6*x^2+11*x-6
+  Coefficients, highest power first:  [1,-6,11,-6]
+  = x^3-6*x^2+11*x-6
+   FlowCE answer: poly1[1, -6, 11, -6]
+== pcoeff([-1,0,4])   [ok, 5 steps]
+  Write a factor for each zero:  (x+1)*x*(x-4)
+  Multiply two factors:  (x+1)*x=x^2+x
+  Multiply two factors:  (x^2+x)*(x-4)=x^3-4*x^2+x^2-4*x=x^3-3*x^2-4*x
+  Coefficients, highest power first:  [1,-3,-4,0]
+  = x^3-3*x^2-4*x
+   FlowCE answer: poly1[1, -3, -4, 0]
+== pcoeff([1,2,3,4,5])   [ok, 7 steps]
+  Write a factor for each zero:  (x-1)*(x-2)*(x-3)*(x-4)*(x-5)
+  Multiply two factors:  (x-1)*(x-2)=x^2-2*x-x+2=x^2-3*x+2
+  Multiply two factors:  (x^2-3*x+2)*(x-3)=x^3-3*x^2-3*x^2+9*x+2*x-6=x^3-6*x^2+11*x-6
+  Multiply two factors:  (x^3-6*x^2+11*x-6)*(x-4)=x^4-4*x^3-6*x^3+24*x^2+11*x^2-44*x-6*x+24=x^4-10*x^3+35*x^2-50*x+24
+  Multiply two factors:  (x^4-10*x^3+35*x^2-50*x+24)*(x-5)=x^5-15*x^4+85*x^3-225*x^2+274*x-120
+  Coefficients, highest power first:  [1,-15,85,-225,274,-120]
+  = x^5-15*x^4+85*x^3-225*x^2+274*x-120
+   FlowCE answer: poly1[1, -15, 85, -225, 274, -120]
+== expand((x-3)^2)   [ok, 1 steps]
+  Multiply two factors:  (x-3)*(x-3)=x^2-3*x-3*x+9=x^2-6*x+9
+   FlowCE answer: x^2-6*x+9
+== expand((x+4)^2(x-1))   [ok, 2 steps]
+  Multiply two factors:  (x+4)*(x+4)=x^2+4*x+4*x+16=x^2+8*x+16
+  Multiply two factors:  (x^2+8*x+16)*(x-1)=x^3-x^2+8*x^2-8*x+16*x-16=x^3+7*x^2+8*x-16
+   FlowCE answer: x^3+7*x^2+8*x-16
+== expand((x-2)^3)   [ok, 2 steps]
+  Multiply two factors:  (x-2)*(x-2)=x^2-2*x-2*x+4=x^2-4*x+4
+  Multiply two factors:  (x^2-4*x+4)*(x-2)=x^3-2*x^2-4*x^2+8*x+4*x-8=x^3-6*x^2+12*x-8
+   FlowCE answer: x^3-6*x^2+12*x-8
+== expand(x(x-1)(x+2))   [ok, 2 steps]
+  Multiply two factors:  x*(x-1)=x^2-x
+  Multiply two factors:  (x^2-x)*(x+2)=x^3+2*x^2-x^2-2*x=x^3+x^2-2*x
+   FlowCE answer: x^3+x^2-2*x
+== expand(x^2(x-3))   [ok, 2 steps]
+  Multiply two factors:  x*x=x^2
+  Multiply two factors:  x^2*(x-3)=x^3-3*x^2
+   FlowCE answer: x^3-3*x^2
+== pcoeff([0,0,3])   [ok, 5 steps]
+  Write a factor for each zero:  x*x*(x-3)
+  Multiply two factors:  x*x=x^2
+  Multiply two factors:  x^2*(x-3)=x^3-3*x^2
+  Coefficients, highest power first:  [1,-3,0,0]
+  = x^3-3*x^2
+   FlowCE answer: poly1[1, -3, 0, 0]
+== pcoeff([2,2,-5])   [ok, 5 steps]
+  Write a factor for each zero:  (x-2)*(x-2)*(x+5)
+  Multiply two factors:  (x-2)*(x-2)=x^2-2*x-2*x+4=x^2-4*x+4
+  Multiply two factors:  (x^2-4*x+4)*(x+5)=x^3+5*x^2-4*x^2-20*x+4*x+20=x^3+x^2-16*x+20
+  Coefficients, highest power first:  [1,1,-16,20]
+  = x^3+x^2-16*x+20
+   FlowCE answer: poly1[1, 1, -16, 20]
+== pcoeff([0])   [NO STEPS, 0 steps]
+   FlowCE answer: poly1[1, 0]
+== expand((2x-1)(x+3))   [ok, 1 steps]
+  Multiply two factors:  (2*x-1)*(x+3)=2*x^2+6*x-x-3=2*x^2+5*x-3
+   FlowCE answer: 2*x^2+5*x-3
+== expand((3x-2)(2x+5))   [ok, 1 steps]
+  Multiply two factors:  (3*x-2)*(2*x+5)=6*x^2+15*x-4*x-10=6*x^2+11*x-10
+   FlowCE answer: 6*x^2+11*x-10
+== expand((x-1/2)(x+1/3))   [ok, 1 steps]
+  Multiply two factors:  (x-1/2)*(x+1/3)=x^2+1/3*x-1/2*x-1/6=x^2-1/6*x-1/6
+   FlowCE answer: x^2-x/6-1/6
+== expand((x/2-1)(x+4))   [ok, 1 steps]
+  Multiply two factors:  (1/2*x-1)*(x+4)=1/2*x^2+2*x-x-4=1/2*x^2+x-4
+   FlowCE answer: x^2/2+x-4
+== expand((x+1)(x^2-x+1))   [ok, 1 steps]
+  Multiply two factors:  (x+1)*(x^2-x+1)=x^3-x^2+x+x^2-x+1=x^3+1
+   FlowCE answer: x^3+1
+== expand((x^2+1)(x^2-1))   [ok, 1 steps]
+  Multiply two factors:  (x^2+1)*(x^2-1)=x^4-x^2+x^2-1=x^4-1
+   FlowCE answer: x^4-1
+== pcoeff([1/2,-3])   [ok, 4 steps]
+  Write a factor for each zero:  (x-1/2)*(x+3)
+  Multiply two factors:  (x-1/2)*(x+3)=x^2+3*x-1/2*x-3/2=x^2+5/2*x-3/2
+  Coefficients, highest power first:  [1,5/2,-3/2]
+  = x^2+5/2*x-3/2
+   FlowCE answer: poly1[1, 5/2, -3/2]
+== pcoeff([1/2,1/3,-1/4])   [ok, 5 steps]
+  Write a factor for each zero:  (x-1/2)*(x-1/3)*(x+1/4)
+  Multiply two factors:  (x-1/2)*(x-1/3)=x^2-1/3*x-1/2*x+1/6=x^2-5/6*x+1/6
+  Multiply two factors:  (x^2-5/6*x+1/6)*(x+1/4)=x^3+1/4*x^2-5/6*x^2-5/24*x+1/6*x+1/24=x^3-7/12*x^2-1/24*x+1/24
+  Coefficients, highest power first:  [1,-7/12,-1/24,1/24]
+  = x^3-7/12*x^2-1/24*x+1/24
+   FlowCE answer: poly1[1, -7/12, -1/24, 1/24]
+== expand((x-(2+3i))(x-(2-3i)))   [ok, 2 steps]
+  Conjugates come in pairs: multiply first:  (x-(2+3*i))*(x-(2-3*i))=((x-2)-3*i)*((x-2)+3*i)
+  = (x-2)^2-(3*i)^2=(x-2)^2+9=x^2-4*x+13
+   FlowCE answer: x^2-4*x+13
+== expand((x-(2-3i))(x-(2+3i)))   [ok, 2 steps]
+  Conjugates come in pairs: multiply first:  (x-(2-3*i))*(x-(2+3*i))=((x-2)+3*i)*((x-2)-3*i)
+  = (x-2)^2-(3*i)^2=(x-2)^2+9=x^2-4*x+13
+   FlowCE answer: x^2-4*x+13
+== expand((x-(-1+2i))(x-(-1-2i)))   [ok, 2 steps]
+  Conjugates come in pairs: multiply first:  (x-(-1+2*i))*(x-(-1-2*i))=((x+1)-2*i)*((x+1)+2*i)
+  = (x+1)^2-(2*i)^2=(x+1)^2+4=x^2+2*x+5
+   FlowCE answer: x^2+2*x+5
+== expand((x-1)(x-(2+3i))(x-(2-3i)))   [ok, 3 steps]
+  Conjugates come in pairs: multiply first:  (x-(2+3*i))*(x-(2-3*i))=((x-2)-3*i)*((x-2)+3*i)
+  = (x-2)^2-(3*i)^2=(x-2)^2+9=x^2-4*x+13
+  Multiply two factors:  (x^2-4*x+13)*(x-1)=x^3-x^2-4*x^2+4*x+13*x-13=x^3-5*x^2+17*x-13
+   FlowCE answer: x^3-5*x^2+17*x-13
+== expand((x-(2+3i))(x-1)(x-(2-3i)))   [ok, 3 steps]
+  Conjugates come in pairs: multiply first:  (x-(2+3*i))*(x-(2-3*i))=((x-2)-3*i)*((x-2)+3*i)
+  = (x-2)^2-(3*i)^2=(x-2)^2+9=x^2-4*x+13
+  Multiply two factors:  (x^2-4*x+13)*(x-1)=x^3-x^2-4*x^2+4*x+13*x-13=x^3-5*x^2+17*x-13
+   FlowCE answer: x^3-5*x^2+17*x-13
+== expand((x-1)(x+1)(x-(2+3i))(x-(2-3i)))   [ok, 4 steps]
+  Conjugates come in pairs: multiply first:  (x-(2+3*i))*(x-(2-3*i))=((x-2)-3*i)*((x-2)+3*i)
+  = (x-2)^2-(3*i)^2=(x-2)^2+9=x^2-4*x+13
+  Multiply two factors:  (x^2-4*x+13)*(x-1)=x^3-x^2-4*x^2+4*x+13*x-13=x^3-5*x^2+17*x-13
+  Multiply two factors:  (x^3-5*x^2+17*x-13)*(x+1)=x^4+x^3-5*x^3-5*x^2+17*x^2+17*x-13*x-13=x^4-4*x^3+12*x^2+4*x-13
+   FlowCE answer: x^4-4*x^3+12*x^2+4*x-13
+== pcoeff([1,-1,2+3i,2-3i])   [ok, 7 steps]
+  Write a factor for each zero:  (x-1)*(x+1)*(x-(2+3*i))*(x-(2-3*i))
+  Conjugates come in pairs: multiply first:  (x-(2+3*i))*(x-(2-3*i))=((x-2)-3*i)*((x-2)+3*i)
+  = (x-2)^2-(3*i)^2=(x-2)^2+9=x^2-4*x+13
+  Multiply two factors:  (x^2-4*x+13)*(x-1)=x^3-x^2-4*x^2+4*x+13*x-13=x^3-5*x^2+17*x-13
+  Multiply two factors:  (x^3-5*x^2+17*x-13)*(x+1)=x^4+x^3-5*x^3-5*x^2+17*x^2+17*x-13*x-13=x^4-4*x^3+12*x^2+4*x-13
+  Coefficients, highest power first:  [1,-4,12,4,-13]
+  = x^4-4*x^3+12*x^2+4*x-13
+   FlowCE answer: poly1[1, -4, 12, 4, -13]
+== pcoeff([2+3i,2-3i])   [ok, 5 steps]
+  Write a factor for each zero:  (x-(2+3*i))*(x-(2-3*i))
+  Conjugates come in pairs: multiply first:  (x-(2+3*i))*(x-(2-3*i))=((x-2)-3*i)*((x-2)+3*i)
+  = (x-2)^2-(3*i)^2=(x-2)^2+9=x^2-4*x+13
+  Coefficients, highest power first:  [1,-4,13]
+  = x^2-4*x+13
+   FlowCE answer: poly1[1, -4, 13]
+== pcoeff([1+i,1-i,2])   [ok, 6 steps]
+  Write a factor for each zero:  (x-(1+i))*(x-(1-i))*(x-2)
+  Conjugates come in pairs: multiply first:  (x-(1+i))*(x-(1-i))=((x-1)-i)*((x-1)+i)
+  = (x-1)^2-(i)^2=(x-1)^2+1=x^2-2*x+2
+  Multiply two factors:  (x^2-2*x+2)*(x-2)=x^3-2*x^2-2*x^2+4*x+2*x-4=x^3-4*x^2+6*x-4
+  Coefficients, highest power first:  [1,-4,6,-4]
+  = x^3-4*x^2+6*x-4
+   FlowCE answer: poly1[1, -4, 6, -4]
+== pcoeff([-2+5i,-2-5i,0])   [ok, 6 steps]
+  Write a factor for each zero:  (x-(-2+5*i))*(x-(-2-5*i))*x
+  Conjugates come in pairs: multiply first:  (x-(-2+5*i))*(x-(-2-5*i))=((x+2)-5*i)*((x+2)+5*i)
+  = (x+2)^2-(5*i)^2=(x+2)^2+25=x^2+4*x+29
+  Multiply two factors:  (x^2+4*x+29)*x=x^3+4*x^2+29*x
+  Coefficients, highest power first:  [1,4,29,0]
+  = x^3+4*x^2+29*x
+   FlowCE answer: poly1[1, 4, 29, 0]
+== pcoeff([1/2+i,1/2-i])   [ok, 5 steps]
+  Write a factor for each zero:  (x-(1+2*i)/2)*(x-(1-2*i)/2)
+  Conjugates come in pairs: multiply first:  (x-(1+2*i)/2)*(x-(1-2*i)/2)=((x-1/2)-i)*((x-1/2)+i)
+  = (x-1/2)^2-(i)^2=(x-1/2)^2+1=x^2-x+5/4
+  Coefficients, highest power first:  [1,-1,5/4]
+  = x^2-x+5/4
+   FlowCE answer: poly1[1, -1, 5/4]
+== expand((x-i)(x+i))   [ok, 1 steps]
+  Conjugates come in pairs: multiply first:  (x-i)*(x+i)=x^2-(i)^2=x^2+1
+   FlowCE answer: x^2+1
+== expand((x-3i)(x+3i))   [ok, 1 steps]
+  Conjugates come in pairs: multiply first:  (x-3*i)*(x+3*i)=x^2-(3*i)^2=x^2+9
+   FlowCE answer: x^2+9
+== expand((x+2i)(x-2i))   [ok, 1 steps]
+  Conjugates come in pairs: multiply first:  (x+2*i)*(x-2*i)=x^2-(2*i)^2=x^2+4
+   FlowCE answer: x^2+4
+== pcoeff([i,-i,5])   [ok, 5 steps]
+  Write a factor for each zero:  (x-i)*(x+i)*(x-5)
+  Conjugates come in pairs: multiply first:  (x-i)*(x+i)=x^2-(i)^2=x^2+1
+  Multiply two factors:  (x^2+1)*(x-5)=x^3-5*x^2+x-5
+  Coefficients, highest power first:  [1,-5,1,-5]
+  = x^3-5*x^2+x-5
+   FlowCE answer: poly1[1, -5, 1, -5]
+== pcoeff([3i,-3i])   [ok, 4 steps]
+  Write a factor for each zero:  (x-3*i)*(x+3*i)
+  Conjugates come in pairs: multiply first:  (x-3*i)*(x+3*i)=x^2-(3*i)^2=x^2+9
+  Coefficients, highest power first:  [1,0,9]
+  = x^2+9
+   FlowCE answer: poly1[1, 0, 9]
+== expand((x-(1+sqrt(2)))(x-(1-sqrt(2))))   [ok, 2 steps]
+  Conjugates come in pairs: multiply first:  (x-(1+sqrt(2)))*(x-(1-sqrt(2)))=((x-1)-sqrt(2))*((x-1)+sqrt(2))
+  = (x-1)^2-(sqrt(2))^2=(x-1)^2-2=x^2-2*x-1
+   FlowCE answer: x^2-2*x-1
+== expand((x-sqrt(5))(x+sqrt(5)))   [ok, 1 steps]
+  Conjugates come in pairs: multiply first:  (x-sqrt(5))*(x+sqrt(5))=x^2-(sqrt(5))^2=x^2-5
+   FlowCE answer: x^2-5
+== expand((x-(2+sqrt(3)))(x-(2-sqrt(3)))(x+1))   [ok, 3 steps]
+  Conjugates come in pairs: multiply first:  (x-(2+sqrt(3)))*(x-(2-sqrt(3)))=((x-2)-sqrt(3))*((x-2)+sqrt(3))
+  = (x-2)^2-(sqrt(3))^2=(x-2)^2-3=x^2-4*x+1
+  Multiply two factors:  (x^2-4*x+1)*(x+1)=x^3+x^2-4*x^2-4*x+x+1=x^3-3*x^2-3*x+1
+   FlowCE answer: x^3-3*x^2-3*x+1
+== pcoeff([1+sqrt(2),1-sqrt(2)])   [ok, 5 steps]
+  Write a factor for each zero:  (x-(1+sqrt(2)))*(x-(1-sqrt(2)))
+  Conjugates come in pairs: multiply first:  (x-(1+sqrt(2)))*(x-(1-sqrt(2)))=((x-1)-sqrt(2))*((x-1)+sqrt(2))
+  = (x-1)^2-(sqrt(2))^2=(x-1)^2-2=x^2-2*x-1
+  Coefficients, highest power first:  [1,-2,-1]
+  = x^2-2*x-1
+   FlowCE answer: poly1[1, -2, -2+1]
+== pcoeff([sqrt(7),-sqrt(7),2])   [ok, 5 steps]
+  Write a factor for each zero:  (x-sqrt(7))*(x+sqrt(7))*(x-2)
+  Conjugates come in pairs: multiply first:  (x-sqrt(7))*(x+sqrt(7))=x^2-(sqrt(7))^2=x^2-7
+  Multiply two factors:  (x^2-7)*(x-2)=x^3-2*x^2-7*x+14
+  Coefficients, highest power first:  [1,-2,-7,14]
+  = x^3-2*x^2-7*x+14
+   FlowCE answer: poly1[1, -2, -7, 14]
+== pcoeff([-3+2sqrt(5),-3-2sqrt(5)])   [ok, 5 steps]
+  Write a factor for each zero:  (x-(-3+2*sqrt(5)))*(x-(-3-2*sqrt(5)))
+  Conjugates come in pairs: multiply first:  (x-(-3+2*sqrt(5)))*(x-(-3-2*sqrt(5)))=((x+3)-2*sqrt(5))*((x+3)+2*sqrt(5))
+  = (x+3)^2-(2*sqrt(5))^2=(x+3)^2-20=x^2+6*x-11
+  Coefficients, highest power first:  [1,6,-11]
+  = x^2+6*x-11
+   FlowCE answer: poly1[1, 6, -4*5+9]
+== pcoeff([1/2+sqrt(2),1/2-sqrt(2)])   [ok, 5 steps]
+  Write a factor for each zero:  (x-(1/2+sqrt(2)))*(x-(1/2-sqrt(2)))
+  Conjugates come in pairs: multiply first:  (x-(1/2+sqrt(2)))*(x-(1/2-sqrt(2)))=((x-1/2)-sqrt(2))*((x-1/2)+sqrt(2))
+  = (x-1/2)^2-(sqrt(2))^2=(x-1/2)^2-2=x^2-x-7/4
+  Coefficients, highest power first:  [1,-1,-7/4]
+  = x^2-x-7/4
+   FlowCE answer: poly1[1, -1, (-4*2+1)/4]
+== pcoeff([1+2i,1-2i,3+i,3-i])   [ok, 8 steps]
+  Write a factor for each zero:  (x-(1+2*i))*(x-(1-2*i))*(x-(3+i))*(x-(3-i))
+  Conjugates come in pairs: multiply first:  (x-(1+2*i))*(x-(1-2*i))=((x-1)-2*i)*((x-1)+2*i)
+  = (x-1)^2-(2*i)^2=(x-1)^2+4=x^2-2*x+5
+  Conjugates come in pairs: multiply first:  (x-(3+i))*(x-(3-i))=((x-3)-i)*((x-3)+i)
+  = (x-3)^2-(i)^2=(x-3)^2+1=x^2-6*x+10
+  Multiply two factors:  (x^2-2*x+5)*(x^2-6*x+10)=x^4-8*x^3+27*x^2-50*x+50
+  Coefficients, highest power first:  [1,-8,27,-50,50]
+  = x^4-8*x^3+27*x^2-50*x+50
+   FlowCE answer: poly1[1, -8, 27, -50, 50]
+== expand((x-(1+2i))(x-(1-2i))(x-(3+i))(x-(3-i)))   [ok, 5 steps]
+  Conjugates come in pairs: multiply first:  (x-(1+2*i))*(x-(1-2*i))=((x-1)-2*i)*((x-1)+2*i)
+  = (x-1)^2-(2*i)^2=(x-1)^2+4=x^2-2*x+5
+  Conjugates come in pairs: multiply first:  (x-(3+i))*(x-(3-i))=((x-3)-i)*((x-3)+i)
+  = (x-3)^2-(i)^2=(x-3)^2+1=x^2-6*x+10
+  Multiply two factors:  (x^2-2*x+5)*(x^2-6*x+10)=x^4-8*x^3+27*x^2-50*x+50
+   FlowCE answer: x^4-8*x^3+27*x^2-50*x+50
+== pcoeff([i,i,-i,-i])   [ok, 6 steps]
+  Write a factor for each zero:  (x-i)*(x-i)*(x+i)*(x+i)
+  Conjugates come in pairs: multiply first:  (x-i)*(x+i)=x^2-(i)^2=x^2+1
+  Conjugates come in pairs: multiply first:  (x-i)*(x+i)=x^2-(i)^2=x^2+1
+  Multiply two factors:  (x^2+1)*(x^2+1)=x^4+x^2+x^2+1=x^4+2*x^2+1
+  Coefficients, highest power first:  [1,0,2,0,1]
+  = x^4+2*x^2+1
+   FlowCE answer: poly1[1, 0, 2, 0, 1]
+== pcoeff([sqrt(2),-sqrt(2),i,-i])   [ok, 6 steps]
+  Write a factor for each zero:  (x-sqrt(2))*(x+sqrt(2))*(x-i)*(x+i)
+  Conjugates come in pairs: multiply first:  (x-sqrt(2))*(x+sqrt(2))=x^2-(sqrt(2))^2=x^2-2
+  Conjugates come in pairs: multiply first:  (x-i)*(x+i)=x^2-(i)^2=x^2+1
+  Multiply two factors:  (x^2-2)*(x^2+1)=x^4+x^2-2*x^2-2=x^4-x^2-2
+  Coefficients, highest power first:  [1,0,-1,0,-2]
+  = x^4-x^2-2
+   FlowCE answer: poly1[1, 0, -1, 0, -2]
+== expand((x-(1+sqrt(2)))(x-(1-sqrt(2)))(x-(2+3i))(x-(2-3i)))   [ok, 5 steps]
+  Conjugates come in pairs: multiply first:  (x-(1+sqrt(2)))*(x-(1-sqrt(2)))=((x-1)-sqrt(2))*((x-1)+sqrt(2))
+  = (x-1)^2-(sqrt(2))^2=(x-1)^2-2=x^2-2*x-1
+  Conjugates come in pairs: multiply first:  (x-(2+3*i))*(x-(2-3*i))=((x-2)-3*i)*((x-2)+3*i)
+  = (x-2)^2-(3*i)^2=(x-2)^2+9=x^2-4*x+13
+  Multiply two factors:  (x^2-2*x-1)*(x^2-4*x+13)=x^4-6*x^3+20*x^2-22*x-13
+   FlowCE answer: x^4-6*x^3+20*x^2-22*x-13
+== expand(5(x-2)(x+1)(x-3))   [ok, 3 steps]
+  Multiply two factors:  (x-2)*(x+1)=x^2+x-2*x-2=x^2-x-2
+  Multiply two factors:  (x^2-x-2)*(x-3)=x^3-3*x^2-x^2+3*x-2*x+6=x^3-4*x^2+x+6
+  Stretch factor:  5*(x^3-4*x^2+x+6)=5*x^3-20*x^2+5*x+30
+   FlowCE answer: 5*x^3-20*x^2+5*x+30
+== expand(-2(x-1)(x+4))   [ok, 2 steps]
+  Multiply two factors:  (x-1)*(x+4)=x^2+4*x-x-4=x^2+3*x-4
+  Stretch factor and reflection:  (-2)*(x^2+3*x-4)=-2*x^2-6*x+8
+   FlowCE answer: -2*x^2-6*x+8
+== expand(-(x-3)(x+3))   [ok, 2 steps]
+  Multiply two factors:  (x-3)*(x+3)=x^2+3*x-3*x-9=x^2-9
+  Reflection:  (-1)*(x^2-9)=-x^2+9
+   FlowCE answer: 9-x^2
+== expand(1/2*(x-2)(x+4))   [ok, 2 steps]
+  Multiply two factors:  (x-2)*(x+4)=x^2+4*x-2*x-8=x^2+2*x-8
+  Stretch factor:  (1/2)*(x^2+2*x-8)=1/2*x^2+x-4
+   FlowCE answer: x^2/2+x-4
+== expand(-3/4*(x-4)(x+4))   [ok, 2 steps]
+  Multiply two factors:  (x-4)*(x+4)=x^2+4*x-4*x-16=x^2-16
+  Stretch factor and reflection:  (-3/4)*(x^2-16)=-3/4*x^2+12
+   FlowCE answer: 12-3*x^2/4
+== expand(3(x-(2+3i))(x-(2-3i)))   [ok, 3 steps]
+  Conjugates come in pairs: multiply first:  (x-(2+3*i))*(x-(2-3*i))=((x-2)-3*i)*((x-2)+3*i)
+  = (x-2)^2-(3*i)^2=(x-2)^2+9=x^2-4*x+13
+  Stretch factor:  3*(x^2-4*x+13)=3*x^2-12*x+39
+   FlowCE answer: 3*x^2-12*x+39
+== expand(2*(x-1)(x+1)(x-(2+3i))(x-(2-3i)))   [ok, 5 steps]
+  Conjugates come in pairs: multiply first:  (x-(2+3*i))*(x-(2-3*i))=((x-2)-3*i)*((x-2)+3*i)
+  = (x-2)^2-(3*i)^2=(x-2)^2+9=x^2-4*x+13
+  Multiply two factors:  (x^2-4*x+13)*(x-1)=x^3-x^2-4*x^2+4*x+13*x-13=x^3-5*x^2+17*x-13
+  Multiply two factors:  (x^3-5*x^2+17*x-13)*(x+1)=x^4+x^3-5*x^3-5*x^2+17*x^2+17*x-13*x-13=x^4-4*x^3+12*x^2+4*x-13
+  Stretch factor:  2*(x^4-4*x^3+12*x^2+4*x-13)=2*x^4-8*x^3+24*x^2+8*x-26
+   FlowCE answer: 2*x^4-8*x^3+24*x^2+8*x-26
+== expand((x-1)(x+1)*3)   [ok, 2 steps]
+  Multiply two factors:  (x-1)*(x+1)=x^2+x-x-1=x^2-1
+  Stretch factor:  3*(x^2-1)=3*x^2-3
+   FlowCE answer: 3*x^2-3
+== expand(2(x+1))   [ok, 1 steps]
+  Stretch factor:  2*(x+1)=2*x+2
+   FlowCE answer: 2*x+2
+== pcoeff([2+3i,5])   [ok, 6 steps]
+  Complex Conjugate Root Theorem:  x=2+3*i,x=2-3*i
+  Not listed: only the given zeros are used:  x=2-3*i
+  Write a factor for each zero:  (x-(2+3*i))*(x-5)
+  Multiply two factors:  (x-(2+3*i))*(x-5)=x^2-5*x+(-2-3*i)*x+10+15*i=x^2+(-7-3*i)*x+10+15*i
+  Coefficients, highest power first:  [1,-7-3*i,10+15*i]
+  = x^2+(-7-3*i)*x+10+15*i
+   FlowCE answer: poly1[1, -7-3*i, 10+15*i]
+== pcoeff([2+3i])   [ok, 5 steps]
+  Complex Conjugate Root Theorem:  x=2+3*i,x=2-3*i
+  Not listed: only the given zeros are used:  x=2-3*i
+  Write a factor for each zero:  (x-(2+3*i))
+  Coefficients, highest power first:  [1,-2-3*i]
+  = x-2-3*i
+   FlowCE answer: poly1[1, -2-3*i]
+== pcoeff([1+sqrt(2),3])   [ok, 6 steps]
+  Irrational Conjugate Theorem:  x=1+sqrt(2),x=1-sqrt(2)
+  Not listed: only the given zeros are used:  x=1-sqrt(2)
+  Write a factor for each zero:  (x-(1+sqrt(2)))*(x-3)
+  Multiply two factors:  (x-(1+sqrt(2)))*(x-3)=x^2-3*x-(1+sqrt(2))*x+3*(1+sqrt(2))=x^2-sqrt(2)*x-4*x+3*sqrt(2)+3
+  Coefficients, highest power first:  [1,-sqrt(2)-4,3*sqrt(2)+3]
+  = x^2-sqrt(2)*x-4*x+3*sqrt(2)+3
+   FlowCE answer: poly1[1, -sqrt(2)-4, 3*sqrt(2)+3]
+== pcoeff([2+3i,2-3i,1+sqrt(2)])   [ok, 8 steps]
+  Irrational Conjugate Theorem:  x=1+sqrt(2),x=1-sqrt(2)
+  Not listed: only the given zeros are used:  x=1-sqrt(2)
+  Write a factor for each zero:  (x-(2+3*i))*(x-(2-3*i))*(x-(1+sqrt(2)))
+  Conjugates come in pairs: multiply first:  (x-(2+3*i))*(x-(2-3*i))=((x-2)-3*i)*((x-2)+3*i)
+  = (x-2)^2-(3*i)^2=(x-2)^2+9=x^2-4*x+13
+  Multiply two factors:  (x^2-4*x+13)*(x-(1+sqrt(2)))=x^3-(1+sqrt(2))*x^2-4*x^2+4*(1+sqrt(2))*x+13*x-13*(1+sqrt(2))=x^3-sqrt(2)*x^2-5*x^2+4*sqrt(2)*x+17*x-13*sqrt(2)-13
+  Coefficients, highest power first:  [1,-sqrt(2)-5,4*sqrt(2)+17,-13*sqrt(2)-13]
+  = x^3-sqrt(2)*x^2-5*x^2+4*sqrt(2)*x+17*x-13*sqrt(2)-13
+   FlowCE answer: poly1[1, -sqrt(2)-5, 4*sqrt(2)+17, -13*sqrt(2)-13]
+== pcoeff([3i,1])   [ok, 6 steps]
+  Complex Conjugate Root Theorem:  x=3*i,x=-3*i
+  Not listed: only the given zeros are used:  x=-3*i
+  Write a factor for each zero:  (x-3*i)*(x-1)
+  Multiply two factors:  (x-3*i)*(x-1)=x^2-x+(-3*i)*x+3*i=x^2+(-1-3*i)*x+3*i
+  Coefficients, highest power first:  [1,-1-3*i,3*i]
+  = x^2+(-1-3*i)*x+3*i
+   FlowCE answer: poly1[1, -1-3*i, 3*i]
+== pcoeff([sqrt(2),4])   [ok, 6 steps]
+  Irrational Conjugate Theorem:  x=sqrt(2),x=-sqrt(2)
+  Not listed: only the given zeros are used:  x=-sqrt(2)
+  Write a factor for each zero:  (x-sqrt(2))*(x-4)
+  Multiply two factors:  (x-sqrt(2))*(x-4)=x^2-4*x-sqrt(2)*x+4*sqrt(2)=x^2-sqrt(2)*x-4*x+4*sqrt(2)
+  Coefficients, highest power first:  [1,-sqrt(2)-4,4*sqrt(2)]
+  = x^2-sqrt(2)*x-4*x+4*sqrt(2)
+   FlowCE answer: poly1[1, -sqrt(2)-4, 4*sqrt(2)]
+== pcoeff([2+3i,2+3i,2-3i])   [ok, 6 steps]
+  Write a factor for each zero:  (x-(2+3*i))*(x-(2+3*i))*(x-(2-3*i))
+  Conjugates come in pairs: multiply first:  (x-(2+3*i))*(x-(2-3*i))=((x-2)-3*i)*((x-2)+3*i)
+  = (x-2)^2-(3*i)^2=(x-2)^2+9=x^2-4*x+13
+  Multiply two factors:  (x^2-4*x+13)*(x-(2+3*i))=x^3+(-2-3*i)*x^2-4*x^2+(8+12*i)*x+13*x-26-39*i=x^3+(-6-3*i)*x^2+(21+12*i)*x-26-39*i
+  Coefficients, highest power first:  [1,-6-3*i,21+12*i,-26-39*i]
+  = x^3+(-6-3*i)*x^2+(21+12*i)*x-26-39*i
+   FlowCE answer: poly1[1, -6-3*i, 21+12*i, -26-39*i]
+== expand((x-(2+3i))(x-1))   [ok, 1 steps]
+  Multiply two factors:  (x-(2+3*i))*(x-1)=x^2-x+(-2-3*i)*x+2+3*i=x^2+(-3-3*i)*x+2+3*i
+   FlowCE answer: x^2+x*(-3-3*i)+2+3*i
+== expand((x-i)(x-2i))   [ok, 1 steps]
+  Multiply two factors:  (x-i)*(x-2*i)=x^2+(-2*i)*x+(-i)*x-2=x^2+(-3*i)*x-2
+   FlowCE answer: x^2+x*(-3*i)-2
+== expand((x-sqrt(2))(x-sqrt(3)))   [ok, 1 steps]
+  Multiply two factors:  (x-sqrt(2))*(x-sqrt(3))=x^2-sqrt(3)*x-sqrt(2)*x+sqrt(2)*sqrt(3)=x^2-sqrt(2)*x-sqrt(3)*x+sqrt(2)*sqrt(3)
+   FlowCE answer: x^2-x*sqrt(2)-x*sqrt(3)+sqrt(2)*sqrt(3)
+== pcoeff([1,-1,2+3i])   [ok, 7 steps]
+  Complex Conjugate Root Theorem:  x=2+3*i,x=2-3*i
+  Not listed: only the given zeros are used:  x=2-3*i
+  Write a factor for each zero:  (x-1)*(x+1)*(x-(2+3*i))
+  Multiply two factors:  (x-1)*(x+1)=x^2+x-x-1=x^2-1
+  Multiply two factors:  (x^2-1)*(x-(2+3*i))=x^3+(-2-3*i)*x^2-x+2+3*i
+  Coefficients, highest power first:  [1,-2-3*i,-1,2+3*i]
+  = x^3+(-2-3*i)*x^2-x+2+3*i
+   FlowCE answer: poly1[1, -2-3*i, -1, 2+3*i]
+== pcoeff([2,1+sqrt(3)])   [ok, 6 steps]
+  Irrational Conjugate Theorem:  x=1+sqrt(3),x=1-sqrt(3)
+  Not listed: only the given zeros are used:  x=1-sqrt(3)
+  Write a factor for each zero:  (x-2)*(x-(1+sqrt(3)))
+  Multiply two factors:  (x-2)*(x-(1+sqrt(3)))=x^2-(1+sqrt(3))*x-2*x+2*(1+sqrt(3))=x^2-sqrt(3)*x-3*x+2*sqrt(3)+2
+  Coefficients, highest power first:  [1,-sqrt(3)-3,2*sqrt(3)+2]
+  = x^2-sqrt(3)*x-3*x+2*sqrt(3)+2
+   FlowCE answer: poly1[1, -sqrt(3)-3, 2*sqrt(3)+2]
+== pcoeff([(1+sqrt(5))/2])   [ok, 5 steps]
+  Irrational Conjugate Theorem:  x=1/2+sqrt(5)/2,x=1/2-sqrt(5)/2
+  Not listed: only the given zeros are used:  x=1/2-sqrt(5)/2
+  Write a factor for each zero:  (x-(1/2+sqrt(5)/2))
+  Coefficients, highest power first:  [1,(-sqrt(5)-1)/2]
+  = x-1/2*sqrt(5)-1/2
+   FlowCE answer: poly1[1, (-sqrt(5)-1)/2]
+== pcoeff([(1+sqrt(5))/2,3])   [ok, 6 steps]
+  Irrational Conjugate Theorem:  x=1/2+sqrt(5)/2,x=1/2-sqrt(5)/2
+  Not listed: only the given zeros are used:  x=1/2-sqrt(5)/2
+  Write a factor for each zero:  (x-(1/2+sqrt(5)/2))*(x-3)
+  Multiply two factors:  (x-(1/2+sqrt(5)/2))*(x-3)=x^2-3*x-(1/2+sqrt(5)/2)*x+3*(1/2+sqrt(5)/2)=x^2-1/2*sqrt(5)*x-7/2*x+3/2*sqrt(5)+3/2
+  Coefficients, highest power first:  [1,(-sqrt(5)-7)/2,(3*sqrt(5)+3)/2]
+  = x^2-1/2*sqrt(5)*x-7/2*x+3/2*sqrt(5)+3/2
+   FlowCE answer: poly1[1, (-sqrt(5)-7)/2, (3*sqrt(5)+3)/2]
+== expand((x-2)(x-(1+sqrt(3))))   [ok, 1 steps]
+  Multiply two factors:  (x-2)*(x-(1+sqrt(3)))=x^2-(1+sqrt(3))*x-2*x+2*(1+sqrt(3))=x^2-sqrt(3)*x-3*x+2*sqrt(3)+2
+   FlowCE answer: x^2-x*sqrt(3)-3*x+2*sqrt(3)+2
+== expand((x-(2+3i))(x+1))   [ok, 1 steps]
+  Multiply two factors:  (x-(2+3*i))*(x+1)=x^2+x+(-2-3*i)*x-2-3*i=x^2+(-1-3*i)*x-2-3*i
+   FlowCE answer: x^2+x*(-1-3*i)-2-3*i
+== pcoeff([1-sqrt(2),i])   [ok, 8 steps]
+  Irrational Conjugate Theorem:  x=1-sqrt(2),x=1+sqrt(2)
+  Not listed: only the given zeros are used:  x=1+sqrt(2)
+  Complex Conjugate Root Theorem:  x=i,x=-i
+  Not listed: only the given zeros are used:  x=-i
+  Write a factor for each zero:  (x-(1-sqrt(2)))*(x-i)
+  Multiply two factors:  (x-(1-sqrt(2)))*(x-i)=x^2+(-i)*x-(1-sqrt(2))*x+i*(1-sqrt(2))=x^2+sqrt(2)*x+(-1-i)*x+(-i)*sqrt(2)+i
+  Coefficients, highest power first:  [1,sqrt(2)-1-i,(-i)*sqrt(2)+i]
+  = x^2+sqrt(2)*x+(-1-i)*x+(-i)*sqrt(2)+i
+   FlowCE answer: poly1[1, sqrt(2)-1-i, (-i)*sqrt(2)+i]
+== expand((x-(1+sqrt(2)))(x-(2-sqrt(3))))   [ok, 1 steps]
+  Multiply two factors:  (x-(1+sqrt(2)))*(x-(2-sqrt(3)))=x^2-(2-sqrt(3))*x-(1+sqrt(2))*x+(1+sqrt(2))*(2-sqrt(3))=x^2-sqrt(2)*x+sqrt(3)*x-sqrt(2)*sqrt(3)-3*x-sqrt(3)+2*sqrt(2)+2
+   FlowCE answer: x^2-x*sqrt(2)+x*sqrt(3)-3*x-sqrt(2)*sqrt(3)-sqrt(3)+2*sqrt(2)+2
+== pcoeff([-1-2i,4])   [ok, 6 steps]
+  Complex Conjugate Root Theorem:  x=-1-2*i,x=-1+2*i
+  Not listed: only the given zeros are used:  x=-1+2*i
+  Write a factor for each zero:  (x-(-1-2*i))*(x-4)
+  Multiply two factors:  (x-(-1-2*i))*(x-4)=x^2-4*x+(1+2*i)*x-4-8*i=x^2+(-3+2*i)*x-4-8*i
+  Coefficients, highest power first:  [1,-3+2*i,-4-8*i]
+  = x^2+(-3+2*i)*x-4-8*i
+   FlowCE answer: poly1[1, -3+2*i, -4-8*i]
+== pcoeff([1/2-i/2])   [ok, 5 steps]
+  Complex Conjugate Root Theorem:  x=(-i)/(1-i),x=i/(1+i)
+  Not listed: only the given zeros are used:  x=i/(1+i)
+  Write a factor for each zero:  (x-(-i)/(1-i))
+  Coefficients, highest power first:  [1,i/(1-i)]
+  = x+(-1+i)/2
+   FlowCE answer: poly1[1, i/(1-i)]
+== pcoeff([2-sqrt(7),2-sqrt(7)])   [ok, 6 steps]
+  Irrational Conjugate Theorem:  x=2-sqrt(7),x=2+sqrt(7)
+  Not listed: only the given zeros are used:  x=2+sqrt(7)
+  Write a factor for each zero:  (x-(2-sqrt(7)))*(x-(2-sqrt(7)))
+  Multiply two factors:  (x-(2-sqrt(7)))*(x-(2-sqrt(7)))=x^2-(2-sqrt(7))*x-(2-sqrt(7))*x+(2-sqrt(7))*(2-sqrt(7))=x^2+2*sqrt(7)*x-4*x-4*sqrt(7)+11
+  Coefficients, highest power first:  [1,2*sqrt(7)-4,-4*sqrt(7)+11]
+  = x^2+2*sqrt(7)*x-4*x-4*sqrt(7)+11
+   FlowCE answer: poly1[1, 2*sqrt(7)-4, (sqrt(7)-2)^2]
+== pcoeff([1+i*sqrt(2),0])   [ok, 6 steps]
+  Complex Conjugate Root Theorem:  x=1+i*sqrt(2),x=1+(-i)*sqrt(2)
+  Not listed: only the given zeros are used:  x=1+(-i)*sqrt(2)
+  Write a factor for each zero:  (x-(1+i*sqrt(2)))*x
+  Multiply two factors:  (x-(1+i*sqrt(2)))*x=x^2+(-i)*sqrt(2)*x-x
+  Coefficients, highest power first:  [1,(-i)*sqrt(2)-1,0]
+  = x^2+(-i)*sqrt(2)*x-x
+   FlowCE answer: poly1[1, (-i)*sqrt(2)-1, 0]
+== pcoeff([3i,1-sqrt(2),1+sqrt(2)])   [ok, 8 steps]
+  Complex Conjugate Root Theorem:  x=3*i,x=-3*i
+  Not listed: only the given zeros are used:  x=-3*i
+  Write a factor for each zero:  (x-3*i)*(x-(1-sqrt(2)))*(x-(1+sqrt(2)))
+  Conjugates come in pairs: multiply first:  (x-(1-sqrt(2)))*(x-(1+sqrt(2)))=((x-1)+sqrt(2))*((x-1)-sqrt(2))
+  = (x-1)^2-(sqrt(2))^2=(x-1)^2-2=x^2-2*x-1
+  Multiply two factors:  (x^2-2*x-1)*(x-3*i)=x^3+(-3*i)*x^2-2*x^2+6*i*x-x+3*i=x^3+(-2-3*i)*x^2+(-1+6*i)*x+3*i
+  Coefficients, highest power first:  [1,-2-3*i,-1+6*i,3*i]
+  = x^3+(-2-3*i)*x^2+(-1+6*i)*x+3*i
+   FlowCE answer: poly1[1, -2-3*i, -2+1+6*i, 3*i*2-3*i]
+== pcoeff([-sqrt(3),i])   [ok, 8 steps]
+  Irrational Conjugate Theorem:  x=-sqrt(3),x=sqrt(3)
+  Not listed: only the given zeros are used:  x=sqrt(3)
+  Complex Conjugate Root Theorem:  x=i,x=-i
+  Not listed: only the given zeros are used:  x=-i
+  Write a factor for each zero:  (x+sqrt(3))*(x-i)
+  Multiply two factors:  (x+sqrt(3))*(x-i)=x^2+(-i)*x+sqrt(3)*x+(-i)*sqrt(3)=x^2+sqrt(3)*x+(-i)*x+(-i)*sqrt(3)
+  Coefficients, highest power first:  [1,sqrt(3)-i,(-i)*sqrt(3)]
+  = x^2+sqrt(3)*x+(-i)*x+(-i)*sqrt(3)
+   FlowCE answer: poly1[1, sqrt(3)-i, (-i)*sqrt(3)]
+== pcoeff([1+sqrt(2),1-sqrt(2),2+i])   [ok, 8 steps]
+  Complex Conjugate Root Theorem:  x=2+i,x=2-i
+  Not listed: only the given zeros are used:  x=2-i
+  Write a factor for each zero:  (x-(1+sqrt(2)))*(x-(1-sqrt(2)))*(x-(2+i))
+  Conjugates come in pairs: multiply first:  (x-(1+sqrt(2)))*(x-(1-sqrt(2)))=((x-1)-sqrt(2))*((x-1)+sqrt(2))
+  = (x-1)^2-(sqrt(2))^2=(x-1)^2-2=x^2-2*x-1
+  Multiply two factors:  (x^2-2*x-1)*(x-(2+i))=x^3+(-2-i)*x^2-2*x^2+(4+2*i)*x-x+2+i=x^3+(-4-i)*x^2+(3+2*i)*x+2+i
+  Coefficients, highest power first:  [1,-4-i,3+2*i,2+i]
+  = x^3+(-4-i)*x^2+(3+2*i)*x+2+i
+   FlowCE answer: poly1[1, -4-i, -2+5+2*i, (2+i)*2-2-i]
+== pcoeff([2^(1/3),1])   [ok, 4 steps]
+  Write a factor for each zero:  (x-2^(1/3))*(x-1)
+  Multiply two factors:  (x-2^(1/3))*(x-1)=x^2-x-2^(1/3)*x+2^(1/3)=x^2-2^(1/3)*x-x+2^(1/3)
+  Coefficients, highest power first:  [1,-2^(1/3)-1,2^(1/3)]
+  = x^2-2^(1/3)*x-x+2^(1/3)
+   FlowCE answer: poly1[1, -2^(1/3)-1, 2^(1/3)]
+== pcoeff([sqrt(4),1])   [ok, 4 steps]
+  Write a factor for each zero:  (x-2)*(x-1)
+  Multiply two factors:  (x-2)*(x-1)=x^2-x-2*x+2=x^2-3*x+2
+  Coefficients, highest power first:  [1,-3,2]
+  = x^2-3*x+2
+   FlowCE answer: poly1[1, -3, 2]
+== expand(x^2+2x+1)   [NO STEPS, 0 steps]
+   FlowCE answer: x^2+2*x+1
+== expand((x+1)(x-1)+3)   [NO STEPS, 0 steps]
+   FlowCE answer: x^2+2
+== expand(sin(x)(x+1))   [NO STEPS, 0 steps]
+   FlowCE answer: x*sin(x)+sin(x)
+== expand((x+y)(x-y))   [NO STEPS, 0 steps]
+   FlowCE answer: x^2-y^2
+== expand((x+1)/(x-1))   [NO STEPS, 0 steps]
+   FlowCE answer: x/(x-1)+1/(x-1)
+== expand((x+1)^2+(x-1)^2)   [NO STEPS, 0 steps]
+   FlowCE answer: 2*x^2+2
+== expand(3x)   [NO STEPS, 0 steps]
+   FlowCE answer: 3*x
+== expand((x-1))   [NO STEPS, 0 steps]
+   FlowCE answer: x-1
+== expand((x+1)^(1/2))   [NO STEPS, 0 steps]
+   FlowCE answer: sqrt(x+1)
+== expand(2(1+3))   [NO STEPS, 0 steps]
+   FlowCE answer: 8
+== expand((2+i)(x-1))   [NO STEPS, 0 steps]
+   FlowCE answer: x*(2+i)-2-i
+== expand((x+1)(x-1),x)   [NO STEPS, 0 steps]
+   FlowCE answer: x^2-1, x
+== pcoeff([x,2])   [NO STEPS, 0 steps]
+   FlowCE answer: poly1[1, -x-2, 2*x]
+== pcoeff([ ])   [NO STEPS, 0 steps]
+   FlowCE answer: poly1[1]
+== expand(sqrt(2)(x+1))   [NO STEPS, 0 steps]
+   FlowCE answer: x*sqrt(2)+sqrt(2)
+== expand(ln(x)(x+1))   [NO STEPS, 0 steps]
+   FlowCE answer: x*ln(x)+ln(x)

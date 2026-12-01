@@ -1835,9 +1835,14 @@ int focus_result_line() {
 }
 static int forms_key() { return focus_result_line() >= 0; }
 #ifdef FLOWCE_STEPS
+extern const char * steps_ans; // steps.cc
 const char * focus_steps_input(const char ** ans) {
   const char * s = fresh() && NE ? steps_input(E[NE - 1]) : 0;
-  if (s) *ans = shown((const char *)Line[E[NE - 1].out].str);
+  if (s) { // (fast-steps) the answer, for the steps to check against: not another form (F4)
+    const char * o = (const char *)Line[E[NE - 1].out].str;
+    *ans = shown(o);
+    steps_ans = console_form_of(o) && strcmp(console_form_name, "exact") ? 0 : *ans;
+  }
   // (DeltaCE) Ans in it (solve(Ans=0,x) from the answer actions): the answer before, in parentheses
   static char * sub;
   const char * p = s ? strstr(s, "ans()") : 0;

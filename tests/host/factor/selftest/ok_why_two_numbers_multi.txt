@@ -1,0 +1,7 @@
+# selftest: pass
+== factor(x^2+5x*y+6y^2)   [ok, 4 steps]
+  3 terms, a = 1: two numbers:  x^2,5*x*y,6*y^2
+  Two numbers: product c, sum b:  2*3=6,2+3=5
+  = x^2+5*x*y+6*y^2=(x+2*y)*(x+3*y)
+  Check: multiply the factors:  (x+2*y)*(x+3*y)=(x^2+5*x*y+6*y^2)
+   FlowCE answer: (x+2*y)*(x+3*y)

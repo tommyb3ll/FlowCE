@@ -1,0 +1,6 @@
+# selftest: fail does not divide
+== factor(6x^2*y+9x*y^2)   [ok, 3 steps]
+  Common factor in every term:  6*x*y
+  Factor out the greatest common factor:  6*x^2*y+9*x*y^2=(3*x*y*(2*x+3*y))
+  Check: multiply the factors:  3*x*y*(2*x+3*y)=(6*x^2*y+9*x*y^2)
+   FlowCE answer: 3*y*x*(2*x+3*y)

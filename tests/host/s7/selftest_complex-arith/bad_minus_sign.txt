@@ -1,0 +1,7 @@
+# selftest: fail is not equal
+# problem: (2+3i)-(4-5i)
+== (2+3i)-(4-5i)   [ok, 3 steps]
+  Distribute the minus sign:  2+3*i-(4-5*i)=2+3*i-4-5*i
+  = 2+3*i-(4-5*i)=(2-4)+(3+5)*i
+  = 2+3*i-(4-5*i)=-2+8*i
+   FlowCE answer: -2+8*i

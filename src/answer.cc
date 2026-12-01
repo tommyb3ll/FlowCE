@@ -4277,6 +4277,13 @@ static __attribute__((noinline)) giac::gen trig_interval(const giac::gen & g){
   }
   return out.empty()?g:gen(out,0); // (none in [0, 2pi): sin(x/4) = 1, giac's)
 }
+// factor(p) typed alone is answered over the integers, as Algebra 2 factors (25x^4-49:
+// (5x^2-7)(5x^2+7), not over sqrt(35)); factor(p,sqrt(35)) still splits. giac's with_sqrt setting
+// is turned off for that one evaluation and put back by answer_after (on every return: ws_back),
+// or at the next answer_before when the evaluation was stopped
+static signed char ws_=-1; // the setting to put back, -1: none
+static void ws_restore(){ if (ws_>=0){ giac::withsqrt(ws_!=0,contextptr); ws_=-1; } }
+struct ws_back { ~ws_back(){ ws_restore(); } };
 #if defined FLOWCE_STEPS || defined HOSTGIAC
 // integrate(c*t^E,t,0,U), E with another name in it (a series' term, 4k+2): c U^(E+1)/(E+1), the
 // course's term by term integration (giac had no value: "diverges" was said); 0 if not that
@@ -4345,6 +4352,8 @@ void answer_before(giac::gen & g,answer_ctx & a,const char * buf,bool focus){
     && !is_inf(eval(g._SYMBptr->feuille._VECTptr->back(),1,contextptr));
   if (a.taylor) a.tin=g;
 #if defined FLOWCE_STEPS || defined HOSTGIAC
+  ws_restore();
+  if (g.is_symb_of_sommet(at_factor) && g._SYMBptr->feuille.type!=_VECT){ ws_=withsqrt(contextptr); withsqrt(false,contextptr); }
   trace_time("before answer_before");
   const gen app=steps_app(g,&a.appmsg,contextptr); // area(...) and the other applications: their integral
   trace_time("steps_app");
@@ -4437,11 +4446,21 @@ void answer_before(giac::gen & g,answer_ctx & a,const char * buf,bool focus){
   if (a.var.type!=_IDNT && (g.is_symb_of_sommet(at_solve) || g.is_symb_of_sommet(at_csolve) || g.is_symb_of_sommet(at_fsolve))){
     if (g._SYMBptr->feuille.type==_VECT && g._SYMBptr->feuille._VECTptr->size()==2 && g._SYMBptr->feuille._VECTptr->back().type==_IDNT)
       a.var=g._SYMBptr->feuille._VECTptr->back();
-    else if (g._SYMBptr->feuille.type!=_VECT) // solve(expr): giac solves for x
+    else if (g._SYMBptr->feuille.type!=_VECT){ // solve(expr): giac solves for x
       a.var=gen("x",contextptr);
+      // (csolve-missing-roots) for its only unknown when that is not x: csolve(z^2+4) and
+      // solve(y^2=9) said "no solution" (solved for x)
+      const gen f=g._SYMBptr->feuille,u=equation_unknown(sym2(at_equal,f,0)); // (f=0: f an expression, an equation, an inequation)
+      if (u.type==_IDNT && !(u==a.var) && !g.is_symb_of_sommet(at_fsolve)){
+        a.var=u;
+        g=sym2(&g._SYMBptr->sommet,f,u);
+      }
+    }
   }
   if (a.var.type==_IDNT && isv(g,at_solve,2))
     a.sol_eq=g._SYMBptr->feuille._VECTptr->front();
+  else if (a.var.type==_IDNT && g.is_symb_of_sommet(at_solve) && g._SYMBptr->feuille.type!=_VECT) // (port30: solve(x^2+9=0) typed
+    a.sol_eq=g._SYMBptr->feuille; // without x answered "no solution" under steps that end at x=3i, x=-3i: its complex ones too)
   g=trig_interval(g); // (DeltaCE) sin(x) = 1/2: pi/6, 5pi/6
   // decimals: giac's solve fails (solve(x^2=0.5,x): "Bad Argument Value"): solved exactly, the
   // solutions in decimals
@@ -4534,6 +4553,72 @@ static __attribute__((noinline)) const char * unit_kind(const giac::gen & q){
   return "";
 }
 #endif
+// ---- csolve-missing-roots: a polynomial's complex zeros and factors, all of them, right ----
+// giac answered three Algebra 2 polynomials wrongly; each answer is checked here and, when wrong,
+// done again factor by factor over the rationals (each factor alone avoids the three faults):
+// - csolve(x^5-x=0) gave x=0 alone (x^5+x, x^6-5x^2, 2x^7=4x too): for a*x^m+b*x^k (m-k>3) giac's
+//   solve (ksolve.cc solve_cleaned, "expr=alpha*x^n+beta") rotates the first linear factor cfactor
+//   returns by the roots of unity, and that factor can be x itself: every zero came out 0. (A factor
+//   over the rationals other than x has no zero 0.)
+// - csolve of 8x^7+12x^6-136x^5-2x^4-82x^3+136x^2-6x+70 (2(x-1)(x+5)(2x-7)(x^2+x+1)(2x^2+1)) gave
+//   decimals off in the 5th digit (-0.500011+0.866023i) for exact zeros.
+// - cfactor((x^2-2x+5)^2(x-1)) multiplied out to degree 7, not 5 (kgausspol.cc cfactor takes the
+//   gcd of each Gaussian factor with the whole polynomial, not with its square-free part: (x-1)
+//   came in again with the multiplicity of x^2-2x+5).
+// g is giac's csolve for x (cz: the zeros) or cfactor of e (an equation or an expression), a
+// polynomial in x with rational coefficients (cfactor: in its only name). Also steps.cc's (cz_count, cf_ref: the console's answers)
+giac::gen poly_all(const giac::gen & g,giac::gen e,giac::gen x,bool cz){
+  using namespace giac;
+  if (isv(e,at_equal,2))
+    e=e._SYMBptr->feuille[0]-e._SYMBptr->feuille[1];
+  e=evl(e);
+  if (cz)
+    e=_numer(e,contextptr);
+  else { // (cfactor: its only name)
+    const vecteur l=lvar(e);
+    x=l.size()==1?l[0]:zero;
+  }
+  if (x.type!=_IDNT || !(lvar(e)==vecteur(1,x)) || (cz && g.type!=_VECT))
+    return g;
+  gen d=ap2(_degree,e,x);
+  if (d.type!=_INT_ || (cz?(int)g._VECTptr->size()>=d.val && !has_num_coeff(g):ap2(_degree,g,x)==d))
+    return g; // (as many zeros as the degree, exact; cfactor: of e's degree)
+  const gen f=_factors(e,contextptr); // f1, m1, f2, m2... over the rationals
+  if (f.type!=_VECT)
+    return g;
+  const vecteur & v=*f._VECTptr;
+  if (cz){ // the distinct zeros
+    d=0;
+    for (unsigned i=0;i<v.size();i+=2)
+      d=d+ap2(_degree,v[i],x);
+    if (d.type!=_INT_ || ((int)g._VECTptr->size()>=d.val && !has_num_coeff(g)))
+      return g;
+  }
+  vecteur r,u=v; // the pieces solved (factored) alone, with their powers
+  for (int pass=0;pass<2;++pass){
+    r.clear();
+    for (unsigned i=0;i<u.size();i+=2){
+      const gen c=evl(sym2(cz?at_csolve:at_cfactor,u[i],x));
+      const vecteur w=c.type==_VECT?*c._VECTptr:c.is_symb_of_sommet(at_prod) && c._SYMBptr->feuille.type==_VECT?*c._SYMBptr->feuille._VECTptr:vecteur(1,c);
+      for (unsigned k=0;k<w.size();++k) // ((x-1-2i)(x-1+2i))^2: (x-1-2i)^2 (x-1+2i)^2
+        r.push_back(cz?w[k]:pow(w[k],u[i+1],contextptr));
+    }
+    if (!cz)
+      break;
+    if (r.size()==(unsigned)d.val && !has_num_coeff(r))
+      return gen(r,g.subtype);
+    // x^6+32x: x^4-2x^3+4x^2-8x+16 alone has zeros in decimals, x^5+32 exact ones: x^k and the rest
+    const int j=equalposcomp(v,x);
+    if (!j)
+      break;
+    u=makevecteur(x,1,ratn(e/pow(x,v[j],contextptr)),1);
+  }
+  if (cz)
+    return g;
+  const gen h=seq(r,at_prod);
+  return ap2(_degree,h,x)==d?h:g;
+}
+
 #if defined FLOWCE_STEPS || defined HOSTGIAC
 // the complex solutions of eq in x when it has no real one: csolve's, kept only as numbers with an i
 // (a polynomial's: e^x = -1 has n_1 in its, more than six is not a polynomial the course solves); 0 if none
@@ -4544,7 +4629,7 @@ static __attribute__((noinline)) giac::gen complex_solutions(const giac::gen & e
 #ifndef NO_STDEXCEPT
   try {
 #endif
-    c=_cSolve(makesequence(eq,x),contextptr);
+    c=poly_all(_cSolve(makesequence(eq,x),contextptr),eq,x,true); // (port30: csolve-missing-roots, all the zeros, exact)
 #ifndef NO_STDEXCEPT
   } catch (std::runtime_error &) { return 0; }
 #endif
@@ -4562,6 +4647,8 @@ void answer_after(giac::gen & g,const answer_ctx & a,std::string & msg,giac::gen
   if (ti_seq_names[0] && !a.tabled) g=steps_seqval(g,contextptr); // (s(3), s(n) = sum(a(k),k,1,n): a's terms)
 #endif
 #if defined FLOWCE_STEPS || defined HOSTGIAC
+  ws_back wb; // (with_sqrt back after factor(p), whichever return)
+  (void)wb;
   if (a.appmsg){ // area(x^2): how to call it
     msg=a.appmsg;
     return;
@@ -4606,6 +4693,10 @@ void answer_after(giac::gen & g,const answer_ctx & a,std::string & msg,giac::gen
     g=real_ftc(a.gin,g); // x^(-1/3) from -1 to 8: 9/2
   if (interrupted) // ON (main.cc says Interrupted): none of the steps below on giac's errors
     return;
+  if (a.gin.is_symb_of_sommet(at_csolve) || a.gin.is_symb_of_sommet(at_cfactor)){ // (csolve-missing-roots) csolve(x^5-x=0): 0, 1, -1, i, -i, not 0 alone
+    const gen e=a.gin._SYMBptr->feuille.type==_VECT?a.gin._SYMBptr->feuille[0]:a.gin._SYMBptr->feuille;
+    g=poly_all(g,e,a.var,a.gin.is_symb_of_sommet(at_csolve));
+  }
   if (contains(g,at_bounded_function)) // lim sin(x) at infinity, sum((-1)^n)
     msg=a.typed_sum?"diverges (the terms do not go to 0)":a.typed_limit?"no limit (it oscillates)":"";
   else if (g.is_symb_of_sommet(at_sum)) // an infinite sum giac could not do (every build: 2.4's sum(1/n^2) = pi^2/6)

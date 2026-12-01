@@ -1,0 +1,7 @@
+# selftest: fail does not have 4 terms
+== factor(x^2-5x+6)   [ok, 4 steps]
+  4 terms: grouping:  x^2,-2*x,-3*x,6
+  Factor by grouping:  (-2)*(-3)=6,(-2)+(-3)=-5
+  = x^2-5*x+6=(x-2)*(x-3)
+  Check: multiply the factors:  (x-2)*(x-3)=(x^2-5*x+6)
+   FlowCE answer: (x-2)*(x-3)

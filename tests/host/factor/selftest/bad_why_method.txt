@@ -1,0 +1,6 @@
+# selftest: fail is not followed by Sum of cubes
+== factor(x^2-4)   [ok, 3 steps]
+  2 terms: cubes, added:  x^2,-4
+  Difference of squares:  x^2-4=x^2-2^2=(x-2)*(x+2)
+  Check: multiply the factors:  (x-2)*(x+2)=(x^2-4)
+   FlowCE answer: (x-2)*(x+2)

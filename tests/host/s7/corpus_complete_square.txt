@@ -1,0 +1,86 @@
+# Completing the square as the second method of solve(quadratic). One problem per line:
+#   solve(<equation>)   # expect: method|nomethod
+# a = 1, b even, irrational results
+solve(x^2+6x+2=0)   # expect: method
+solve(x^2-6x+2=0)   # expect: method
+solve(x^2+4x+1=0)   # expect: method
+solve(x^2-10x+20=0)   # expect: method
+solve(x^2+8x+9=0)   # expect: method
+solve(x^2-2x-5=0)   # expect: method
+solve(x^2+2x-7=0)   # expect: method
+solve(x^2+12x+31=0)   # expect: method
+solve(x^2-4x-12=0)   # expect: method
+# a = 1, b odd: fractions
+solve(x^2+3x+1=0)   # expect: method
+solve(x^2-5x+3=0)   # expect: method
+solve(x^2+x-1=0)   # expect: method
+solve(x^2-x-3=0)   # expect: method
+solve(x^2+7x+11=0)   # expect: method
+solve(x^2-3x-1=0)   # expect: method
+# rational results, two solutions
+solve(x^2-5x+6=0)   # expect: method
+solve(x^2-2x-3=0)   # expect: method
+solve(x^2+7x+10=0)   # expect: method
+solve(x^2-9x+8=0)   # expect: method
+solve(x^2+x-6=0)   # expect: method
+solve(x^2-x-12=0)   # expect: method
+solve(x^2+6x=0)   # expect: method
+solve(x^2-8x=0)   # expect: method
+solve(x^2+5x=0)   # expect: method
+# perfect squares: one solution
+solve(x^2-6x+9=0)   # expect: method
+solve(x^2+10x+25=0)   # expect: method
+solve(x^2+x+1/4=0)   # expect: method
+solve(x^2-4x+4=0)   # expect: method
+# no real solution: negative right side
+solve(x^2+2x+5=0)   # expect: method
+solve(x^2+4x+10=0)   # expect: method
+solve(x^2-6x+13=0)   # expect: method
+solve(x^2+x+1=0)   # expect: method
+solve(x^2-3x+5=0)   # expect: method
+# a other than 1
+solve(2x^2+3x-4=0)   # expect: method
+solve(2x^2+8x+3=0)   # expect: method
+solve(3x^2-6x-1=0)   # expect: method
+solve(3x^2+5x+1=0)   # expect: method
+solve(2x^2-4x+1=0)   # expect: method
+solve(4x^2+4x-1=0)   # expect: method
+solve(5x^2-10x+2=0)   # expect: method
+solve(2x^2+5x-3=0)   # expect: method
+solve(6x^2+x-2=0)   # expect: method
+solve(4x^2-12x+9=0)   # expect: method
+solve(9x^2+6x+1=0)   # expect: method
+solve(2x^2+2x+3=0)   # expect: method
+solve(3x^2-2x+4=0)   # expect: method
+solve(2x^2-7x=0)   # expect: method
+solve(-x^2+4x-1=0)   # expect: method
+solve(-2x^2+6x+3=0)   # expect: method
+solve(-x^2-6x-9=0)   # expect: method
+# terms on both sides
+solve(x^2+3x=2x+7)   # expect: method
+solve(x^2=4x+1)   # expect: method
+solve(3x^2-5x=2x^2+2x-4)   # expect: method
+solve(x^2+5=2x)   # expect: method
+solve(2x^2+x=x^2-3x+6)   # expect: method
+solve((x+1)^2=2x+8)   # expect: nomethod
+solve(x(x+4)=3)   # expect: method
+solve((x-2)*(x+3)=5)   # expect: method
+solve(2(x^2+x)=x+7)   # expect: method
+# fractional coefficients
+solve(x^2/2+x-1=0)   # expect: method
+solve(x^2+x/3-1=0)   # expect: method
+solve(1/2*x^2-3x+2=0)   # expect: method
+solve(x^2/4+x/2=3)   # expect: method
+# not quadratic, or no x term, or not alone: no second method
+solve(x^2=9)   # expect: nomethod
+solve(x^2-5=0)   # expect: nomethod
+solve(4x^2=1)   # expect: nomethod
+solve(2x+3=7)   # expect: nomethod
+solve(x^3-6x^2+11x-6=0)   # expect: nomethod
+solve(x^2+3x=x^2+9)   # expect: nomethod
+solve(x/(x-2)=3/x)   # expect: nomethod
+solve(sqrt(x+3)=x-3)   # expect: nomethod
+solve(2^x=8)   # expect: nomethod
+solve(abs(x^2-4x)=3)   # expect: nomethod
+solve(x^4-5x^2+4=0)   # expect: nomethod
+solve(x^2+3x+2>0)   # expect: nomethod

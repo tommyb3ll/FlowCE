@@ -1,0 +1,934 @@
+== solve(x^2+6x+2=0)   [ok, 9 steps]
+   method 2 of 2: completing the square
+  Subtract from both sides:  x^2+6*x+2-2=(0-2)
+  = x^2+6*x=-2
+  Half the x coefficient, squared:  (6/2)^2=9
+  Add to both sides:  x^2+6*x+9=(-2+9)
+  Write the perfect square:  (x+3)^2=7
+  Take the square root of both sides:  x+3=±sqrt(7)
+  Subtract from both sides:  x+3-3=(±sqrt(7)-3)
+  = x=-3±sqrt(7)
+  Two solutions:  x=(-3-sqrt(7)), x=(-3+sqrt(7))
+   FlowCE answer: x=-sqrt(7)-3, x=sqrt(7)-3
+== solve(x^2-6x+2=0)   [ok, 9 steps]
+   method 2 of 2: completing the square
+  Subtract from both sides:  x^2-6*x+2-2=(0-2)
+  = x^2-6*x=-2
+  Half the x coefficient, squared:  (-6/2)^2=9
+  Add to both sides:  x^2-6*x+9=(-2+9)
+  Write the perfect square:  (x-3)^2=7
+  Take the square root of both sides:  x-3=±sqrt(7)
+  Add to both sides:  x-3+3=(±sqrt(7)+3)
+  = x=3±sqrt(7)
+  Two solutions:  x=(3-sqrt(7)), x=(3+sqrt(7))
+   FlowCE answer: x=-sqrt(7)+3, x=sqrt(7)+3
+== solve(x^2+4x+1=0)   [ok, 9 steps]
+   method 2 of 2: completing the square
+  Subtract from both sides:  x^2+4*x+1-1=(0-1)
+  = x^2+4*x=-1
+  Half the x coefficient, squared:  (4/2)^2=4
+  Add to both sides:  x^2+4*x+4=(-1+4)
+  Write the perfect square:  (x+2)^2=3
+  Take the square root of both sides:  x+2=±sqrt(3)
+  Subtract from both sides:  x+2-2=(±sqrt(3)-2)
+  = x=-2±sqrt(3)
+  Two solutions:  x=(-2-sqrt(3)), x=(-2+sqrt(3))
+   FlowCE answer: x=-sqrt(3)-2, x=sqrt(3)-2
+== solve(x^2-10x+20=0)   [ok, 9 steps]
+   method 2 of 2: completing the square
+  Subtract from both sides:  x^2-10*x+20-20=(0-20)
+  = x^2-10*x=-20
+  Half the x coefficient, squared:  (-10/2)^2=25
+  Add to both sides:  x^2-10*x+25=(-20+25)
+  Write the perfect square:  (x-5)^2=5
+  Take the square root of both sides:  x-5=±sqrt(5)
+  Add to both sides:  x-5+5=(±sqrt(5)+5)
+  = x=5±sqrt(5)
+  Two solutions:  x=(5-sqrt(5)), x=(5+sqrt(5))
+   FlowCE answer: x=-sqrt(5)+5, x=sqrt(5)+5
+== solve(x^2+8x+9=0)   [ok, 9 steps]
+   method 2 of 2: completing the square
+  Subtract from both sides:  x^2+8*x+9-9=(0-9)
+  = x^2+8*x=-9
+  Half the x coefficient, squared:  (8/2)^2=16
+  Add to both sides:  x^2+8*x+16=(-9+16)
+  Write the perfect square:  (x+4)^2=7
+  Take the square root of both sides:  x+4=±sqrt(7)
+  Subtract from both sides:  x+4-4=(±sqrt(7)-4)
+  = x=-4±sqrt(7)
+  Two solutions:  x=(-4-sqrt(7)), x=(-4+sqrt(7))
+   FlowCE answer: x=-sqrt(7)-4, x=sqrt(7)-4
+== solve(x^2-2x-5=0)   [ok, 9 steps]
+   method 2 of 2: completing the square
+  Add to both sides:  x^2-2*x-5+5=(0+5)
+  = x^2-2*x=5
+  Half the x coefficient, squared:  (-2/2)^2=1
+  Add to both sides:  x^2-2*x+1=(5+1)
+  Write the perfect square:  (x-1)^2=6
+  Take the square root of both sides:  x-1=±sqrt(6)
+  Add to both sides:  x-1+1=(±sqrt(6)+1)
+  = x=1±sqrt(6)
+  Two solutions:  x=(1-sqrt(6)), x=(1+sqrt(6))
+   FlowCE answer: x=-sqrt(6)+1, x=sqrt(6)+1
+== solve(x^2+2x-7=0)   [ok, 10 steps]
+   method 2 of 2: completing the square
+  Add to both sides:  x^2+2*x-7+7=(0+7)
+  = x^2+2*x=7
+  Half the x coefficient, squared:  (2/2)^2=1
+  Add to both sides:  x^2+2*x+1=(7+1)
+  Write the perfect square:  (x+1)^2=8
+  Take the square root of both sides:  x+1=±sqrt(8)
+  = x+1=±2*sqrt(2)
+  Subtract from both sides:  x+1-1=(±2*sqrt(2)-1)
+  = x=-1±2*sqrt(2)
+  Two solutions:  x=(-1-2*sqrt(2)), x=(-1+2*sqrt(2))
+   FlowCE answer: x=-2*sqrt(2)-1, x=2*sqrt(2)-1
+== solve(x^2+12x+31=0)   [ok, 9 steps]
+   method 2 of 2: completing the square
+  Subtract from both sides:  x^2+12*x+31-31=(0-31)
+  = x^2+12*x=-31
+  Half the x coefficient, squared:  (12/2)^2=36
+  Add to both sides:  x^2+12*x+36=(-31+36)
+  Write the perfect square:  (x+6)^2=5
+  Take the square root of both sides:  x+6=±sqrt(5)
+  Subtract from both sides:  x+6-6=(±sqrt(5)-6)
+  = x=-6±sqrt(5)
+  Two solutions:  x=(-6-sqrt(5)), x=(-6+sqrt(5))
+   FlowCE answer: x=-sqrt(5)-6, x=sqrt(5)-6
+== solve(x^2-4x-12=0)   [ok, 10 steps]
+   method 2 of 2: completing the square
+  Add to both sides:  x^2-4*x-12+12=(0+12)
+  = x^2-4*x=12
+  Half the x coefficient, squared:  (-4/2)^2=4
+  Add to both sides:  x^2-4*x+4=(12+4)
+  Write the perfect square:  (x-2)^2=16
+  Take the square root of both sides:  x-2=±sqrt(16)
+  = x-2=±4
+  Add to both sides:  x-2+2=(±4+2)
+  = x=2±4
+  Two solutions:  x=-2, x=6
+   FlowCE answer: x=-2, x=6
+== solve(x^2+3x+1=0)   [ok, 10 steps]
+   method 2 of 2: completing the square
+  Subtract from both sides:  x^2+3*x+1-1=(0-1)
+  = x^2+3*x=-1
+  Half the x coefficient, squared:  (3/2)^2=9/4
+  Add to both sides:  x^2+3*x+9/4=(-1+9/4)
+  Write the perfect square:  (x+3/2)^2=5/4
+  Take the square root of both sides:  x+3/2=±sqrt(5/4)
+  = x+3/2=±sqrt(5)/2
+  Subtract from both sides:  x+3/2-3/2=(±sqrt(5)/2-3/2)
+  = x=-3/2±sqrt(5)/2
+  Two solutions:  x=(-3/2-sqrt(5)/2), x=(-3/2+sqrt(5)/2)
+   FlowCE answer: x=(-sqrt(5)-3)/2, x=(sqrt(5)-3)/2
+== solve(x^2-5x+3=0)   [ok, 10 steps]
+   method 2 of 2: completing the square
+  Subtract from both sides:  x^2-5*x+3-3=(0-3)
+  = x^2-5*x=-3
+  Half the x coefficient, squared:  (-5/2)^2=25/4
+  Add to both sides:  x^2-5*x+25/4=(-3+25/4)
+  Write the perfect square:  (x-5/2)^2=13/4
+  Take the square root of both sides:  x-5/2=±sqrt(13/4)
+  = x-5/2=±sqrt(13)/2
+  Add to both sides:  x-5/2+5/2=(±sqrt(13)/2+5/2)
+  = x=5/2±sqrt(13)/2
+  Two solutions:  x=(5/2-sqrt(13)/2), x=(5/2+sqrt(13)/2)
+   FlowCE answer: x=(-sqrt(13)+5)/2, x=(sqrt(13)+5)/2
+== solve(x^2+x-1=0)   [ok, 10 steps]
+   method 2 of 2: completing the square
+  Add to both sides:  x^2+x-1+1=(0+1)
+  = x^2+x=1
+  Half the x coefficient, squared:  (1/2)^2=1/4
+  Add to both sides:  x^2+x+1/4=(1+1/4)
+  Write the perfect square:  (x+1/2)^2=5/4
+  Take the square root of both sides:  x+1/2=±sqrt(5/4)
+  = x+1/2=±sqrt(5)/2
+  Subtract from both sides:  x+1/2-1/2=(±sqrt(5)/2-1/2)
+  = x=-1/2±sqrt(5)/2
+  Two solutions:  x=(-1/2-sqrt(5)/2), x=(-1/2+sqrt(5)/2)
+   FlowCE answer: x=(-sqrt(5)-1)/2, x=(sqrt(5)-1)/2
+== solve(x^2-x-3=0)   [ok, 10 steps]
+   method 2 of 2: completing the square
+  Add to both sides:  x^2-x-3+3=(0+3)
+  = x^2-x=3
+  Half the x coefficient, squared:  (-1/2)^2=1/4
+  Add to both sides:  x^2-x+1/4=(3+1/4)
+  Write the perfect square:  (x-1/2)^2=13/4
+  Take the square root of both sides:  x-1/2=±sqrt(13/4)
+  = x-1/2=±sqrt(13)/2
+  Add to both sides:  x-1/2+1/2=(±sqrt(13)/2+1/2)
+  = x=1/2±sqrt(13)/2
+  Two solutions:  x=(1/2-sqrt(13)/2), x=(1/2+sqrt(13)/2)
+   FlowCE answer: x=(-sqrt(13)+1)/2, x=(sqrt(13)+1)/2
+== solve(x^2+7x+11=0)   [ok, 10 steps]
+   method 2 of 2: completing the square
+  Subtract from both sides:  x^2+7*x+11-11=(0-11)
+  = x^2+7*x=-11
+  Half the x coefficient, squared:  (7/2)^2=49/4
+  Add to both sides:  x^2+7*x+49/4=(-11+49/4)
+  Write the perfect square:  (x+7/2)^2=5/4
+  Take the square root of both sides:  x+7/2=±sqrt(5/4)
+  = x+7/2=±sqrt(5)/2
+  Subtract from both sides:  x+7/2-7/2=(±sqrt(5)/2-7/2)
+  = x=-7/2±sqrt(5)/2
+  Two solutions:  x=(-7/2-sqrt(5)/2), x=(-7/2+sqrt(5)/2)
+   FlowCE answer: x=(-sqrt(5)-7)/2, x=(sqrt(5)-7)/2
+== solve(x^2-3x-1=0)   [ok, 10 steps]
+   method 2 of 2: completing the square
+  Add to both sides:  x^2-3*x-1+1=(0+1)
+  = x^2-3*x=1
+  Half the x coefficient, squared:  (-3/2)^2=9/4
+  Add to both sides:  x^2-3*x+9/4=(1+9/4)
+  Write the perfect square:  (x-3/2)^2=13/4
+  Take the square root of both sides:  x-3/2=±sqrt(13/4)
+  = x-3/2=±sqrt(13)/2
+  Add to both sides:  x-3/2+3/2=(±sqrt(13)/2+3/2)
+  = x=3/2±sqrt(13)/2
+  Two solutions:  x=(3/2-sqrt(13)/2), x=(3/2+sqrt(13)/2)
+   FlowCE answer: x=(-sqrt(13)+3)/2, x=(sqrt(13)+3)/2
+== solve(x^2-5x+6=0)   [ok, 10 steps]
+   method 2 of 2: completing the square
+  Subtract from both sides:  x^2-5*x+6-6=(0-6)
+  = x^2-5*x=-6
+  Half the x coefficient, squared:  (-5/2)^2=25/4
+  Add to both sides:  x^2-5*x+25/4=(-6+25/4)
+  Write the perfect square:  (x-5/2)^2=1/4
+  Take the square root of both sides:  x-5/2=±sqrt(1/4)
+  = x-5/2=±1/2
+  Add to both sides:  x-5/2+5/2=(±1/2+5/2)
+  = x=5/2±1/2
+  Two solutions:  x=2, x=3
+   FlowCE answer: x=2, x=3
+== solve(x^2-2x-3=0)   [ok, 10 steps]
+   method 2 of 2: completing the square
+  Add to both sides:  x^2-2*x-3+3=(0+3)
+  = x^2-2*x=3
+  Half the x coefficient, squared:  (-2/2)^2=1
+  Add to both sides:  x^2-2*x+1=(3+1)
+  Write the perfect square:  (x-1)^2=4
+  Take the square root of both sides:  x-1=±sqrt(4)
+  = x-1=±2
+  Add to both sides:  x-1+1=(±2+1)
+  = x=1±2
+  Two solutions:  x=-1, x=3
+   FlowCE answer: x=-1, x=3
+== solve(x^2+7x+10=0)   [ok, 10 steps]
+   method 2 of 2: completing the square
+  Subtract from both sides:  x^2+7*x+10-10=(0-10)
+  = x^2+7*x=-10
+  Half the x coefficient, squared:  (7/2)^2=49/4
+  Add to both sides:  x^2+7*x+49/4=(-10+49/4)
+  Write the perfect square:  (x+7/2)^2=9/4
+  Take the square root of both sides:  x+7/2=±sqrt(9/4)
+  = x+7/2=±3/2
+  Subtract from both sides:  x+7/2-7/2=(±3/2-7/2)
+  = x=-7/2±3/2
+  Two solutions:  x=-5, x=-2
+   FlowCE answer: x=-5, x=-2
+== solve(x^2-9x+8=0)   [ok, 10 steps]
+   method 2 of 2: completing the square
+  Subtract from both sides:  x^2-9*x+8-8=(0-8)
+  = x^2-9*x=-8
+  Half the x coefficient, squared:  (-9/2)^2=81/4
+  Add to both sides:  x^2-9*x+81/4=(-8+81/4)
+  Write the perfect square:  (x-9/2)^2=49/4
+  Take the square root of both sides:  x-9/2=±sqrt(49/4)
+  = x-9/2=±7/2
+  Add to both sides:  x-9/2+9/2=(±7/2+9/2)
+  = x=9/2±7/2
+  Two solutions:  x=1, x=8
+   FlowCE answer: x=1, x=8
+== solve(x^2+x-6=0)   [ok, 10 steps]
+   method 2 of 2: completing the square
+  Add to both sides:  x^2+x-6+6=(0+6)
+  = x^2+x=6
+  Half the x coefficient, squared:  (1/2)^2=1/4
+  Add to both sides:  x^2+x+1/4=(6+1/4)
+  Write the perfect square:  (x+1/2)^2=25/4
+  Take the square root of both sides:  x+1/2=±sqrt(25/4)
+  = x+1/2=±5/2
+  Subtract from both sides:  x+1/2-1/2=(±5/2-1/2)
+  = x=-1/2±5/2
+  Two solutions:  x=-3, x=2
+   FlowCE answer: x=-3, x=2
+== solve(x^2-x-12=0)   [ok, 10 steps]
+   method 2 of 2: completing the square
+  Add to both sides:  x^2-x-12+12=(0+12)
+  = x^2-x=12
+  Half the x coefficient, squared:  (-1/2)^2=1/4
+  Add to both sides:  x^2-x+1/4=(12+1/4)
+  Write the perfect square:  (x-1/2)^2=49/4
+  Take the square root of both sides:  x-1/2=±sqrt(49/4)
+  = x-1/2=±7/2
+  Add to both sides:  x-1/2+1/2=(±7/2+1/2)
+  = x=1/2±7/2
+  Two solutions:  x=-3, x=4
+   FlowCE answer: x=-3, x=4
+== solve(x^2+6x=0)   [ok, 8 steps]
+   method 2 of 2: completing the square
+  Half the x coefficient, squared:  (6/2)^2=9
+  Add to both sides:  x^2+6*x+9=(0+9)
+  Write the perfect square:  (x+3)^2=9
+  Take the square root of both sides:  x+3=±sqrt(9)
+  = x+3=±3
+  Subtract from both sides:  x+3-3=(±3-3)
+  = x=-3±3
+  Two solutions:  x=-6, x=0
+   FlowCE answer: x=-6, x=0
+== solve(x^2-8x=0)   [ok, 8 steps]
+   method 2 of 2: completing the square
+  Half the x coefficient, squared:  (-8/2)^2=16
+  Add to both sides:  x^2-8*x+16=(0+16)
+  Write the perfect square:  (x-4)^2=16
+  Take the square root of both sides:  x-4=±sqrt(16)
+  = x-4=±4
+  Add to both sides:  x-4+4=(±4+4)
+  = x=4±4
+  Two solutions:  x=0, x=8
+   FlowCE answer: x=0, x=8
+== solve(x^2+5x=0)   [ok, 8 steps]
+   method 2 of 2: completing the square
+  Half the x coefficient, squared:  (5/2)^2=25/4
+  Add to both sides:  x^2+5*x+25/4=(0+25/4)
+  Write the perfect square:  (x+5/2)^2=25/4
+  Take the square root of both sides:  x+5/2=±sqrt(25/4)
+  = x+5/2=±5/2
+  Subtract from both sides:  x+5/2-5/2=(±5/2-5/2)
+  = x=-5/2±5/2
+  Two solutions:  x=-5, x=0
+   FlowCE answer: x=-5, x=0
+== solve(x^2-6x+9=0)   [ok, 8 steps]
+   method 2 of 2: completing the square
+  Subtract from both sides:  x^2-6*x+9-9=(0-9)
+  = x^2-6*x=-9
+  Half the x coefficient, squared:  (-6/2)^2=9
+  Add to both sides:  x^2-6*x+9=(-9+9)
+  Write the perfect square:  (x-3)^2=0
+  Take the square root of both sides:  x-3=0
+  Add to both sides:  x-3+3=(0+3)
+  = x=3
+   FlowCE answer: x=3
+== solve(x^2+10x+25=0)   [ok, 8 steps]
+   method 2 of 2: completing the square
+  Subtract from both sides:  x^2+10*x+25-25=(0-25)
+  = x^2+10*x=-25
+  Half the x coefficient, squared:  (10/2)^2=25
+  Add to both sides:  x^2+10*x+25=(-25+25)
+  Write the perfect square:  (x+5)^2=0
+  Take the square root of both sides:  x+5=0
+  Subtract from both sides:  x+5-5=(0-5)
+  = x=-5
+   FlowCE answer: x=-5
+== solve(x^2+x+1/4=0)   [ok, 12 steps]
+   method 2 of 2: completing the square
+  Multiply both sides by the common denominator:  4*(x^2+x+1/4)=(4*0)
+  = 4*x^2+4*x+1=0
+  Subtract from both sides:  4*x^2+4*x+1-1=(0-1)
+  = 4*x^2+4*x=-1
+  Divide both sides:  (4*x^2+4*x)/4=((-1)/4)
+  = x^2+x=(-1/4)
+  Half the x coefficient, squared:  (1/2)^2=1/4
+  Add to both sides:  x^2+x+1/4=(-1/4+1/4)
+  Write the perfect square:  (x+1/2)^2=0
+  Take the square root of both sides:  x+1/2=0
+  Subtract from both sides:  x+1/2-1/2=(0-1/2)
+  = x=-1/2
+   FlowCE answer: x=-1/2
+== solve(x^2-4x+4=0)   [ok, 8 steps]
+   method 2 of 2: completing the square
+  Subtract from both sides:  x^2-4*x+4-4=(0-4)
+  = x^2-4*x=-4
+  Half the x coefficient, squared:  (-4/2)^2=4
+  Add to both sides:  x^2-4*x+4=(-4+4)
+  Write the perfect square:  (x-2)^2=0
+  Take the square root of both sides:  x-2=0
+  Add to both sides:  x-2+2=(0+2)
+  = x=2
+   FlowCE answer: x=2
+== solve(x^2+2x+5=0)   [ok, 11 steps]
+   method 2 of 2: completing the square
+  Subtract from both sides:  x^2+2*x+5-5=(0-5)
+  = x^2+2*x=-5
+  Half the x coefficient, squared:  (2/2)^2=1
+  Add to both sides:  x^2+2*x+1=(-5+1)
+  Write the perfect square:  (x+1)^2=-4
+  A square is never negative: no real solution:  (-4)<0
+  Complex solutions:  x+1=±sqrt(-4)
+  = x+1=±2*i
+  Subtract from both sides:  x+1-1=(±2*i-1)
+  = x=-1±2*i
+  Two solutions:  x=(-1+2*i), x=(-1-2*i)
+   FlowCE answer: x=-1+2*i, x=-1-2*i
+== solve(x^2+4x+10=0)   [ok, 11 steps]
+   method 2 of 2: completing the square
+  Subtract from both sides:  x^2+4*x+10-10=(0-10)
+  = x^2+4*x=-10
+  Half the x coefficient, squared:  (4/2)^2=4
+  Add to both sides:  x^2+4*x+4=(-10+4)
+  Write the perfect square:  (x+2)^2=-6
+  A square is never negative: no real solution:  (-6)<0
+  Complex solutions:  x+2=±sqrt(-6)
+  = x+2=±i*sqrt(6)
+  Subtract from both sides:  x+2-2=(±i*sqrt(6)-2)
+  = x=-2±i*sqrt(6)
+  Two solutions:  x=(-2+i*sqrt(6)), x=(-2-i*sqrt(6))
+   FlowCE answer: x=-2+i*sqrt(6), x=-2-i*sqrt(6)
+== solve(x^2-6x+13=0)   [ok, 11 steps]
+   method 2 of 2: completing the square
+  Subtract from both sides:  x^2-6*x+13-13=(0-13)
+  = x^2-6*x=-13
+  Half the x coefficient, squared:  (-6/2)^2=9
+  Add to both sides:  x^2-6*x+9=(-13+9)
+  Write the perfect square:  (x-3)^2=-4
+  A square is never negative: no real solution:  (-4)<0
+  Complex solutions:  x-3=±sqrt(-4)
+  = x-3=±2*i
+  Add to both sides:  x-3+3=(±2*i+3)
+  = x=3±2*i
+  Two solutions:  x=(3+2*i), x=(3-2*i)
+   FlowCE answer: x=3+2*i, x=3-2*i
+== solve(x^2+x+1=0)   [ok, 11 steps]
+   method 2 of 2: completing the square
+  Subtract from both sides:  x^2+x+1-1=(0-1)
+  = x^2+x=-1
+  Half the x coefficient, squared:  (1/2)^2=1/4
+  Add to both sides:  x^2+x+1/4=(-1+1/4)
+  Write the perfect square:  (x+1/2)^2=-3/4
+  A square is never negative: no real solution:  (-3/4)<0
+  Complex solutions:  x+1/2=±sqrt(-3/4)
+  = x+1/2=±i*sqrt(3)/2
+  Subtract from both sides:  x+1/2-1/2=(±i*sqrt(3)/2-1/2)
+  = x=-1/2±i*sqrt(3)/2
+  Two solutions:  x=(-1/2+i*sqrt(3)/2), x=(-1/2-i*sqrt(3)/2)
+   FlowCE answer: x=(-1+i*sqrt(3))/2, x=(-1-i*sqrt(3))/2
+== solve(x^2-3x+5=0)   [ok, 11 steps]
+   method 2 of 2: completing the square
+  Subtract from both sides:  x^2-3*x+5-5=(0-5)
+  = x^2-3*x=-5
+  Half the x coefficient, squared:  (-3/2)^2=9/4
+  Add to both sides:  x^2-3*x+9/4=(-5+9/4)
+  Write the perfect square:  (x-3/2)^2=-11/4
+  A square is never negative: no real solution:  (-11/4)<0
+  Complex solutions:  x-3/2=±sqrt(-11/4)
+  = x-3/2=±i*sqrt(11)/2
+  Add to both sides:  x-3/2+3/2=(±i*sqrt(11)/2+3/2)
+  = x=3/2±i*sqrt(11)/2
+  Two solutions:  x=(3/2+i*sqrt(11)/2), x=(3/2-i*sqrt(11)/2)
+   FlowCE answer: x=(3+i*sqrt(11))/2, x=(3-i*sqrt(11))/2
+== solve(2x^2+3x-4=0)   [ok, 12 steps]
+   method 2 of 2: completing the square
+  Add to both sides:  2*x^2+3*x-4+4=(0+4)
+  = 2*x^2+3*x=4
+  Divide both sides:  (2*x^2+3*x)/2=(4/2)
+  = x^2+3/2*x=2
+  Half the x coefficient, squared:  ((3/2)/2)^2=9/16
+  Add to both sides:  x^2+3/2*x+9/16=(2+9/16)
+  Write the perfect square:  (x+3/4)^2=41/16
+  Take the square root of both sides:  x+3/4=±sqrt(41/16)
+  = x+3/4=±sqrt(41)/4
+  Subtract from both sides:  x+3/4-3/4=(±sqrt(41)/4-3/4)
+  = x=-3/4±sqrt(41)/4
+  Two solutions:  x=(-3/4-sqrt(41)/4), x=(-3/4+sqrt(41)/4)
+   FlowCE answer: x=(-sqrt(41)-3)/4, x=(sqrt(41)-3)/4
+== solve(2x^2+8x+3=0)   [ok, 12 steps]
+   method 2 of 2: completing the square
+  Subtract from both sides:  2*x^2+8*x+3-3=(0-3)
+  = 2*x^2+8*x=-3
+  Divide both sides:  (2*x^2+8*x)/2=((-3)/2)
+  = x^2+4*x=(-3/2)
+  Half the x coefficient, squared:  (4/2)^2=4
+  Add to both sides:  x^2+4*x+4=(-3/2+4)
+  Write the perfect square:  (x+2)^2=5/2
+  Take the square root of both sides:  x+2=±sqrt(5/2)
+  = x+2=±sqrt(10)/2
+  Subtract from both sides:  x+2-2=(±sqrt(10)/2-2)
+  = x=-2±sqrt(10)/2
+  Two solutions:  x=(-2-sqrt(10)/2), x=(-2+sqrt(10)/2)
+   FlowCE answer: x=(-sqrt(10)-4)/2, x=(sqrt(10)-4)/2
+== solve(3x^2-6x-1=0)   [ok, 12 steps]
+   method 2 of 2: completing the square
+  Add to both sides:  3*x^2-6*x-1+1=(0+1)
+  = 3*x^2-6*x=1
+  Divide both sides:  (3*x^2-6*x)/3=(1/3)
+  = x^2-2*x=(1/3)
+  Half the x coefficient, squared:  (-2/2)^2=1
+  Add to both sides:  x^2-2*x+1=(1/3+1)
+  Write the perfect square:  (x-1)^2=4/3
+  Take the square root of both sides:  x-1=±sqrt(4/3)
+  = x-1=±2*sqrt(3)/3
+  Add to both sides:  x-1+1=(±2*sqrt(3)/3+1)
+  = x=1±2*sqrt(3)/3
+  Two solutions:  x=(1-2*sqrt(3)/3), x=(1+2*sqrt(3)/3)
+   FlowCE answer: x=(-2*sqrt(3)+3)/3, x=(2*sqrt(3)+3)/3
+== solve(3x^2+5x+1=0)   [ok, 12 steps]
+   method 2 of 2: completing the square
+  Subtract from both sides:  3*x^2+5*x+1-1=(0-1)
+  = 3*x^2+5*x=-1
+  Divide both sides:  (3*x^2+5*x)/3=((-1)/3)
+  = x^2+5/3*x=(-1/3)
+  Half the x coefficient, squared:  ((5/3)/2)^2=25/36
+  Add to both sides:  x^2+5/3*x+25/36=(-1/3+25/36)
+  Write the perfect square:  (x+5/6)^2=13/36
+  Take the square root of both sides:  x+5/6=±sqrt(13/36)
+  = x+5/6=±sqrt(13)/6
+  Subtract from both sides:  x+5/6-5/6=(±sqrt(13)/6-5/6)
+  = x=-5/6±sqrt(13)/6
+  Two solutions:  x=(-5/6-sqrt(13)/6), x=(-5/6+sqrt(13)/6)
+   FlowCE answer: x=(-sqrt(13)-5)/6, x=(sqrt(13)-5)/6
+== solve(2x^2-4x+1=0)   [ok, 12 steps]
+   method 2 of 2: completing the square
+  Subtract from both sides:  2*x^2-4*x+1-1=(0-1)
+  = 2*x^2-4*x=-1
+  Divide both sides:  (2*x^2-4*x)/2=((-1)/2)
+  = x^2-2*x=(-1/2)
+  Half the x coefficient, squared:  (-2/2)^2=1
+  Add to both sides:  x^2-2*x+1=(-1/2+1)
+  Write the perfect square:  (x-1)^2=1/2
+  Take the square root of both sides:  x-1=±sqrt(1/2)
+  = x-1=±sqrt(2)/2
+  Add to both sides:  x-1+1=(±sqrt(2)/2+1)
+  = x=1±sqrt(2)/2
+  Two solutions:  x=(1-sqrt(2)/2), x=(1+sqrt(2)/2)
+   FlowCE answer: x=(-sqrt(2)+2)/2, x=(sqrt(2)+2)/2
+== solve(4x^2+4x-1=0)   [ok, 12 steps]
+   method 2 of 2: completing the square
+  Add to both sides:  4*x^2+4*x-1+1=(0+1)
+  = 4*x^2+4*x=1
+  Divide both sides:  (4*x^2+4*x)/4=(1/4)
+  = x^2+x=(1/4)
+  Half the x coefficient, squared:  (1/2)^2=1/4
+  Add to both sides:  x^2+x+1/4=(1/4+1/4)
+  Write the perfect square:  (x+1/2)^2=1/2
+  Take the square root of both sides:  x+1/2=±sqrt(1/2)
+  = x+1/2=±sqrt(2)/2
+  Subtract from both sides:  x+1/2-1/2=(±sqrt(2)/2-1/2)
+  = x=-1/2±sqrt(2)/2
+  Two solutions:  x=(-1/2-sqrt(2)/2), x=(-1/2+sqrt(2)/2)
+   FlowCE answer: x=(-sqrt(2)-1)/2, x=(sqrt(2)-1)/2
+== solve(5x^2-10x+2=0)   [ok, 12 steps]
+   method 2 of 2: completing the square
+  Subtract from both sides:  5*x^2-10*x+2-2=(0-2)
+  = 5*x^2-10*x=-2
+  Divide both sides:  (5*x^2-10*x)/5=((-2)/5)
+  = x^2-2*x=(-2/5)
+  Half the x coefficient, squared:  (-2/2)^2=1
+  Add to both sides:  x^2-2*x+1=(-2/5+1)
+  Write the perfect square:  (x-1)^2=3/5
+  Take the square root of both sides:  x-1=±sqrt(3/5)
+  = x-1=±sqrt(15)/5
+  Add to both sides:  x-1+1=(±sqrt(15)/5+1)
+  = x=1±sqrt(15)/5
+  Two solutions:  x=(1-sqrt(15)/5), x=(1+sqrt(15)/5)
+   FlowCE answer: x=(-sqrt(15)+5)/5, x=(sqrt(15)+5)/5
+== solve(2x^2+5x-3=0)   [ok, 12 steps]
+   method 2 of 2: completing the square
+  Add to both sides:  2*x^2+5*x-3+3=(0+3)
+  = 2*x^2+5*x=3
+  Divide both sides:  (2*x^2+5*x)/2=(3/2)
+  = x^2+5/2*x=(3/2)
+  Half the x coefficient, squared:  ((5/2)/2)^2=25/16
+  Add to both sides:  x^2+5/2*x+25/16=(3/2+25/16)
+  Write the perfect square:  (x+5/4)^2=49/16
+  Take the square root of both sides:  x+5/4=±sqrt(49/16)
+  = x+5/4=±7/4
+  Subtract from both sides:  x+5/4-5/4=(±7/4-5/4)
+  = x=-5/4±7/4
+  Two solutions:  x=-3, x=(1/2)
+   FlowCE answer: x=-3, x=1/2
+== solve(6x^2+x-2=0)   [ok, 12 steps]
+   method 2 of 2: completing the square
+  Add to both sides:  6*x^2+x-2+2=(0+2)
+  = 6*x^2+x=2
+  Divide both sides:  (6*x^2+x)/6=(2/6)
+  = x^2+1/6*x=(1/3)
+  Half the x coefficient, squared:  ((1/6)/2)^2=1/144
+  Add to both sides:  x^2+1/6*x+1/144=(1/3+1/144)
+  Write the perfect square:  (x+1/12)^2=49/144
+  Take the square root of both sides:  x+1/12=±sqrt(49/144)
+  = x+1/12=±7/12
+  Subtract from both sides:  x+1/12-1/12=(±7/12-1/12)
+  = x=-1/12±7/12
+  Two solutions:  x=(-2/3), x=(1/2)
+   FlowCE answer: x=-2/3, x=1/2
+== solve(4x^2-12x+9=0)   [ok, 10 steps]
+   method 2 of 2: completing the square
+  Subtract from both sides:  4*x^2-12*x+9-9=(0-9)
+  = 4*x^2-12*x=-9
+  Divide both sides:  (4*x^2-12*x)/4=((-9)/4)
+  = x^2-3*x=(-9/4)
+  Half the x coefficient, squared:  (-3/2)^2=9/4
+  Add to both sides:  x^2-3*x+9/4=(-9/4+9/4)
+  Write the perfect square:  (x-3/2)^2=0
+  Take the square root of both sides:  x-3/2=0
+  Add to both sides:  x-3/2+3/2=(0+3/2)
+  = x=3/2
+   FlowCE answer: x=3/2
+== solve(9x^2+6x+1=0)   [ok, 10 steps]
+   method 2 of 2: completing the square
+  Subtract from both sides:  9*x^2+6*x+1-1=(0-1)
+  = 9*x^2+6*x=-1
+  Divide both sides:  (9*x^2+6*x)/9=((-1)/9)
+  = x^2+2/3*x=(-1/9)
+  Half the x coefficient, squared:  ((2/3)/2)^2=1/9
+  Add to both sides:  x^2+2/3*x+1/9=(-1/9+1/9)
+  Write the perfect square:  (x+1/3)^2=0
+  Take the square root of both sides:  x+1/3=0
+  Subtract from both sides:  x+1/3-1/3=(0-1/3)
+  = x=-1/3
+   FlowCE answer: x=-1/3
+== solve(2x^2+2x+3=0)   [ok, 13 steps]
+   method 2 of 2: completing the square
+  Subtract from both sides:  2*x^2+2*x+3-3=(0-3)
+  = 2*x^2+2*x=-3
+  Divide both sides:  (2*x^2+2*x)/2=((-3)/2)
+  = x^2+x=(-3/2)
+  Half the x coefficient, squared:  (1/2)^2=1/4
+  Add to both sides:  x^2+x+1/4=(-3/2+1/4)
+  Write the perfect square:  (x+1/2)^2=-5/4
+  A square is never negative: no real solution:  (-5/4)<0
+  Complex solutions:  x+1/2=±sqrt(-5/4)
+  = x+1/2=±i*sqrt(5)/2
+  Subtract from both sides:  x+1/2-1/2=(±i*sqrt(5)/2-1/2)
+  = x=-1/2±i*sqrt(5)/2
+  Two solutions:  x=(-1/2+i*sqrt(5)/2), x=(-1/2-i*sqrt(5)/2)
+   FlowCE answer: x=(-1+i*sqrt(5))/2, x=(-1-i*sqrt(5))/2
+== solve(3x^2-2x+4=0)   [ok, 13 steps]
+   method 2 of 2: completing the square
+  Subtract from both sides:  3*x^2-2*x+4-4=(0-4)
+  = 3*x^2-2*x=-4
+  Divide both sides:  (3*x^2-2*x)/3=((-4)/3)
+  = x^2-2/3*x=(-4/3)
+  Half the x coefficient, squared:  ((-2/3)/2)^2=1/9
+  Add to both sides:  x^2-2/3*x+1/9=(-4/3+1/9)
+  Write the perfect square:  (x-1/3)^2=-11/9
+  A square is never negative: no real solution:  (-11/9)<0
+  Complex solutions:  x-1/3=±sqrt(-11/9)
+  = x-1/3=±i*sqrt(11)/3
+  Add to both sides:  x-1/3+1/3=(±i*sqrt(11)/3+1/3)
+  = x=1/3±i*sqrt(11)/3
+  Two solutions:  x=(1/3+i*sqrt(11)/3), x=(1/3-i*sqrt(11)/3)
+   FlowCE answer: x=(1+i*sqrt(11))/3, x=(1-i*sqrt(11))/3
+== solve(2x^2-7x=0)   [ok, 10 steps]
+   method 2 of 2: completing the square
+  Divide both sides:  (2*x^2-7*x)/2=(0/2)
+  = x^2-7/2*x=0
+  Half the x coefficient, squared:  ((-7/2)/2)^2=49/16
+  Add to both sides:  x^2-7/2*x+49/16=(0+49/16)
+  Write the perfect square:  (x-7/4)^2=49/16
+  Take the square root of both sides:  x-7/4=±sqrt(49/16)
+  = x-7/4=±7/4
+  Add to both sides:  x-7/4+7/4=(±7/4+7/4)
+  = x=7/4±7/4
+  Two solutions:  x=0, x=(7/2)
+   FlowCE answer: x=0, x=7/2
+== solve(-x^2+4x-1=0)   [ok, 10 steps]
+   method 2 of 2: completing the square
+  Move every term to one side:  x^2-4*x+1=0
+  Subtract from both sides:  x^2-4*x+1-1=(0-1)
+  = x^2-4*x=-1
+  Half the x coefficient, squared:  (-4/2)^2=4
+  Add to both sides:  x^2-4*x+4=(-1+4)
+  Write the perfect square:  (x-2)^2=3
+  Take the square root of both sides:  x-2=±sqrt(3)
+  Add to both sides:  x-2+2=(±sqrt(3)+2)
+  = x=2±sqrt(3)
+  Two solutions:  x=(2-sqrt(3)), x=(2+sqrt(3))
+   FlowCE answer: x=-sqrt(3)+2, x=sqrt(3)+2
+== solve(-2x^2+6x+3=0)   [ok, 13 steps]
+   method 2 of 2: completing the square
+  Move every term to one side:  2*x^2-6*x-3=0
+  Add to both sides:  2*x^2-6*x-3+3=(0+3)
+  = 2*x^2-6*x=3
+  Divide both sides:  (2*x^2-6*x)/2=(3/2)
+  = x^2-3*x=(3/2)
+  Half the x coefficient, squared:  (-3/2)^2=9/4
+  Add to both sides:  x^2-3*x+9/4=(3/2+9/4)
+  Write the perfect square:  (x-3/2)^2=15/4
+  Take the square root of both sides:  x-3/2=±sqrt(15/4)
+  = x-3/2=±sqrt(15)/2
+  Add to both sides:  x-3/2+3/2=(±sqrt(15)/2+3/2)
+  = x=3/2±sqrt(15)/2
+  Two solutions:  x=(3/2-sqrt(15)/2), x=(3/2+sqrt(15)/2)
+   FlowCE answer: x=(-sqrt(15)+3)/2, x=(sqrt(15)+3)/2
+== solve(-x^2-6x-9=0)   [ok, 9 steps]
+   method 2 of 2: completing the square
+  Move every term to one side:  x^2+6*x+9=0
+  Subtract from both sides:  x^2+6*x+9-9=(0-9)
+  = x^2+6*x=-9
+  Half the x coefficient, squared:  (6/2)^2=9
+  Add to both sides:  x^2+6*x+9=(-9+9)
+  Write the perfect square:  (x+3)^2=0
+  Take the square root of both sides:  x+3=0
+  Subtract from both sides:  x+3-3=(0-3)
+  = x=-3
+   FlowCE answer: x=-3
+== solve(x^2+3x=2x+7)   [ok, 11 steps]
+   method 2 of 2: completing the square
+  Move every term to one side:  x^2+x-7=0
+  Add to both sides:  x^2+x-7+7=(0+7)
+  = x^2+x=7
+  Half the x coefficient, squared:  (1/2)^2=1/4
+  Add to both sides:  x^2+x+1/4=(7+1/4)
+  Write the perfect square:  (x+1/2)^2=29/4
+  Take the square root of both sides:  x+1/2=±sqrt(29/4)
+  = x+1/2=±sqrt(29)/2
+  Subtract from both sides:  x+1/2-1/2=(±sqrt(29)/2-1/2)
+  = x=-1/2±sqrt(29)/2
+  Two solutions:  x=(-1/2-sqrt(29)/2), x=(-1/2+sqrt(29)/2)
+   FlowCE answer: x=(-sqrt(29)-1)/2, x=(sqrt(29)-1)/2
+== solve(x^2=4x+1)   [ok, 10 steps]
+   method 2 of 2: completing the square
+  Move every term to one side:  x^2-4*x-1=0
+  Add to both sides:  x^2-4*x-1+1=(0+1)
+  = x^2-4*x=1
+  Half the x coefficient, squared:  (-4/2)^2=4
+  Add to both sides:  x^2-4*x+4=(1+4)
+  Write the perfect square:  (x-2)^2=5
+  Take the square root of both sides:  x-2=±sqrt(5)
+  Add to both sides:  x-2+2=(±sqrt(5)+2)
+  = x=2±sqrt(5)
+  Two solutions:  x=(2-sqrt(5)), x=(2+sqrt(5))
+   FlowCE answer: x=-sqrt(5)+2, x=sqrt(5)+2
+== solve(3x^2-5x=2x^2+2x-4)   [ok, 11 steps]
+   method 2 of 2: completing the square
+  Move every term to one side:  x^2-7*x+4=0
+  Subtract from both sides:  x^2-7*x+4-4=(0-4)
+  = x^2-7*x=-4
+  Half the x coefficient, squared:  (-7/2)^2=49/4
+  Add to both sides:  x^2-7*x+49/4=(-4+49/4)
+  Write the perfect square:  (x-7/2)^2=33/4
+  Take the square root of both sides:  x-7/2=±sqrt(33/4)
+  = x-7/2=±sqrt(33)/2
+  Add to both sides:  x-7/2+7/2=(±sqrt(33)/2+7/2)
+  = x=7/2±sqrt(33)/2
+  Two solutions:  x=(7/2-sqrt(33)/2), x=(7/2+sqrt(33)/2)
+   FlowCE answer: x=(-sqrt(33)+7)/2, x=(sqrt(33)+7)/2
+== solve(x^2+5=2x)   [ok, 12 steps]
+   method 2 of 2: completing the square
+  Move every term to one side:  x^2-2*x+5=0
+  Subtract from both sides:  x^2-2*x+5-5=(0-5)
+  = x^2-2*x=-5
+  Half the x coefficient, squared:  (-2/2)^2=1
+  Add to both sides:  x^2-2*x+1=(-5+1)
+  Write the perfect square:  (x-1)^2=-4
+  A square is never negative: no real solution:  (-4)<0
+  Complex solutions:  x-1=±sqrt(-4)
+  = x-1=±2*i
+  Add to both sides:  x-1+1=(±2*i+1)
+  = x=1±2*i
+  Two solutions:  x=(1+2*i), x=(1-2*i)
+   FlowCE answer: x=1+2*i, x=1-2*i
+== solve(2x^2+x=x^2-3x+6)   [ok, 10 steps]
+   method 2 of 2: completing the square
+  Move every term to one side:  x^2+4*x-6=0
+  Add to both sides:  x^2+4*x-6+6=(0+6)
+  = x^2+4*x=6
+  Half the x coefficient, squared:  (4/2)^2=4
+  Add to both sides:  x^2+4*x+4=(6+4)
+  Write the perfect square:  (x+2)^2=10
+  Take the square root of both sides:  x+2=±sqrt(10)
+  Subtract from both sides:  x+2-2=(±sqrt(10)-2)
+  = x=-2±sqrt(10)
+  Two solutions:  x=(-2-sqrt(10)), x=(-2+sqrt(10))
+   FlowCE answer: x=-sqrt(10)-2, x=sqrt(10)-2
+== solve((x+1)^2=2x+8)   [ok, 3 steps]
+  Isolate the square:  x^2=7
+  Square root of both sides:  x=±sqrt(7)
+  Two solutions:  x=(-sqrt(7)), x=(sqrt(7))
+   FlowCE answer: x=-sqrt(7), x=sqrt(7)
+== solve(x(x+4)=3)   [ok, 10 steps]
+   method 2 of 2: completing the square
+  Move every term to one side:  x^2+4*x-3=0
+  Add to both sides:  x^2+4*x-3+3=(0+3)
+  = x^2+4*x=3
+  Half the x coefficient, squared:  (4/2)^2=4
+  Add to both sides:  x^2+4*x+4=(3+4)
+  Write the perfect square:  (x+2)^2=7
+  Take the square root of both sides:  x+2=±sqrt(7)
+  Subtract from both sides:  x+2-2=(±sqrt(7)-2)
+  = x=-2±sqrt(7)
+  Two solutions:  x=(-2-sqrt(7)), x=(-2+sqrt(7))
+   FlowCE answer: x=-sqrt(7)-2, x=sqrt(7)-2
+== solve((x-2)*(x+3)=5)   [ok, 11 steps]
+   method 2 of 2: completing the square
+  Move every term to one side:  x^2+x-11=0
+  Add to both sides:  x^2+x-11+11=(0+11)
+  = x^2+x=11
+  Half the x coefficient, squared:  (1/2)^2=1/4
+  Add to both sides:  x^2+x+1/4=(11+1/4)
+  Write the perfect square:  (x+1/2)^2=45/4
+  Take the square root of both sides:  x+1/2=±sqrt(45/4)
+  = x+1/2=±3*sqrt(5)/2
+  Subtract from both sides:  x+1/2-1/2=(±3*sqrt(5)/2-1/2)
+  = x=-1/2±3*sqrt(5)/2
+  Two solutions:  x=(-1/2-3*sqrt(5)/2), x=(-1/2+3*sqrt(5)/2)
+   FlowCE answer: x=(-3*sqrt(5)-1)/2, x=(3*sqrt(5)-1)/2
+== solve(2(x^2+x)=x+7)   [ok, 13 steps]
+   method 2 of 2: completing the square
+  Move every term to one side:  2*x^2+x-7=0
+  Add to both sides:  2*x^2+x-7+7=(0+7)
+  = 2*x^2+x=7
+  Divide both sides:  (2*x^2+x)/2=(7/2)
+  = x^2+1/2*x=(7/2)
+  Half the x coefficient, squared:  ((1/2)/2)^2=1/16
+  Add to both sides:  x^2+1/2*x+1/16=(7/2+1/16)
+  Write the perfect square:  (x+1/4)^2=57/16
+  Take the square root of both sides:  x+1/4=±sqrt(57/16)
+  = x+1/4=±sqrt(57)/4
+  Subtract from both sides:  x+1/4-1/4=(±sqrt(57)/4-1/4)
+  = x=-1/4±sqrt(57)/4
+  Two solutions:  x=(-1/4-sqrt(57)/4), x=(-1/4+sqrt(57)/4)
+   FlowCE answer: x=(-sqrt(57)-1)/4, x=(sqrt(57)-1)/4
+== solve(x^2/2+x-1=0)   [ok, 12 steps]
+   method 2 of 2: completing the square
+  Move every term to one side:  1/2*x^2+x-1=0
+  Multiply both sides by the common denominator:  2*(1/2*x^2+x-1)=(2*0)
+  = x^2+2*x-2=0
+  Add to both sides:  x^2+2*x-2+2=(0+2)
+  = x^2+2*x=2
+  Half the x coefficient, squared:  (2/2)^2=1
+  Add to both sides:  x^2+2*x+1=(2+1)
+  Write the perfect square:  (x+1)^2=3
+  Take the square root of both sides:  x+1=±sqrt(3)
+  Subtract from both sides:  x+1-1=(±sqrt(3)-1)
+  = x=-1±sqrt(3)
+  Two solutions:  x=(-1-sqrt(3)), x=(-1+sqrt(3))
+   FlowCE answer: x=-sqrt(3)-1, x=sqrt(3)-1
+== solve(x^2+x/3-1=0)   [ok, 15 steps]
+   method 2 of 2: completing the square
+  Move every term to one side:  x^2+1/3*x-1=0
+  Multiply both sides by the common denominator:  3*(x^2+1/3*x-1)=(3*0)
+  = 3*x^2+x-3=0
+  Add to both sides:  3*x^2+x-3+3=(0+3)
+  = 3*x^2+x=3
+  Divide both sides:  (3*x^2+x)/3=(3/3)
+  = x^2+1/3*x=1
+  Half the x coefficient, squared:  ((1/3)/2)^2=1/36
+  Add to both sides:  x^2+1/3*x+1/36=(1+1/36)
+  Write the perfect square:  (x+1/6)^2=37/36
+  Take the square root of both sides:  x+1/6=±sqrt(37/36)
+  = x+1/6=±sqrt(37)/6
+  Subtract from both sides:  x+1/6-1/6=(±sqrt(37)/6-1/6)
+  = x=-1/6±sqrt(37)/6
+  Two solutions:  x=(-1/6-sqrt(37)/6), x=(-1/6+sqrt(37)/6)
+   FlowCE answer: x=(-sqrt(37)-1)/6, x=(sqrt(37)-1)/6
+== solve(1/2*x^2-3x+2=0)   [ok, 11 steps]
+   method 2 of 2: completing the square
+  Multiply both sides by the common denominator:  2*(1/2*x^2-3*x+2)=(2*0)
+  = x^2-6*x+4=0
+  Subtract from both sides:  x^2-6*x+4-4=(0-4)
+  = x^2-6*x=-4
+  Half the x coefficient, squared:  (-6/2)^2=9
+  Add to both sides:  x^2-6*x+9=(-4+9)
+  Write the perfect square:  (x-3)^2=5
+  Take the square root of both sides:  x-3=±sqrt(5)
+  Add to both sides:  x-3+3=(±sqrt(5)+3)
+  = x=3±sqrt(5)
+  Two solutions:  x=(3-sqrt(5)), x=(3+sqrt(5))
+   FlowCE answer: x=-sqrt(5)+3, x=sqrt(5)+3
+== solve(x^2/4+x/2=3)   [ok, 12 steps]
+   method 2 of 2: completing the square
+  Move every term to one side:  1/4*x^2+1/2*x-3=0
+  Multiply both sides by the common denominator:  4*(1/4*x^2+1/2*x-3)=(4*0)
+  = x^2+2*x-12=0
+  Add to both sides:  x^2+2*x-12+12=(0+12)
+  = x^2+2*x=12
+  Half the x coefficient, squared:  (2/2)^2=1
+  Add to both sides:  x^2+2*x+1=(12+1)
+  Write the perfect square:  (x+1)^2=13
+  Take the square root of both sides:  x+1=±sqrt(13)
+  Subtract from both sides:  x+1-1=(±sqrt(13)-1)
+  = x=-1±sqrt(13)
+  Two solutions:  x=(-1-sqrt(13)), x=(-1+sqrt(13))
+   FlowCE answer: x=-sqrt(13)-1, x=sqrt(13)-1
+== solve(x^2=9)   [ok, 3 steps]
+  Square root of both sides:  x=±sqrt(9)
+  = x=±3
+  Two solutions:  x=-3, x=3
+   FlowCE answer: x=-3, x=3
+== solve(x^2-5=0)   [ok, 3 steps]
+  Isolate the square:  x^2=5
+  Square root of both sides:  x=±sqrt(5)
+  Two solutions:  x=(-sqrt(5)), x=(sqrt(5))
+   FlowCE answer: x=-sqrt(5), x=sqrt(5)
+== solve(4x^2=1)   [ok, 4 steps]
+  Isolate the square:  x^2=1/4
+  Square root of both sides:  x=±sqrt(1/4)
+  = x=±1/2
+  Two solutions:  x=(-1/2), x=(1/2)
+   FlowCE answer: x=-1/2, x=1/2
+== solve(2x+3=7)   [ok, 4 steps]
+  Subtract from both sides:  2*x+3-3=(7-3)
+  = 2*x=4
+  Divide both sides:  2*x/2=(4/2)
+  = x=2
+   FlowCE answer: x=2
+== solve(x^3-6x^2+11x-6=0)   [ok, 7 steps]
+  A rational root: divide by its factor:  1^3-6*1^2+11*1-6=0
+  = x^3-6*x^2+11*x-6=(x-1)*(x^2-5*x+6)
+  Two numbers: product c, sum b:  (-2)*(-3)=6,(-2)+(-3)=-5
+  = x^2-5*x+6=(x-2)*(x-3)
+  = x^3-6*x^2+11*x-6=((x-1)*(x-2)*(x-3))
+  Zero product property: each factor is 0:  x-1=0,x-2=0,x-3=0
+  Solve each:  x=1,x=2,x=3
+   FlowCE answer: x=1, x=2, x=3
+== solve(x^2+3x=x^2+9)   [ok, 4 steps]
+  Subtract from both sides:  x^2+3*x-x^2=(x^2+9-x^2)
+  = 3*x=9
+  Divide both sides:  3*x/3=(9/3)
+  = x=3
+   FlowCE answer: x=3
+== solve(x/(x-2)=3/x)   [ok, 12 steps]
+  Excluded values: no denominator can be 0:  x!=0, x!=2
+  Multiply both sides by the LCD:  x*(x-2)*x/(x-2)=(x*(x-2)*3/x)
+  = x^2=(3*(x-2))
+  Move every term to one side:  x^2-3*x+6=0
+  Identify a, b and c:  a=1, b=-3, c=6
+  Quadratic formula:  x=(-(-3)±sqrt((-3)^2-4*1*6))/(2*1)
+  The discriminant:  (-3)^2-4*1*6=-15
+  The discriminant is negative: no real solution:  (-15)<0
+  Complex solutions:  x=(3±sqrt(-15))/2
+  = x=(3±i*sqrt(15))/2
+  = x=3/2±i*sqrt(15)/2
+  Two solutions:  x=(3/2+i*sqrt(15)/2), x=(3/2-i*sqrt(15)/2)
+   FlowCE answer: x=(3+i*sqrt(15))/2, x=(3-i*sqrt(15))/2
+== solve(sqrt(x+3)=x-3)   [ok, 12 steps]
+  Square both sides:  (sqrt(x+3))^2=(x-3)^2
+  = x+3=(x^2-6*x+9)
+  Move every term to one side:  x^2-7*x+6=0
+  Identify a, b and c:  a=1, b=-7, c=6
+  Quadratic formula:  x=(-(-7)±sqrt((-7)^2-4*1*6))/(2*1)
+  The discriminant:  (-7)^2-4*1*6=25
+  Simplify:  x=(7±sqrt(25))/2
+  = x=(7±5)/2
+  Two solutions:  x=(7-5)/2, x=(7+5)/2
+  = x=1, x=6
+  Check: the sides differ, extraneous:  x=1,sqrt(1+3)=2,1-3=-2
+  Check in the equation: both sides agree:  x=6,sqrt(6+3)=3,6-3=3
+   FlowCE answer: x=6
+== solve(2^x=8)   [ok, 2 steps]
+  Write both sides as powers of the same base:  2^x=(2^3)
+  Same base: the exponents are equal:  x=3
+   FlowCE answer: x=3
+== solve(abs(x^2-4x)=3)   [NO STEPS, 0 steps]
+   FlowCE answer: x=-sqrt(7)+2, x=1, x=3, x=sqrt(7)+2
+== solve(x^4-5x^2+4=0)   [ok, 8 steps]
+  Two numbers: product c, sum b:  (-1)*(-4)=4,(-1)+(-4)=-5
+  = x^4-5*x^2+4=(x^2-1)*(x^2-4)
+  Difference of squares:  x^2-1=x^2-1^2=(x-1)*(x+1)
+  = x^4-5*x^2+4=((x-1)*(x+1)*(x^2-4))
+  Difference of squares:  x^2-4=x^2-2^2=(x-2)*(x+2)
+  = x^4-5*x^2+4=((x-1)*(x+1)*(x-2)*(x+2))
+  Zero product property: each factor is 0:  x-1=0,x+1=0,x-2=0,x+2=0
+  Solve each:  x=1,x=-1,x=2,x=-2
+   FlowCE answer: x=-2, x=-1, x=1, x=2
+== solve(x^2+3x+2>0)   [ok, 8 steps]
+  Factor:  x^2+3*x+2=(x+1)*(x+2)
+      Two numbers: product c, sum b:  1*2=2,1+2=3
+      = x^2+3*x+2=(x+1)*(x+2)
+  Where it is 0 or undefined:  x=-2,x=-1
+  Test a number in each interval:  x<-2,x=-3,2>0
+  = -2<x<-1,x=-3/2,-1/4<0
+  = x>-1,x=0,2>0
+  Keep where it is positive:  x<-2,x>-1
+   FlowCE answer: x<-2, x>-1

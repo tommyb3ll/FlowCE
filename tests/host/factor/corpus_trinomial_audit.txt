@@ -1,0 +1,546 @@
+# trinomial audit corpus: python tools/hostgiac/gen_trinomial_audit.py --seed 7 --corpus <this file>
+# factor(<expanded>)   # expect: <steps|prime|nosteps-ok>
+factor(x^2+18x+77)   # expect: steps ; (x+7)(x+11)
+factor(x^2+11x+18)   # expect: steps ; (x+9)(x+2)
+factor(x^2+16x+60)   # expect: steps ; (x+6)(x+10)
+factor(x^2+10x+9)   # expect: steps ; (x+1)(x+9)
+factor(x^2+5x+4)   # expect: steps ; (x+4)(x+1)
+factor(x^2+6x+8)   # expect: steps ; (x+4)(x+2)
+factor(x^2+22x+121)   # expect: steps ; (x+11)(x+11)
+factor(x^2+20x+100)   # expect: steps ; (x+10)(x+10)
+factor(x^2+8x+7)   # expect: steps ; (x+7)(x+1)
+factor(x^2+12x+27)   # expect: steps ; (x+9)(x+3)
+factor(x^2+12x+35)   # expect: steps ; (x+5)(x+7)
+factor(x^2+12x+20)   # expect: steps ; (x+2)(x+10)
+factor(x^2-14x+45)   # expect: steps ; (x-5)(x-9)
+factor(x^2-14x+33)   # expect: steps ; (x-11)(x-3)
+factor(x^2-12x+20)   # expect: steps ; (x-2)(x-10)
+factor(x^2-21x+110)   # expect: steps ; (x-10)(x-11)
+factor(x^2-10x+24)   # expect: steps ; (x-4)(x-6)
+factor(x^2-11x+18)   # expect: steps ; (x-2)(x-9)
+factor(x^2-14x+24)   # expect: steps ; (x-12)(x-2)
+factor(x^2-11x+10)   # expect: steps ; (x-10)(x-1)
+factor(x^2-14x+40)   # expect: steps ; (x-10)(x-4)
+factor(x^2-14x+48)   # expect: steps ; (x-6)(x-8)
+factor(x^2-18x+80)   # expect: steps ; (x-10)(x-8)
+factor(x^2-11x+30)   # expect: steps ; (x-6)(x-5)
+factor(x^2+8x-48)   # expect: steps ; (x+12)(x-4)
+factor(x^2+8x-20)   # expect: steps ; (x+10)(x-2)
+factor(x^2+4x-45)   # expect: steps ; (x+9)(x-5)
+factor(x^2+2x-48)   # expect: steps ; (x+8)(x-6)
+factor(x^2+4x-96)   # expect: steps ; (x+12)(x-8)
+factor(x^2+5x-50)   # expect: steps ; (x+10)(x-5)
+factor(x^2+2x-63)   # expect: steps ; (x+9)(x-7)
+factor(x^2+3x-18)   # expect: steps ; (x+6)(x-3)
+factor(x^2+5x-24)   # expect: steps ; (x+8)(x-3)
+factor(x^2+6x-7)   # expect: steps ; (x+7)(x-1)
+factor(x^2+9x-22)   # expect: steps ; (x+11)(x-2)
+factor(x^2+x-90)   # expect: steps ; (x+10)(x-9)
+factor(x^2-6x-72)   # expect: steps ; (x-12)(x+6)
+factor(x^2-2x-80)   # expect: steps ; (x-10)(x+8)
+factor(x^2-3x-40)   # expect: steps ; (x-8)(x+5)
+factor(x^2-x-132)   # expect: steps ; (x-12)(x+11)
+factor(x^2-x-2)   # expect: steps ; (x-2)(x+1)
+factor(x^2-6x-55)   # expect: steps ; (x-11)(x+5)
+factor(x^2-x-110)   # expect: steps ; (x-11)(x+10)
+factor(x^2-5x-66)   # expect: steps ; (x-11)(x+6)
+factor(x^2-7x-8)   # expect: steps ; (x-8)(x+1)
+factor(x^2-3x-18)   # expect: steps ; (x-6)(x+3)
+factor(x^2-8x-20)   # expect: steps ; (x-10)(x+2)
+factor(x^2-x-20)   # expect: steps ; (x-5)(x+4)
+factor(x^2-32x-144)   # expect: steps ; (x+4)(x-36)
+factor(x^2+64x+540)   # expect: steps ; (x+10)(x+54)
+factor(x^2-35x+96)   # expect: steps ; (x-3)(x-32)
+factor(x^2-19x-840)   # expect: steps ; (x+21)(x-40)
+factor(x^2-67x-600)   # expect: steps ; (x+8)(x-75)
+factor(x^2-71x+504)   # expect: steps ; (x-8)(x-63)
+factor(x^2-74x+144)   # expect: steps ; (x-2)(x-72)
+factor(x^2-40x+144)   # expect: steps ; (x-4)(x-36)
+factor(x^2-49x+360)   # expect: steps ; (x-9)(x-40)
+factor(x^2+41x+180)   # expect: steps ; (x+5)(x+36)
+factor(x^2-7x-144)   # expect: steps ; (x+9)(x-16)
+factor(x^2-44x+288)   # expect: steps ; (x-8)(x-36)
+factor(x^2+62x+600)   # expect: steps ; (x+12)(x+50)
+factor(x^2-7x-120)   # expect: steps ; (x+8)(x-15)
+factor(x^2+18x+17)   # expect: steps ; (x+1)(x+17)
+factor(x^2+20x+19)   # expect: steps ; (x+1)(x+19)
+factor(x^2-8x+7)   # expect: steps ; (x-1)(x-7)
+factor(x^2+14x+13)   # expect: steps ; (x+1)(x+13)
+factor(x^2-30x-31)   # expect: steps ; (x+1)(x-31)
+factor(x^2+28x-29)   # expect: steps ; (x-1)(x+29)
+factor(x^2+2x-3)   # expect: steps ; (x-1)(x+3)
+factor(x^2+18x-19)   # expect: steps ; (x-1)(x+19)
+factor(x^2-12x+11)   # expect: steps ; (x-1)(x-11)
+factor(x^2-2x-3)   # expect: steps ; (x+1)(x-3)
+factor(x^2-36x-37)   # expect: steps ; (x+1)(x-37)
+factor(x^2-24x+23)   # expect: steps ; (x-1)(x-23)
+factor(5x^2+49x+36)   # expect: steps ; (1x+9)(5x+4)
+factor(3x^2+31x+36)   # expect: steps ; (3x+4)(1x+9)
+factor(5x^2+13x+8)   # expect: steps ; (1x+1)(5x+8)
+factor(3x^2+26x+48)   # expect: steps ; (3x+8)(1x+6)
+factor(3x^2+16x+16)   # expect: steps ; (1x+4)(3x+4)
+factor(3x^2+19x+6)   # expect: steps ; (3x+1)(1x+6)
+factor(5x^2+42x+49)   # expect: steps ; (1x+7)(5x+7)
+factor(2x^2-11x+14)   # expect: steps ; (1x-2)(2x-7)
+factor(3x^2-20x+25)   # expect: steps ; (1x-5)(3x-5)
+factor(5x^2-24x+27)   # expect: steps ; (5x-9)(1x-3)
+factor(5x^2-54x+81)   # expect: steps ; (5x-9)(1x-9)
+factor(3x^2-25x+8)   # expect: steps ; (1x-8)(3x-1)
+factor(5x^2-22x+8)   # expect: steps ; (5x-2)(1x-4)
+factor(5x^2-19x+18)   # expect: steps ; (1x-2)(5x-9)
+factor(7x^2-54x-81)   # expect: steps ; (1x-9)(7x+9)
+factor(5x^2-18x-8)   # expect: steps ; (1x-4)(5x+2)
+factor(5x^2-18x+9)   # expect: steps ; (1x-3)(5x-3)
+factor(3x^2-17x-28)   # expect: steps ; (3x+4)(1x-7)
+factor(5x^2+26x-24)   # expect: steps ; (5x-4)(1x+6)
+factor(5x^2-22x-48)   # expect: steps ; (1x-6)(5x+8)
+factor(7x^2+54x-81)   # expect: steps ; (7x-9)(1x+9)
+factor(2x^2-x-10)   # expect: steps ; (1x+2)(2x-5)
+factor(2x^2+3x-35)   # expect: steps ; (1x+5)(2x-7)
+factor(7x^2-57x-54)   # expect: steps ; (1x-9)(7x+6)
+factor(5x^2+34x-48)   # expect: steps ; (1x+8)(5x-6)
+factor(5x^2+7x+2)   # expect: steps ; (1x+1)(5x+2)
+factor(3x^2-7x-40)   # expect: steps ; (3x+8)(1x-5)
+factor(2x^2+3x+1)   # expect: steps ; (2x+1)(1x+1)
+factor(12x^2+41x+15)   # expect: steps ; (12x+5)(1x+3)
+factor(4x^2+23x+28)   # expect: steps ; (4x+7)(1x+4)
+factor(4x^2+16x+15)   # expect: steps ; (2x+3)(2x+5)
+factor(4x^2+35x+49)   # expect: steps ; (1x+7)(4x+7)
+factor(12x^2+103x+56)   # expect: steps ; (12x+7)(1x+8)
+factor(8x^2+22x+9)   # expect: steps ; (2x+1)(4x+9)
+factor(10x^2+41x+4)   # expect: steps ; (1x+4)(10x+1)
+factor(4x^2-12x+5)   # expect: steps ; (2x-1)(2x-5)
+factor(8x^2-69x+40)   # expect: steps ; (1x-8)(8x-5)
+factor(9x^2-27x+14)   # expect: steps ; (3x-7)(3x-2)
+factor(9x^2-65x+14)   # expect: steps ; (1x-7)(9x-2)
+factor(4x^2-35x+24)   # expect: steps ; (4x-3)(1x-8)
+factor(8x^2-30x+25)   # expect: steps ; (4x-5)(2x-5)
+factor(10x^2-19x+7)   # expect: steps ; (2x-1)(5x-7)
+factor(9x^2-18x+5)   # expect: steps ; (3x-5)(3x-1)
+factor(9x^2-42x+49)   # expect: steps ; (3x-7)(3x-7)
+factor(16x^2+145x+9)   # expect: steps ; (1x+9)(16x+1)
+factor(9x^2-28x+3)   # expect: steps ; (9x-1)(1x-3)
+factor(15x^2+7x-4)   # expect: steps ; (5x+4)(3x-1)
+factor(9x^2-62x-7)   # expect: steps ; (1x-7)(9x+1)
+factor(9x^2+36x+35)   # expect: steps ; (3x+7)(3x+5)
+factor(15x^2-17x+4)   # expect: steps ; (5x-4)(3x-1)
+factor(15x^2+16x-7)   # expect: steps ; (5x+7)(3x-1)
+factor(9x^2+3x-20)   # expect: steps ; (3x-4)(3x+5)
+factor(16x^2-125x-24)   # expect: steps ; (16x+3)(1x-8)
+factor(4x^2+x-3)   # expect: steps ; (4x-3)(1x+1)
+factor(8x^2+13x+5)   # expect: steps ; (1x+1)(8x+5)
+factor(16x^2+119x+49)   # expect: steps ; (1x+7)(16x+7)
+factor(15x^2+119x-8)   # expect: steps ; (1x+8)(15x-1)
+factor(9x^2-56x+12)   # expect: steps ; (9x-2)(1x-6)
+factor(-x^2+9x-8)   # expect: steps
+factor(-x^2+10x-9)   # expect: steps
+factor(-x^2+11x-18)   # expect: steps
+factor(-x^2-11x-30)   # expect: steps
+factor(-x^2-3x+4)   # expect: steps
+factor(-x^2-x+30)   # expect: steps
+factor(-x^2+14x-45)   # expect: steps
+factor(-x^2-2x-1)   # expect: steps
+factor(-x^2+5x+14)   # expect: steps
+factor(-x^2+x+12)   # expect: steps
+factor(-x^2+3x+28)   # expect: steps
+factor(-x^2-14x-48)   # expect: steps
+factor(-5x^2-44x+9)   # expect: steps
+factor(-5x^2+16x+45)   # expect: steps
+factor(-5x^2+11x-2)   # expect: steps
+factor(-8x^2+67x-24)   # expect: steps
+factor(-5x^2-24x+5)   # expect: steps
+factor(-5x^2+18x+8)   # expect: steps
+factor(-3x^2+7x+20)   # expect: steps
+factor(-4x^2-7x+15)   # expect: steps
+factor(-3x^2+13x+10)   # expect: steps
+factor(-9x^2+39x-40)   # expect: steps
+factor(-10x^2+47x-28)   # expect: steps
+factor(-5x^2-41x+36)   # expect: steps
+factor(-3x^2+16x+64)   # expect: steps
+factor(-2x^2-21x-40)   # expect: steps
+factor(-2x^2-15x-25)   # expect: steps
+factor(-4x^2+33x-35)   # expect: steps
+factor(-8x^2-47x-35)   # expect: steps
+factor(-12x^2+89x-35)   # expect: steps
+factor(14x^2+77x+35)   # expect: steps
+factor(24x^2-36x-420)   # expect: steps
+factor(9x^2-36x+27)   # expect: steps
+factor(15x^2-9x-42)   # expect: steps
+factor(12x^2+24x-288)   # expect: steps
+factor(60x^2-324x+336)   # expect: steps
+factor(4x^2+24x+32)   # expect: steps
+factor(20x^2+104x+20)   # expect: steps
+factor(10x^2+12x+2)   # expect: steps
+factor(24x^2+84x+36)   # expect: steps
+factor(5x^3-11x^2+2x)   # expect: steps
+factor(x^3-6x^2-7x)   # expect: steps
+factor(x^3-6x^2-16x)   # expect: steps
+factor(x^3+10x^2+25x)   # expect: steps
+factor(-x^3+8x^2-7x)   # expect: steps
+factor(5x^3+3x^2-2x)   # expect: steps
+factor(3x^3-4x^2-4x)   # expect: steps
+factor(x^3-5x^2+4x)   # expect: steps
+factor(x^3+9x^2+18x)   # expect: steps
+factor(-3x^4-14x^3+49x^2)   # expect: steps
+factor(10x^3-40x^2+30x)   # expect: steps
+factor(2x^3-12x^2+16x)   # expect: steps
+factor(16x^4-104x^3+160x^2)   # expect: steps
+factor(3x^3-36x^2+105x)   # expect: steps
+factor(35x^4-84x^3-63x^2)   # expect: steps
+factor(10x^4+90x^3+80x^2)   # expect: steps
+factor(10x^3+5x^2-105x)   # expect: steps
+factor(5x^4-5x^3-30x^2)   # expect: steps
+factor(5x^3+15x^2-20x)   # expect: steps
+factor(6x^3-14x^2-40x)   # expect: steps
+factor(-2x^2+17x-35)   # expect: steps
+factor(-3x^2-7x+20)   # expect: steps
+factor(-2x^2+26x-84)   # expect: steps
+factor(-15x^2-108x-108)   # expect: steps
+factor(-5x^2+65x-210)   # expect: steps
+factor(-6x^2+54x-120)   # expect: steps
+factor(-x^2-7x-10)   # expect: steps
+factor(-7x^2+42x+49)   # expect: steps
+factor(-2x^2-11x-5)   # expect: steps
+factor(-x^2+15x-56)   # expect: steps
+factor(x^2-12x+36)   # expect: steps ; (1x-6)^2
+factor(x^2+14x+49)   # expect: steps ; (1x+7)^2
+factor(x^2-8x+16)   # expect: steps ; (1x-4)^2
+factor(x^2+18x+81)   # expect: steps ; (1x+9)^2
+factor(x^2+12x+36)   # expect: steps ; (1x+6)^2
+factor(x^2-16x+64)   # expect: steps ; (1x-8)^2
+factor(x^2+8x+16)   # expect: steps ; (1x+4)^2
+factor(36x^2-60x+25)   # expect: steps ; (6x-5)^2
+factor(49x^2+126x+81)   # expect: steps ; (7x+9)^2
+factor(36x^2+36x+9)   # expect: steps ; (6x+3)^2
+factor(4x^2-24x+36)   # expect: steps ; (2x-6)^2
+factor(16x^2+32x+16)   # expect: steps ; (4x+4)^2
+factor(36x^2-24x+4)   # expect: steps ; (6x-2)^2
+factor(9x^2+12x+4)   # expect: steps ; (3x+2)^2
+factor(4x^2+16x+16)   # expect: steps ; (2x+4)^2
+factor(4x^2+32x+64)   # expect: steps ; (2x+8)^2
+factor(25x^2-30x+9)   # expect: steps ; (5x-3)^2
+factor(12x^2-36x+27)   # expect: steps ; 3*(2x-3)^2
+factor(20x^2+60x+45)   # expect: steps ; 5*(2x+3)^2
+factor(45x^2-60x+20)   # expect: steps ; 5*(3x-2)^2
+factor(20x^2+40x+20)   # expect: steps ; 5*(2x+2)^2
+factor(2x^2+24x+72)   # expect: steps ; 2*(1x+6)^2
+factor(27x^2-126x+147)   # expect: steps ; 3*(3x-7)^2
+factor(5x^2-80x+320)   # expect: steps ; 5*(1x-8)^2
+factor(3x^2+54x+243)   # expect: steps ; 3*(1x+9)^2
+factor(m^2-4m*n+4n^2)   # expect: steps
+factor(a^2+8a*b+15b^2)   # expect: steps
+factor(r^2+10r*s+24s^2)   # expect: steps
+factor(r^2-8r*s+15s^2)   # expect: steps
+factor(a^2+3a*b+2b^2)   # expect: steps
+factor(x^2-13x*y+42y^2)   # expect: steps
+factor(p^2+p*q-20q^2)   # expect: steps
+factor(u^2-4u*v-45v^2)   # expect: steps
+factor(p^2+2p*q-63q^2)   # expect: steps
+factor(x^2+11x*y+28y^2)   # expect: steps
+factor(a^2-2a*b-63b^2)   # expect: steps
+factor(u^2-8u*v+15v^2)   # expect: steps
+factor(6m^2+17m*n+7n^2)   # expect: steps
+factor(3m^2-14m*n+8n^2)   # expect: steps
+factor(2m^2-9m*n-35n^2)   # expect: steps
+factor(2s^2-s*t-10t^2)   # expect: steps
+factor(3x^2+4x*y-4y^2)   # expect: steps
+factor(6m^2-25m*n+21n^2)   # expect: steps
+factor(4m^2-19m*n-30n^2)   # expect: steps
+factor(5x^2+4x*y-y^2)   # expect: steps
+factor(2s^2+17s*t+30t^2)   # expect: steps
+factor(2s^2-13s*t+21t^2)   # expect: steps
+factor(6s^2+13s*t+5t^2)   # expect: steps
+factor(2u^2-5u*v-25v^2)   # expect: steps
+factor(3a^2*b-21a*b^2+36b^3)   # expect: steps
+factor(5p^3*q-35p^2*q^2+30p*q^3)   # expect: steps
+factor(2a^3*b+6a^2*b^2+4a*b^3)   # expect: steps
+factor(2m^2*n-8m*n^2-24n^3)   # expect: steps
+factor(5p^3*q+10p^2*q^2-75p*q^3)   # expect: steps
+factor(3a^3*b-24a^2*b^2+36a*b^3)   # expect: steps
+factor(p^3-10p^2*q+25p*q^2)   # expect: steps
+factor(5m^3-15m^2*n-50m*n^2)   # expect: steps
+factor(2x^3*y+2x^2*y^2-40x*y^3)   # expect: steps
+factor(3r^3-15r^2*s+18r*s^2)   # expect: steps
+factor(16a^2-24a*b+9b^2)   # expect: steps
+factor(9x^2+12x*y+4y^2)   # expect: steps
+factor(9p^2-30p*q+25q^2)   # expect: steps
+factor(u^2+12u*v+36v^2)   # expect: steps
+factor(x^2+4x*y+4y^2)   # expect: steps
+factor(s^2-4s*t+4t^2)   # expect: steps
+factor(-3-4x+4x^2)   # expect: steps
+factor(x^2-2+x)   # expect: steps
+factor(4+9x+2x^2)   # expect: steps
+factor(-37x+6+6x^2)   # expect: steps
+factor(12x+32+x^2)   # expect: steps
+factor(x-1+2x^2)   # expect: steps
+factor(2x+x^2-8)   # expect: steps
+factor(-5+x^2+4x)   # expect: steps
+factor(40+13x+x^2)   # expect: steps
+factor(-10x-8+3x^2)   # expect: steps
+factor(x^2+12-7x)   # expect: steps
+factor(30+x^2-11x)   # expect: steps
+factor(11x+4x^2+6)   # expect: steps
+factor(3+10x+3x^2)   # expect: steps
+factor(x*y+x^2-20y^2)   # expect: steps
+factor(x^2-5y^2+4x*y)   # expect: steps
+factor(x^2-12y^2+x*y)   # expect: steps
+factor(12y^2+x^2+7x*y)   # expect: steps
+factor(-2y^2-x*y+x^2)   # expect: steps
+factor(x^2-5y^2-4x*y)   # expect: steps
+factor(x^4+x^2-42)   # expect: steps
+factor(x^4+16x^2+64)   # expect: steps
+factor(x^4+2x^2-24)   # expect: steps
+factor(x^4+4x^2+3)   # expect: steps
+factor(x^4+4x^2+4)   # expect: steps
+factor(x^4-12x^2+32)   # expect: steps
+factor(x^4+2x^2-3)   # expect: steps
+factor(x^4+x^2-2)   # expect: steps
+factor(x^4-5x^2-6)   # expect: steps
+factor(x^4+8x^2+7)   # expect: steps
+factor(x^4+6x^2-16)   # expect: steps
+factor(x^4+4x^2-21)   # expect: steps
+factor(6x^4-5x^2-14)   # expect: steps
+factor(2x^4+13x^2+21)   # expect: steps
+factor(3x^4-11x^2+6)   # expect: steps
+factor(6x^4+11x^2-7)   # expect: steps
+factor(4x^4-3x^2-7)   # expect: steps
+factor(4x^4-7x^2+3)   # expect: steps
+factor(3x^4+17x^2-28)   # expect: steps
+factor(2x^4-x^2-6)   # expect: steps
+factor(3x^4+22x^2-16)   # expect: steps
+factor(6x^4-11x^2-10)   # expect: steps
+factor(x^6+12x^3+32)   # expect: steps
+factor(x^6-11x^3+30)   # expect: steps
+factor(x^6-4x^3+3)   # expect: steps
+factor(x^6-8x^3+7)   # expect: steps
+factor(x^6+x^3-56)   # expect: steps
+factor(x^6+13x^3+42)   # expect: steps
+factor(x^6-4x^3-12)   # expect: steps
+factor(x^6-3x^3-10)   # expect: steps
+factor(x^4+13x^2+36)   # expect: steps
+factor(x^4+3x^2-4)   # expect: steps
+factor(x^4-17x^2+16)   # expect: steps
+factor(x^4-20x^2+64)   # expect: steps
+factor(x^4-34x^2+225)   # expect: steps
+factor(x^4-5x^2-36)   # expect: steps
+factor(x^6+28x^3+27)   # expect: steps
+factor(x^6+9x^3+8)   # expect: steps
+factor(x^6-35x^3+216)   # expect: steps
+factor(x^6+19x^3-216)   # expect: steps
+factor(x^6-28x^3+27)   # expect: steps
+factor(x^6+35x^3+216)   # expect: steps
+factor(x^8+8x^4+15)   # expect: steps
+factor(x^8+x^4-20)   # expect: steps
+factor(x^10-4x^5-12)   # expect: steps
+factor(x^10+7x^5+12)   # expect: steps
+factor(x^2/2-2x+3/2)   # expect: steps
+factor(x^2/5+11x/5+6)   # expect: steps
+factor(x^2/3+3x+20/3)   # expect: steps
+factor(x^2/5-2x+24/5)   # expect: steps
+factor(x^2/3+2x/3-8/3)   # expect: steps
+factor(x^2/5+x+6/5)   # expect: steps
+factor(x^2/2-3x+5/2)   # expect: steps
+factor(x^2/4+x/4-1/2)   # expect: steps
+factor(x^2/2+5x/2-3)   # expect: steps
+factor(x^2/3+10x/3+8)   # expect: steps
+factor(0.5x^2+1x-4)   # expect: nosteps-ok
+factor(0.5x^2+3.5x+3)   # expect: nosteps-ok
+factor(2.5x^2-25x+62.5)   # expect: nosteps-ok
+factor(0.25x^2-2.5x+6)   # expect: nosteps-ok
+factor(0.5x^2-0.5x-15)   # expect: nosteps-ok
+factor(0.5x^2-1.5x+1)   # expect: nosteps-ok
+factor(0.25x^2+1.75x+1.5)   # expect: nosteps-ok
+factor(0.25x^2+0.25x-0.5)   # expect: nosteps-ok
+factor(3x^2-4x-6)   # expect: prime
+factor(2x^2+9x+5)   # expect: prime
+factor(3x^2-9x+4)   # expect: prime
+factor(x^2+3x-8)   # expect: prime
+factor(2x^2+8x-9)   # expect: prime
+factor(2x^2-9x-9)   # expect: prime
+factor(x^2+5x-4)   # expect: prime
+factor(x^2-9x-3)   # expect: prime
+factor(2x^2-7x-7)   # expect: prime
+factor(3x^2-5x-7)   # expect: prime
+factor(2x^2-6x+1)   # expect: prime
+factor(x^2+7x-7)   # expect: prime
+factor(3x^2-2x-2)   # expect: prime
+factor(x^2+4x-2)   # expect: prime
+factor(2x^2-5x-5)   # expect: prime
+factor(3x^2-4x-8)   # expect: prime
+factor(4x^2-3x+1)   # expect: prime
+factor(3x^2-2x+8)   # expect: prime
+factor(3x^2-2x+2)   # expect: prime
+factor(5x^2+3x+4)   # expect: prime
+factor(2x^2-4x+7)   # expect: prime
+factor(x^2-2x+8)   # expect: prime
+factor(5x^2-4x+8)   # expect: prime
+factor(4x^2-5x+9)   # expect: prime
+factor(x^2+3x+9)   # expect: prime
+factor(x^2-3x+9)   # expect: prime
+factor(5x^2-2x+4)   # expect: prime
+factor(x^2-2x+4)   # expect: prime
+factor(5x^2+6x+9)   # expect: prime
+factor(2x^2+3x+6)   # expect: prime
+factor(2x^2+3x*y+4y^2)   # expect: prime
+factor(a^2+3a*b+5b^2)   # expect: prime
+factor(x^4+3x^2+5)   # expect: prime
+factor(x^4+x^2+2)   # expect: prime
+factor(x^4-3x^2-1)   # expect: prime
+factor(x^6+5x^3+7)   # expect: prime
+factor(2x^4+3x^2+4)   # expect: prime
+factor(s^2-5s*r+4r^2)   # expect: steps
+factor(y^2-3y*x-4x^2)   # expect: steps
+factor(r^2+3r*s-4s^2)   # expect: steps
+factor(q^2-q*p-6p^2)   # expect: steps
+factor(p^2+p*q-12q^2)   # expect: steps
+factor(p^2+5p*q+4q^2)   # expect: steps
+factor(s^2+5s*r+4r^2)   # expect: steps
+factor(p^2+6q^2+5p*q)   # expect: steps
+factor(v^2+6u^2-5v*u)   # expect: steps
+factor(a^2-12b^2-a*b)   # expect: steps
+factor(b^2+6a^2+5b*a)   # expect: steps
+factor(v^2+4u^2+5v*u)   # expect: steps
+factor(x^2-6y^2+x*y)   # expect: steps
+factor(p^2-6q^2-p*q)   # expect: steps
+factor(-5a*b+a^2+4b^2)   # expect: steps
+factor(-p*q+p^2-6q^2)   # expect: steps
+factor(-2t*s+t^2-3s^2)   # expect: steps
+factor(-2r*s+r^2-8s^2)   # expect: steps
+factor(3q*p+q^2-4p^2)   # expect: steps
+factor(-v*u+v^2-12u^2)   # expect: steps
+factor(-7b*a+b^2+12a^2)   # expect: steps
+factor(-a*b-2b^2+a^2)   # expect: steps
+factor(5a*b+4b^2+a^2)   # expect: steps
+factor(-v*u-12u^2+v^2)   # expect: steps
+factor(-u*v-12v^2+u^2)   # expect: steps
+factor(2x*y-8y^2+x^2)   # expect: steps
+factor(5y*x+6x^2+y^2)   # expect: steps
+factor(7s*r+12r^2+s^2)   # expect: steps
+factor(-8t^2+s^2+2s*t)   # expect: steps
+factor(4x^2+y^2-5y*x)   # expect: steps
+factor(-4s^2+r^2+3r*s)   # expect: steps
+factor(2y^2+x^2-3x*y)   # expect: steps
+factor(-4r^2+s^2-3s*r)   # expect: steps
+factor(2p^2+q^2-3q*p)   # expect: steps
+factor(-3s^2+t^2+2t*s)   # expect: steps
+factor(8y^2-6x*y+x^2)   # expect: steps
+factor(8x^2-6y*x+y^2)   # expect: steps
+factor(-2x^2+y*x+y^2)   # expect: steps
+factor(-4a^2+3b*a+b^2)   # expect: steps
+factor(-4s^2+3t*s+t^2)   # expect: steps
+factor(-6u^2-v*u+v^2)   # expect: steps
+factor(-12a^2-b*a+b^2)   # expect: steps
+factor(6p^2-5p*q+q^2)   # expect: steps
+factor(2b^2+3b*a+a^2)   # expect: steps
+factor(4m^2-5m*n+n^2)   # expect: steps
+factor(3u^2+4u*v+v^2)   # expect: steps
+factor(3t^2-4t*s+s^2)   # expect: steps
+factor(8r^2+6r*s+s^2)   # expect: steps
+factor(3s^2+4s*r+r^2)   # expect: steps
+factor(4u^2+v^2-5u*v)   # expect: steps
+factor(2s^2+t^2-3s*t)   # expect: steps
+factor(2b^2+a^2+3b*a)   # expect: steps
+factor(4s^2+r^2-5s*r)   # expect: steps
+factor(6t^2+s^2-5t*s)   # expect: steps
+factor(4q^2+p^2-5q*p)   # expect: steps
+factor(2a^2+b^2+3a*b)   # expect: steps
+factor(7v*u+12v^2+u^2)   # expect: steps
+factor(-4q*p+3q^2+p^2)   # expect: steps
+factor(3n*m+2n^2+m^2)   # expect: steps
+factor(-7b*a+12b^2+a^2)   # expect: steps
+factor(4x*y+3x^2+y^2)   # expect: steps
+factor(5s*r+4s^2+r^2)   # expect: steps
+factor(-7v*u+12v^2+u^2)   # expect: steps
+factor(3t*s+s^2+2t^2)   # expect: steps
+factor(5u*v+v^2+4u^2)   # expect: steps
+factor(4q*p+p^2+3q^2)   # expect: steps
+factor(-3a*b+b^2+2a^2)   # expect: steps
+factor(-4x*y+y^2+3x^2)   # expect: steps
+factor(4u*v+v^2+3u^2)   # expect: steps
+factor(-7p*q+q^2+12p^2)   # expect: steps
+factor(r^2+6s^2+5s*r)   # expect: steps
+factor(u^2+8v^2+6v*u)   # expect: steps
+factor(s^2+4r^2+5r*s)   # expect: steps
+factor(y^2+2x^2-3x*y)   # expect: steps
+factor(a^2+8b^2+6b*a)   # expect: steps
+factor(b^2+8a^2+6a*b)   # expect: steps
+factor(p^2+4q^2+5q*p)   # expect: steps
+factor(t^2-5s*t+6s^2)   # expect: steps
+factor(s^2+4r*s+3r^2)   # expect: steps
+factor(q^2+4p*q+3p^2)   # expect: steps
+factor(m^2-7n*m+12n^2)   # expect: steps
+factor(a^2+5b*a+4b^2)   # expect: steps
+factor(y^2-5x*y+4x^2)   # expect: steps
+factor(a^2-7b*a+12b^2)   # expect: steps
+factor(v^2-v*u-2u^2)   # expect: steps
+factor(a^2-2a*b-3b^2)   # expect: steps
+factor(x^2-2x*y-3y^2)   # expect: steps
+factor(v^2+4v*u+3u^2)   # expect: steps
+factor(v^2-2v*u-3u^2)   # expect: steps
+factor(q^2-3p^2-2q*p)   # expect: steps
+factor(t^2-2s^2-t*s)   # expect: steps
+factor(s^2+2t^2+3s*t)   # expect: steps
+factor(q^2-2p^2-q*p)   # expect: steps
+factor(x^2-2y^2-x*y)   # expect: steps
+factor(4t*s+t^2+3s^2)   # expect: steps
+factor(-x*y+x^2-2y^2)   # expect: steps
+factor(4p*q+p^2+3q^2)   # expect: steps
+factor(-b*a+b^2-2a^2)   # expect: steps
+factor(4s*t+s^2+3t^2)   # expect: steps
+factor(-q*p-2p^2+q^2)   # expect: steps
+factor(-m*n-2n^2+m^2)   # expect: steps
+factor(-2n*m-3m^2+n^2)   # expect: steps
+factor(-2b*a-3a^2+b^2)   # expect: steps
+factor(-2x*y-3y^2+x^2)   # expect: steps
+factor(3y^2+x^2+4x*y)   # expect: steps
+factor(-3p^2+q^2-2q*p)   # expect: steps
+factor(2y^2+x^2+3x*y)   # expect: steps
+factor(2a^2+b^2+3b*a)   # expect: steps
+factor(3p^2+q^2+4q*p)   # expect: steps
+factor(3t^2+4s*t+s^2)   # expect: steps
+factor(2t^2+3s*t+s^2)   # expect: steps
+factor(-3s^2-2t*s+t^2)   # expect: steps
+factor(3x^2+4y*x+y^2)   # expect: steps
+factor(-2q^2-p*q+p^2)   # expect: steps
+factor(9m^2+18m*n+8n^2)   # expect: steps
+factor(4t^2+13t*s-12s^2)   # expect: steps
+factor(8y^2-2y*x-3x^2)   # expect: steps
+factor(3x^2+14x*y+8y^2)   # expect: steps
+factor(12s^2+11s*t+2t^2)   # expect: steps
+factor(4s^2+17s*t+4t^2)   # expect: steps
+factor(4x^2-13x*y+3y^2)   # expect: steps
+factor(3b^2-8a^2+10b*a)   # expect: steps
+factor(9v^2-2u^2-3v*u)   # expect: steps
+factor(3r^2-12s^2+5r*s)   # expect: steps
+factor(3q^2+2p^2-7q*p)   # expect: steps
+factor(3n^2+4m^2-7n*m)   # expect: steps
+factor(9x^2+4y^2+15x*y)   # expect: steps
+factor(4a^2+12b^2-19a*b)   # expect: steps
+factor(p*q+4p^2-3q^2)   # expect: steps
+factor(-7y*x+3y^2-6x^2)   # expect: steps
+factor(-9v*u+2v^2+4u^2)   # expect: steps
+factor(-2x*y+8x^2-3y^2)   # expect: steps
+factor(7q*p+3q^2-6p^2)   # expect: steps
+factor(-17v*u+12v^2+6u^2)   # expect: steps
+factor(7s*r+6s^2-3r^2)   # expect: steps
+factor(-9s*r-9r^2+4s^2)   # expect: steps
+factor(-11t*s+6s^2+4t^2)   # expect: steps
+factor(16y*x+3x^2+16y^2)   # expect: steps
+factor(-r*s-3s^2+2r^2)   # expect: steps
+factor(9v*u-4u^2+9v^2)   # expect: steps
+factor(15b*a+4a^2+9b^2)   # expect: steps
+factor(-y*x-12x^2+6y^2)   # expect: steps
+factor(-12y^2+4x^2+13x*y)   # expect: steps
+factor(3p^2+12q^2-13q*p)   # expect: steps
+factor(3p^2+16q^2+16q*p)   # expect: steps
+factor(-3x^2+2y^2+5y*x)   # expect: steps
+factor(3v^2+4u^2+7u*v)   # expect: steps
+factor(9r^2+4s^2-15s*r)   # expect: steps
+factor(-2r^2+3s^2+s*r)   # expect: steps
+factor(-3p^2-10q*p+8q^2)   # expect: steps
+factor(-12a^2+5b*a+3b^2)   # expect: steps
+factor(4v^2-11u*v+6u^2)   # expect: steps
+factor(3a^2+11b*a+6b^2)   # expect: steps
+factor(3s^2+14r*s+8r^2)   # expect: steps
+factor(-12p^2-5q*p+3q^2)   # expect: steps
+factor(4u^2-17v*u+4v^2)   # expect: steps
