@@ -7,7 +7,7 @@
 
 // A step: its rule (steps_title, steps_math), its depth (a part of the step above it) and the
 // parts its math line shows, in the variable v.
-struct step_t { unsigned short rule; unsigned char depth, rel; giac::gen a, b, c, v; }; // (rel: an inequality's relation, steps.cc; over 255 rules)
+struct step_t { unsigned short rule; unsigned char depth, rel; giac::gen a, b, c, v; }; // (rule: more than 255 rules; rel: an inequality's relation, steps.cc)
 
 // The steps of input (parsed, not evaluated): diff, integrate, limit, sum or series, or an
 // expression containing them. false: none (the chain could not be explained, or did not check).
@@ -42,6 +42,10 @@ giac::gen steps_series_value(const giac::gen & s, const giac::context * contextp
 // answer.cc: series(f,x,a,inf) as f's Taylor series in summation notation (by the known series),
 // subst(diff(f,x,n),x=a) (f^(n)(a) typed, n >= 3) from the series' coefficient; undef if none
 giac::gen steps_series_answer(const giac::gen & g, const giac::context * contextptr);
+// (fast-steps) the console's answer to the input as it shows it, 0 when there is none or the
+// history shows another form of it (F4): csolve, cfactor and factor check their chains against
+// it instead of computing it again (focus.cc sets it; tools/hostgiac -S and -V with STEPS_ANS=1)
+extern const char * steps_ans;
 // (DeltaCE) a step drawn as a table (synthetic division): its cells, a tab between cells, a newline
 // between rows, \1 before a cell new in this step; "" for a step drawn as math
 std::string steps_table(const step_t & s, const giac::context * contextptr);

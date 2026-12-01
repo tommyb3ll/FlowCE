@@ -1,0 +1,526 @@
+# golden: the exact -S output of the engine for corpus_complex-arith.txt, times stripped.
+# Written by: bash tests/host/s7/run_complex-arith.sh <binary> --regen. Only on purpose.
+== (2+3i)+(4-5i)   [ok, 2 steps]
+  Add real parts and imaginary parts:  (2+3*i)+(4-5*i)=(2+4)+(3-5)*i
+  = (2+3*i)+(4-5*i)=6-2*i
+   FlowCE answer: 6-2*i
+== (2+3i)-(4-5i)   [ok, 3 steps]
+  Distribute the minus sign:  (2+3*i)-(4-5*i)=2+3*i-4+5*i
+  = (2+3*i)-(4-5*i)=(2-4)+(3+5)*i
+  = (2+3*i)-(4-5*i)=-2+8*i
+   FlowCE answer: -2+8*i
+== (7-2i)+(-3+6i)   [ok, 2 steps]
+  Add real parts and imaginary parts:  (7-2*i)+(-3+6*i)=(7-3)+(-2+6)*i
+  = (7-2*i)+(-3+6*i)=4+4*i
+   FlowCE answer: 4+4*i
+== (-1-i)-(2-3i)   [ok, 3 steps]
+  Distribute the minus sign:  (-1-i)-(2-3*i)=-1-i-2+3*i
+  = (-1-i)-(2-3*i)=(-1-2)+(-1+3)*i
+  = (-1-i)-(2-3*i)=-3+2*i
+   FlowCE answer: -3+2*i
+== (1/2+1/3i)+(1/4-2i)   [ok, 2 steps]
+  Add real parts and imaginary parts:  (1/2+1/3*i)+(1/4-2*i)=(1/2+1/4)+(1/3-2)*i
+  = (1/2+1/3*i)+(1/4-2*i)=3/4-5/3*i
+   FlowCE answer: (9-20*i)/12  ~ 0.75-1.66667i
+== (5-i)-(1+i)-(3-4i)   [ok, 3 steps]
+  Distribute the minus sign:  (5-i)-(1+i)-(3-4*i)=5-i-1-i-3+4*i
+  = (5-i)-(1+i)-(3-4*i)=(5-1-3)+(-1-1+4)*i
+  = (5-i)-(1+i)-(3-4*i)=1+2*i
+   FlowCE answer: 1+2*i
+== 2i+3i   [ok, 1 steps]
+  Add real parts and imaginary parts:  2*i+3*i=5*i
+   FlowCE answer: 5*i
+== 4i-9i   [ok, 1 steps]
+  Add real parts and imaginary parts:  4*i-9*i=-5*i
+   FlowCE answer: -5*i
+== 3+(2-6i)   [ok, 2 steps]
+  Add real parts and imaginary parts:  3+(2-6*i)=(3+2)-6*i
+  = 3+(2-6*i)=5-6*i
+   FlowCE answer: 5-6*i
+== 5-(2+3i)   [ok, 3 steps]
+  Distribute the minus sign:  5-(2+3*i)=5-2-3*i
+  = 5-(2+3*i)=(5-2)-3*i
+  = 5-(2+3*i)=3-3*i
+   FlowCE answer: 3-3*i
+== (8+i)+(2-i)   [ok, 2 steps]
+  Add real parts and imaginary parts:  (8+i)+(2-i)=(8+2)+(1-1)*i
+  = (8+i)+(2-i)=10
+   FlowCE answer: 10
+== (3+2i)(1-4i)   [ok, 4 steps]
+  Multiply term by term (FOIL):  (3+2*i)*(1-4*i)=3*1+3*(-4*i)+2*i*1+2*i*(-4*i)
+  = (3+2*i)*(1-4*i)=3-12*i+2*i-8*i^2
+  Replace i^2 by -1:  (3+2*i)*(1-4*i)=3-12*i+2*i-8*(-1)
+  = (3+2*i)*(1-4*i)=11-10*i
+   FlowCE answer: 11-10*i
+== (3+2i)*(1-4i)   [ok, 4 steps]
+  Multiply term by term (FOIL):  (3+2*i)*(1-4*i)=3*1+3*(-4*i)+2*i*1+2*i*(-4*i)
+  = (3+2*i)*(1-4*i)=3-12*i+2*i-8*i^2
+  Replace i^2 by -1:  (3+2*i)*(1-4*i)=3-12*i+2*i-8*(-1)
+  = (3+2*i)*(1-4*i)=11-10*i
+   FlowCE answer: 11-10*i
+== 3i(2-5i)   [ok, 4 steps]
+  Multiply term by term (FOIL):  3*i*(2-5*i)=3*i*2+3*i*(-5*i)
+  = 3*i*(2-5*i)=6*i-15*i^2
+  Replace i^2 by -1:  3*i*(2-5*i)=6*i-15*(-1)
+  = 3*i*(2-5*i)=15+6*i
+   FlowCE answer: 15+6*i
+== -2i(4+7i)   [ok, 4 steps]
+  Multiply term by term (FOIL):  -2*i*(4+7*i)=-2*i*4-2*i*7*i
+  = -2*i*(4+7*i)=-8*i-14*i^2
+  Replace i^2 by -1:  -2*i*(4+7*i)=-8*i-14*(-1)
+  = -2*i*(4+7*i)=14-8*i
+   FlowCE answer: 14-8*i
+== 2(5-3i)   [ok, 2 steps]
+  Multiply term by term (FOIL):  2*(5-3*i)=2*5+2*(-3*i)
+  = 2*(5-3*i)=10-6*i
+   FlowCE answer: 10-6*i
+== (-3)(2+i)   [ok, 2 steps]
+  Multiply term by term (FOIL):  -3*(2+i)=-3*2-3*i
+  = -3*(2+i)=-6-3*i
+   FlowCE answer: -6-3*i
+== i(3+i)   [ok, 4 steps]
+  Multiply term by term (FOIL):  i*(3+i)=i*3+i*i
+  = i*(3+i)=3*i+i^2
+  Replace i^2 by -1:  i*(3+i)=3*i+1*(-1)
+  = i*(3+i)=-1+3*i
+   FlowCE answer: -1+3*i
+== (1+i)(1-i)   [ok, 1 steps]
+  Product of conjugates:  (1+i)*(1-i)=1^2+1^2=1+1=2
+   FlowCE answer: 2
+== (3+2i)(3-2i)   [ok, 1 steps]
+  Product of conjugates:  (3+2*i)*(3-2*i)=3^2+2^2=9+4=13
+   FlowCE answer: 13
+== (5-4i)(5+4i)   [ok, 1 steps]
+  Product of conjugates:  (5-4*i)*(5+4*i)=5^2+(-4)^2=25+16=41
+   FlowCE answer: 41
+== (2i)(3i)   [ok, 3 steps]
+  Multiply term by term (FOIL):  2*i*3*i=6*i^2
+  Replace i^2 by -1:  2*i*3*i=6*(-1)
+  = 2*i*3*i=-6
+   FlowCE answer: -6
+== (-1-i)(2-3i)   [ok, 4 steps]
+  Multiply term by term (FOIL):  (-1-i)*(2-3*i)=-1*2-1*(-3*i)-i*2-i*(-3*i)
+  = (-1-i)*(2-3*i)=-2+3*i-2*i+3*i^2
+  Replace i^2 by -1:  (-1-i)*(2-3*i)=-2+3*i-2*i+3*(-1)
+  = (-1-i)*(2-3*i)=-5+i
+   FlowCE answer: -5+i
+== (1/2+3i)(4-2i)   [ok, 4 steps]
+  Multiply term by term (FOIL):  (1/2+3*i)*(4-2*i)=1/2*4+1/2*(-2*i)+3*i*4+3*i*(-2*i)
+  = (1/2+3*i)*(4-2*i)=2-i+12*i-6*i^2
+  Replace i^2 by -1:  (1/2+3*i)*(4-2*i)=2-i+12*i-6*(-1)
+  = (1/2+3*i)*(4-2*i)=8+11*i
+   FlowCE answer: 8+11*i
+== (2+3i)(2-3i)+i^7   [ok, 5 steps]
+  Compute:  (2+3*i)*(2-3*i)
+      Product of conjugates:  (2+3*i)*(2-3*i)=2^2+3^2=4+9=13
+  Compute:  i^7
+      Powers of i repeat every 4:  i^7=i^(4*1+3)=(i^4)^1*i^3=1*i^3=-i
+  Add real parts and imaginary parts:  (2+3*i)*(2-3*i)+i^7=13-i
+   FlowCE answer: 13-i
+== (1+i)(2+i)(3-i)   [ok, 8 steps]
+  Multiply term by term (FOIL):  (1+i)*(2+i)=1*2+1*i+i*2+i*i
+  = (1+i)*(2+i)=2+i+2*i+i^2
+  Replace i^2 by -1:  (1+i)*(2+i)=2+i+2*i+1*(-1)
+  = (1+i)*(2+i)=1+3*i
+  Multiply term by term (FOIL):  (1+3*i)*(3-i)=1*3+1*(-i)+3*i*3+3*i*(-i)
+  = (1+3*i)*(3-i)=3-i+9*i-3*i^2
+  Replace i^2 by -1:  (1+3*i)*(3-i)=3-i+9*i-3*(-1)
+  = (1+3*i)*(3-i)=6+8*i
+   FlowCE answer: 6+8*i
+== (3+2i)/(1-4i)   [ok, 9 steps]
+  Top and bottom times the conjugate:  (3+2*i)/(1-4*i)=(3+2*i)*(1+4*i)/((1-4*i)*(1+4*i))
+  Compute:  (3+2*i)*(1+4*i)
+      Multiply term by term (FOIL):  (3+2*i)*(1+4*i)=3*1+3*4*i+2*i*1+2*i*4*i
+      = (3+2*i)*(1+4*i)=3+12*i+2*i+8*i^2
+      Replace i^2 by -1:  (3+2*i)*(1+4*i)=3+12*i+2*i+8*(-1)
+      = (3+2*i)*(1+4*i)=-5+14*i
+  Compute:  (1-4*i)*(1+4*i)
+      Product of conjugates:  (1-4*i)*(1+4*i)=1^2+(-4)^2=1+16=17
+  Write as a+bi:  (3+2*i)/(1-4*i)=(-5+14*i)/17=-5/17+14/17*i
+   FlowCE answer: (-5+14*i)/17  ~ -0.294118+0.823529i
+== 5/(2i)   [ok, 8 steps]
+  Top and bottom times the conjugate:  5/(2*i)=5*(-2*i)/(2*i*(-2*i))
+  Compute:  5*(-2*i)
+      Multiply term by term (FOIL):  5*(-2*i)=-10*i
+  Compute:  2*i*(-2*i)
+      Multiply term by term (FOIL):  2*i*(-2*i)=-4*i^2
+      Replace i^2 by -1:  2*i*(-2*i)=-4*(-1)
+      = 2*i*(-2*i)=4
+  Write as a+bi:  5/(2*i)=(-10*i)/4=-5/2*i
+   FlowCE answer: (-5*i)/2  ~ -2.5i
+== (1+i)/(1-i)   [ok, 9 steps]
+  Top and bottom times the conjugate:  (1+i)/(1-i)=(1+i)*(1+i)/((1-i)*(1+i))
+  Compute:  (1+i)*(1+i)
+      Multiply term by term (FOIL):  (1+i)*(1+i)=1*1+1*i+i*1+i*i
+      = (1+i)*(1+i)=1+i+i+i^2
+      Replace i^2 by -1:  (1+i)*(1+i)=1+i+i+1*(-1)
+      = (1+i)*(1+i)=2*i
+  Compute:  (1-i)*(1+i)
+      Product of conjugates:  (1-i)*(1+i)=1^2+(-1)^2=1+1=2
+  Write as a+bi:  (1+i)/(1-i)=(2*i)/2=i
+   FlowCE answer: i
+== 1/i   [ok, 8 steps]
+  Top and bottom times the conjugate:  1/(i)=1*(-i)/(i*(-i))
+  Compute:  1*(-i)
+      Multiply term by term (FOIL):  1*(-i)=-i
+  Compute:  i*(-i)
+      Multiply term by term (FOIL):  i*(-i)=-i^2
+      Replace i^2 by -1:  i*(-i)=-1*(-1)
+      = i*(-i)=1
+  Write as a+bi:  1/(i)=-i
+   FlowCE answer: -i
+== (5-i)/3   [ok, 1 steps]
+  Write as a+bi:  (5-i)/3=5/3-1/3*i
+   FlowCE answer: (5-i)/3  ~ 1.66667-0.333333i
+== (2+4i)/2   [ok, 1 steps]
+  Write as a+bi:  (2+4*i)/2=1+2*i
+   FlowCE answer: 1+2*i
+== (6-3i)/(2i)   [ok, 11 steps]
+  Top and bottom times the conjugate:  (6-3*i)/(2*i)=(6-3*i)*(-2*i)/(2*i*(-2*i))
+  Compute:  (6-3*i)*(-2*i)
+      Multiply term by term (FOIL):  (6-3*i)*(-2*i)=6*(-2*i)-3*i*(-2*i)
+      = (6-3*i)*(-2*i)=-12*i+6*i^2
+      Replace i^2 by -1:  (6-3*i)*(-2*i)=-12*i+6*(-1)
+      = (6-3*i)*(-2*i)=-6-12*i
+  Compute:  2*i*(-2*i)
+      Multiply term by term (FOIL):  2*i*(-2*i)=-4*i^2
+      Replace i^2 by -1:  2*i*(-2*i)=-4*(-1)
+      = 2*i*(-2*i)=4
+  Write as a+bi:  (6-3*i)/(2*i)=(-6-12*i)/4=-3/2-3*i
+   FlowCE answer: (-3-6*i)/2  ~ -1.5-3.0i
+== 3/(1+i)   [ok, 7 steps]
+  Top and bottom times the conjugate:  3/(1+i)=3*(1-i)/((1+i)*(1-i))
+  Compute:  3*(1-i)
+      Multiply term by term (FOIL):  3*(1-i)=3*1+3*(-i)
+      = 3*(1-i)=3-3*i
+  Compute:  (1+i)*(1-i)
+      Product of conjugates:  (1+i)*(1-i)=1^2+1^2=1+1=2
+  Write as a+bi:  3/(1+i)=(3-3*i)/2=3/2-3/2*i
+   FlowCE answer: (3-3*i)/2  ~ 1.5-1.5i
+== (7+i)/(3-4i)   [ok, 9 steps]
+  Top and bottom times the conjugate:  (7+i)/(3-4*i)=(7+i)*(3+4*i)/((3-4*i)*(3+4*i))
+  Compute:  (7+i)*(3+4*i)
+      Multiply term by term (FOIL):  (7+i)*(3+4*i)=7*3+7*4*i+i*3+i*4*i
+      = (7+i)*(3+4*i)=21+28*i+3*i+4*i^2
+      Replace i^2 by -1:  (7+i)*(3+4*i)=21+28*i+3*i+4*(-1)
+      = (7+i)*(3+4*i)=17+31*i
+  Compute:  (3-4*i)*(3+4*i)
+      Product of conjugates:  (3-4*i)*(3+4*i)=3^2+(-4)^2=9+16=25
+  Write as a+bi:  (7+i)/(3-4*i)=(17+31*i)/25=17/25+31/25*i
+   FlowCE answer: (17+31*i)/25  ~ 0.68+1.24i
+== i/(1+i)   [ok, 9 steps]
+  Top and bottom times the conjugate:  i/(1+i)=i*(1-i)/((1+i)*(1-i))
+  Compute:  i*(1-i)
+      Multiply term by term (FOIL):  i*(1-i)=i*1+i*(-i)
+      = i*(1-i)=i-i^2
+      Replace i^2 by -1:  i*(1-i)=i-1*(-1)
+      = i*(1-i)=1+i
+  Compute:  (1+i)*(1-i)
+      Product of conjugates:  (1+i)*(1-i)=1^2+1^2=1+1=2
+  Write as a+bi:  i/(1+i)=(1+i)/2=1/2+1/2*i
+   FlowCE answer: (1+i)/2  ~ 0.5+0.5i
+== (2+3i)/(2-3i)   [ok, 9 steps]
+  Top and bottom times the conjugate:  (2+3*i)/(2-3*i)=(2+3*i)*(2+3*i)/((2-3*i)*(2+3*i))
+  Compute:  (2+3*i)*(2+3*i)
+      Multiply term by term (FOIL):  (2+3*i)*(2+3*i)=2*2+2*3*i+3*i*2+3*i*3*i
+      = (2+3*i)*(2+3*i)=4+6*i+6*i+9*i^2
+      Replace i^2 by -1:  (2+3*i)*(2+3*i)=4+6*i+6*i+9*(-1)
+      = (2+3*i)*(2+3*i)=-5+12*i
+  Compute:  (2-3*i)*(2+3*i)
+      Product of conjugates:  (2-3*i)*(2+3*i)=2^2+(-3)^2=4+9=13
+  Write as a+bi:  (2+3*i)/(2-3*i)=(-5+12*i)/13=-5/13+12/13*i
+   FlowCE answer: (-5+12*i)/13  ~ -0.384615+0.923077i
+== -4/(3i)   [ok, 8 steps]
+  Top and bottom times the conjugate:  (-4)/(3*i)=-4*(-3*i)/(3*i*(-3*i))
+  Compute:  -4*(-3*i)
+      Multiply term by term (FOIL):  -4*(-3*i)=12*i
+  Compute:  3*i*(-3*i)
+      Multiply term by term (FOIL):  3*i*(-3*i)=-9*i^2
+      Replace i^2 by -1:  3*i*(-3*i)=-9*(-1)
+      = 3*i*(-3*i)=9
+  Write as a+bi:  (-4)/(3*i)=(12*i)/9=4/3*i
+   FlowCE answer: 4*i/3  ~ 1.33333i
+== i^23   [ok, 1 steps]
+  Powers of i repeat every 4:  i^23=i^(4*5+3)=(i^4)^5*i^3=1*i^3=-i
+   FlowCE answer: -i
+== i^0   [ok, 1 steps]
+  Powers of i repeat every 4:  i^0=1
+   FlowCE answer: 1
+== i^1   [ok, 1 steps]
+  Powers of i repeat every 4:  i^1=i
+   FlowCE answer: i
+== i^2   [ok, 1 steps]
+  Powers of i repeat every 4:  i^2=-1
+   FlowCE answer: -1
+== i^3   [ok, 1 steps]
+  Powers of i repeat every 4:  i^3=i^2*i=-i
+   FlowCE answer: -i
+== i^4   [ok, 1 steps]
+  Powers of i repeat every 4:  i^4=i^(4*1+0)=(i^4)^1*i^0=1*i^0=1
+   FlowCE answer: 1
+== i^2026   [ok, 1 steps]
+  Powers of i repeat every 4:  i^2026=i^(4*506+2)=(i^4)^506*i^2=1*i^2=-1
+   FlowCE answer: -1
+== i^(-3)   [ok, 1 steps]
+  Powers of i repeat every 4:  i^(-3)=i^(4*(-1)+1)=(i^4)^(-1)*i^1=1*i^1=i
+   FlowCE answer: i
+== i^(-1)   [ok, 1 steps]
+  Powers of i repeat every 4:  i^(-1)=i^(4*(-1)+3)=(i^4)^(-1)*i^3=1*i^3=-i
+   FlowCE answer: -i
+== i^(-6)   [ok, 1 steps]
+  Powers of i repeat every 4:  i^(-6)=i^(4*(-2)+2)=(i^4)^(-2)*i^2=1*i^2=-1
+   FlowCE answer: -1
+== i^101   [ok, 1 steps]
+  Powers of i repeat every 4:  i^101=i^(4*25+1)=(i^4)^25*i^1=1*i^1=i
+   FlowCE answer: i
+== 3i^5   [ok, 3 steps]
+  Compute:  i^5
+      Powers of i repeat every 4:  i^5=i^(4*1+1)=(i^4)^1*i^1=1*i^1=i
+  Multiply term by term (FOIL):  3*i^5=3*i
+   FlowCE answer: 3*i
+== i^3*i^5   [ok, 7 steps]
+  Compute:  i^3
+      Powers of i repeat every 4:  i^3=i^2*i=-i
+  Compute:  i^5
+      Powers of i repeat every 4:  i^5=i^(4*1+1)=(i^4)^1*i^1=1*i^1=i
+  Multiply term by term (FOIL):  -i*i=-i^2
+  Replace i^2 by -1:  -i*i=-1*(-1)
+  = -i*i=1
+   FlowCE answer: 1
+== sqrt(-48)   [ok, 2 steps]
+  Root of a negative number:  sqrt(-48)=sqrt(-1)*sqrt(48)=i*sqrt(48)
+  Simplify:  i*sqrt(48)=i*sqrt(16*3)=4*i*sqrt(3)
+   FlowCE answer: 4*i*sqrt(3)  ~ 6.9282i
+== sqrt(-36)   [ok, 1 steps]
+  Root of a negative number:  sqrt(-36)=sqrt(-1)*sqrt(36)=i*6=6*i
+   FlowCE answer: 6*i
+== sqrt(-7)   [ok, 1 steps]
+  Root of a negative number:  sqrt(-7)=sqrt(-1)*sqrt(7)=i*sqrt(7)
+   FlowCE answer: i*sqrt(7)  ~ 2.64575i
+== sqrt(-1)   [ok, 1 steps]
+  Root of a negative number:  sqrt(-1)=i
+   FlowCE answer: i
+== sqrt(-4)*sqrt(-9)   [ok, 7 steps]
+  Compute:  sqrt(-4)
+      Root of a negative number:  sqrt(-4)=sqrt(-1)*sqrt(4)=i*2=2*i
+  Compute:  sqrt(-9)
+      Root of a negative number:  sqrt(-9)=sqrt(-1)*sqrt(9)=i*3=3*i
+  Multiply term by term (FOIL):  2*i*3*i=6*i^2
+  Replace i^2 by -1:  2*i*3*i=6*(-1)
+  = 2*i*3*i=-6
+   FlowCE answer: -6
+== sqrt(-12)*sqrt(-3)   [ok, 8 steps]
+  Compute:  sqrt(-12)
+      Root of a negative number:  sqrt(-12)=sqrt(-1)*sqrt(12)=i*sqrt(12)
+      Simplify:  i*sqrt(12)=i*sqrt(4*3)=2*i*sqrt(3)
+  Compute:  sqrt(-3)
+      Root of a negative number:  sqrt(-3)=sqrt(-1)*sqrt(3)=i*sqrt(3)
+  Multiply term by term (FOIL):  2*i*sqrt(3)*i*sqrt(3)=6*i^2
+  Replace i^2 by -1:  2*i*sqrt(3)*i*sqrt(3)=6*(-1)
+  = 2*i*sqrt(3)*i*sqrt(3)=-6
+   FlowCE answer: -6
+== sqrt(-8)   [ok, 2 steps]
+  Root of a negative number:  sqrt(-8)=sqrt(-1)*sqrt(8)=i*sqrt(8)
+  Simplify:  i*sqrt(8)=i*sqrt(4*2)=2*i*sqrt(2)
+   FlowCE answer: 2*i*sqrt(2)  ~ 2.82843i
+== 5+sqrt(-9)   [ok, 3 steps]
+  Compute:  sqrt(-9)
+      Root of a negative number:  sqrt(-9)=sqrt(-1)*sqrt(9)=i*3=3*i
+  Add real parts and imaginary parts:  5+sqrt(-9)=5+3*i
+   FlowCE answer: 5+3*i
+== 2-sqrt(-50)   [ok, 4 steps]
+  Compute:  sqrt(-50)
+      Root of a negative number:  sqrt(-50)=sqrt(-1)*sqrt(50)=i*sqrt(50)
+      Simplify:  i*sqrt(50)=i*sqrt(25*2)=5*i*sqrt(2)
+  Add real parts and imaginary parts:  2-(sqrt(-50))=2-5*i*sqrt(2)
+   FlowCE answer: 2+(-5*i)*sqrt(2)  ~ 2-7.07107i
+== sqrt(-16)+sqrt(-25)   [ok, 5 steps]
+  Compute:  sqrt(-16)
+      Root of a negative number:  sqrt(-16)=sqrt(-1)*sqrt(16)=i*4=4*i
+  Compute:  sqrt(-25)
+      Root of a negative number:  sqrt(-25)=sqrt(-1)*sqrt(25)=i*5=5*i
+  Add real parts and imaginary parts:  sqrt(-16)+sqrt(-25)=9*i
+   FlowCE answer: 9*i
+== (2+3i)^2   [ok, 4 steps]
+  Multiply term by term (FOIL):  (2+3*i)*(2+3*i)=2*2+2*3*i+3*i*2+3*i*3*i
+  = (2+3*i)*(2+3*i)=4+6*i+6*i+9*i^2
+  Replace i^2 by -1:  (2+3*i)*(2+3*i)=4+6*i+6*i+9*(-1)
+  = (2+3*i)*(2+3*i)=-5+12*i
+   FlowCE answer: -5+12*i
+== (3-4i)^2   [ok, 4 steps]
+  Multiply term by term (FOIL):  (3-4*i)*(3-4*i)=3*3+3*(-4*i)-4*i*3-4*i*(-4*i)
+  = (3-4*i)*(3-4*i)=9-12*i-12*i+16*i^2
+  Replace i^2 by -1:  (3-4*i)*(3-4*i)=9-12*i-12*i+16*(-1)
+  = (3-4*i)*(3-4*i)=-7-24*i
+   FlowCE answer: -7-24*i
+== (1+i)^2   [ok, 4 steps]
+  Multiply term by term (FOIL):  (1+i)*(1+i)=1*1+1*i+i*1+i*i
+  = (1+i)*(1+i)=1+i+i+i^2
+  Replace i^2 by -1:  (1+i)*(1+i)=1+i+i+1*(-1)
+  = (1+i)*(1+i)=2*i
+   FlowCE answer: 2*i
+== (2i)^2   [ok, 3 steps]
+  Multiply term by term (FOIL):  2*i*2*i=4*i^2
+  Replace i^2 by -1:  2*i*2*i=4*(-1)
+  = 2*i*2*i=-4
+   FlowCE answer: -4
+== (-1+i)^2   [ok, 4 steps]
+  Multiply term by term (FOIL):  (-1+i)*(-1+i)=-1*(-1)-i+i*(-1)+i*i
+  = (-1+i)*(-1+i)=1-i-i+i^2
+  Replace i^2 by -1:  (-1+i)*(-1+i)=1-i-i+1*(-1)
+  = (-1+i)*(-1+i)=-2*i
+   FlowCE answer: -2*i
+== (2+3i)^3   [ok, 8 steps]
+  Multiply term by term (FOIL):  (2+3*i)*(2+3*i)=2*2+2*3*i+3*i*2+3*i*3*i
+  = (2+3*i)*(2+3*i)=4+6*i+6*i+9*i^2
+  Replace i^2 by -1:  (2+3*i)*(2+3*i)=4+6*i+6*i+9*(-1)
+  = (2+3*i)*(2+3*i)=-5+12*i
+  Multiply term by term (FOIL):  (-5+12*i)*(2+3*i)=-5*2-5*3*i+12*i*2+12*i*3*i
+  = (-5+12*i)*(2+3*i)=-10-15*i+24*i+36*i^2
+  Replace i^2 by -1:  (-5+12*i)*(2+3*i)=-10-15*i+24*i+36*(-1)
+  = (-5+12*i)*(2+3*i)=-46+9*i
+   FlowCE answer: -46+9*i
+== (1-i)^3   [ok, 8 steps]
+  Multiply term by term (FOIL):  (1-i)*(1-i)=1*1+1*(-i)-i*1-i*(-i)
+  = (1-i)*(1-i)=1-i-i+i^2
+  Replace i^2 by -1:  (1-i)*(1-i)=1-i-i+1*(-1)
+  = (1-i)*(1-i)=-2*i
+  Multiply term by term (FOIL):  -2*i*(1-i)=-2*i*1-2*i*(-i)
+  = -2*i*(1-i)=-2*i+2*i^2
+  Replace i^2 by -1:  -2*i*(1-i)=-2*i+2*(-1)
+  = -2*i*(1-i)=-2-2*i
+   FlowCE answer: -2-2*i
+== (1/2+i)^2   [ok, 4 steps]
+  Multiply term by term (FOIL):  (1/2+i)*(1/2+i)=1/2*1/2+1/2*i+i*1/2+i*i
+  = (1/2+i)*(1/2+i)=1/4+1/2*i+1/2*i+i^2
+  Replace i^2 by -1:  (1/2+i)*(1/2+i)=1/4+1/2*i+1/2*i+1*(-1)
+  = (1/2+i)*(1/2+i)=-3/4+i
+   FlowCE answer: (-3+4*i)/4  ~ -0.75+i
+== i^2+3   [ok, 3 steps]
+  Compute:  i^2
+      Powers of i repeat every 4:  i^2=-1
+  Add real parts and imaginary parts:  i^2+3=2
+   FlowCE answer: 2
+== conj(3+2i)   [ok, 1 steps]
+  Conjugate: change the sign of bi:  conj(3+2*i)=3-2*i
+   FlowCE answer: 3-2*i
+== conj(2-7i)   [ok, 1 steps]
+  Conjugate: change the sign of bi:  conj(2-7*i)=2+7*i
+   FlowCE answer: 2+7*i
+== conj(-4i)   [ok, 1 steps]
+  Conjugate: change the sign of bi:  conj(-4*i)=4*i
+   FlowCE answer: 4*i
+== conj(5)+i   [ok, 3 steps]
+  Compute:  conj(5)
+      Conjugate: change the sign of bi:  conj(5)=5
+  Add real parts and imaginary parts:  conj(5)+i=5+i
+   FlowCE answer: 5+i
+== abs(3+4i)   [ok, 1 steps]
+  Absolute value:  abs(3+4*i)=sqrt(3^2+4^2)=sqrt(25)=5
+   FlowCE answer: 5
+== abs(5-12i)   [ok, 1 steps]
+  Absolute value:  abs(5-12*i)=sqrt(5^2+(-12)^2)=sqrt(169)=13
+   FlowCE answer: 13
+== abs(1+i)   [ok, 1 steps]
+  Absolute value:  abs(1+i)=sqrt(1^2+1^2)=sqrt(2)
+   FlowCE answer: sqrt(2)  ~ 1.41421
+== abs(-3i)   [ok, 1 steps]
+  Absolute value:  abs(-3*i)=sqrt(0^2+(-3)^2)=sqrt(9)=3
+   FlowCE answer: 3
+== abs(2-i)   [ok, 1 steps]
+  Absolute value:  abs(2-i)=sqrt(2^2+(-1)^2)=sqrt(5)
+   FlowCE answer: sqrt(5)  ~ 2.23607
+== conj((1+i)(2-i))   [ok, 6 steps]
+  Compute:  (1+i)*(2-i)
+      Multiply term by term (FOIL):  (1+i)*(2-i)=1*2+1*(-i)+i*2+i*(-i)
+      = (1+i)*(2-i)=2-i+2*i-i^2
+      Replace i^2 by -1:  (1+i)*(2-i)=2-i+2*i-1*(-1)
+      = (1+i)*(2-i)=3+i
+  Conjugate: change the sign of bi:  conj(3+i)=3-i
+   FlowCE answer: 3-i
+== (3+2i)(3-2i)+(1-i)   [ok, 4 steps]
+  Compute:  (3+2*i)*(3-2*i)
+      Product of conjugates:  (3+2*i)*(3-2*i)=3^2+2^2=9+4=13
+  Add real parts and imaginary parts:  (3+2*i)*(3-2*i)+(1-i)=(13+1)-i
+  = (3+2*i)*(3-2*i)+(1-i)=14-i
+   FlowCE answer: 14-i
+== (1+i)^2+(1-i)^2   [ok, 11 steps]
+  Compute:  (1+i)^2
+      Multiply term by term (FOIL):  (1+i)*(1+i)=1*1+1*i+i*1+i*i
+      = (1+i)*(1+i)=1+i+i+i^2
+      Replace i^2 by -1:  (1+i)*(1+i)=1+i+i+1*(-1)
+      = (1+i)*(1+i)=2*i
+  Compute:  (1-i)^2
+      Multiply term by term (FOIL):  (1-i)*(1-i)=1*1+1*(-i)-i*1-i*(-i)
+      = (1-i)*(1-i)=1-i-i+i^2
+      Replace i^2 by -1:  (1-i)*(1-i)=1-i-i+1*(-1)
+      = (1-i)*(1-i)=-2*i
+  Add real parts and imaginary parts:  (1+i)^2+(1-i)^2=0
+   FlowCE answer: 0
+== abs(3+4i)+i   [ok, 3 steps]
+  Compute:  abs(3+4*i)
+      Absolute value:  abs(3+4*i)=sqrt(3^2+4^2)=sqrt(25)=5
+  Add real parts and imaginary parts:  abs(3+4*i)+i=5+i
+   FlowCE answer: 5+i
+== 2i(1+i)-3   [ok, 7 steps]
+  Compute:  2*i*(1+i)
+      Multiply term by term (FOIL):  2*i*(1+i)=2*i*1+2*i*i
+      = 2*i*(1+i)=2*i+2*i^2
+      Replace i^2 by -1:  2*i*(1+i)=2*i+2*(-1)
+      = 2*i*(1+i)=-2+2*i
+  Add real parts and imaginary parts:  2*i*(1+i)-3=(-2-3)+2*i
+  = 2*i*(1+i)-3=-5+2*i
+   FlowCE answer: -5+2*i
+== conj(1+2i)*(3+i)   [ok, 6 steps]
+  Compute:  conj(1+2*i)
+      Conjugate: change the sign of bi:  conj(1+2*i)=1-2*i
+  Multiply term by term (FOIL):  (1-2*i)*(3+i)=1*3+1*i-2*i*3-2*i*i
+  = (1-2*i)*(3+i)=3+i-6*i-2*i^2
+  Replace i^2 by -1:  (1-2*i)*(3+i)=3+i-6*i-2*(-1)
+  = (1-2*i)*(3+i)=5-5*i
+   FlowCE answer: 5-5*i
+== (1+i)/(1-i)+i^3   [ok, 13 steps]
+  Compute:  (1+i)/(1-i)
+      Top and bottom times the conjugate:  (1+i)/(1-i)=(1+i)*(1+i)/((1-i)*(1+i))
+      Compute:  (1+i)*(1+i)
+          Multiply term by term (FOIL):  (1+i)*(1+i)=1*1+1*i+i*1+i*i
+          = (1+i)*(1+i)=1+i+i+i^2
+          Replace i^2 by -1:  (1+i)*(1+i)=1+i+i+1*(-1)
+          = (1+i)*(1+i)=2*i
+      Compute:  (1-i)*(1+i)
+          Product of conjugates:  (1-i)*(1+i)=1^2+(-1)^2=1+1=2
+      Write as a+bi:  (1+i)/(1-i)=(2*i)/2=i
+  Compute:  i^3
+      Powers of i repeat every 4:  i^3=i^2*i=-i
+  Add real parts and imaginary parts:  (1+i)/(1-i)+i^3=0
+   FlowCE answer: 0
+== 2+3   [NO STEPS, 0 steps]
+   FlowCE answer: 5
+== (3+2i)   [NO STEPS, 0 steps]
+   FlowCE answer: 3+2*i
+== 2i   [NO STEPS, 0 steps]
+   FlowCE answer: 2*i
+== -4i   [NO STEPS, 0 steps]
+   FlowCE answer: -4*i
+== x+2i   [NO STEPS, 0 steps]
+   FlowCE answer: x+2*i
+== (x+i)(x-i)   [NO STEPS, 0 steps]
+   FlowCE answer: (x+i)*(x-i)
+== sqrt(2)+i   [NO STEPS, 0 steps]
+   FlowCE answer: sqrt(2)+i  ~ 1.41421+i
+== sqrt(-1/4)   [NO STEPS, 0 steps]
+   FlowCE answer: i/2  ~ 0.5i
+== (1+i)^(-2)   [NO STEPS, 0 steps]
+   FlowCE answer: 1/(2*i)  ~ -0.5i
+== (1+i)^7   [NO STEPS, 0 steps]
+   FlowCE answer: 8-8*i
+== 1/0   [NO STEPS, 0 steps]
+   FlowCE answer: undefined (a division by 0)
+== i/0   [NO STEPS, 0 steps]
+   FlowCE answer: undefined (a division by 0)
+== 2^3+i   [ok, 4 steps]
+  Compute:  2^3
+      Multiply term by term (FOIL):  2*2=4
+      Multiply term by term (FOIL):  4*2=8
+  Add real parts and imaginary parts:  2^3+i=8+i
+   FlowCE answer: 8+i

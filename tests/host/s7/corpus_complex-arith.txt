@@ -1,0 +1,109 @@
+# Arithmetic with i: numbers only, typed as the class does (implicit multiplication). One problem per line.
+# 1 add / subtract
+(2+3i)+(4-5i)
+(2+3i)-(4-5i)
+(7-2i)+(-3+6i)
+(-1-i)-(2-3i)
+(1/2+1/3i)+(1/4-2i)
+(5-i)-(1+i)-(3-4i)
+2i+3i
+4i-9i
+3+(2-6i)
+5-(2+3i)
+(8+i)+(2-i)
+# 2 multiply
+(3+2i)(1-4i)
+(3+2i)*(1-4i)
+3i(2-5i)
+-2i(4+7i)
+2(5-3i)
+(-3)(2+i)
+i(3+i)
+(1+i)(1-i)
+(3+2i)(3-2i)
+(5-4i)(5+4i)
+(2i)(3i)
+(-1-i)(2-3i)
+(1/2+3i)(4-2i)
+(2+3i)(2-3i)+i^7
+(1+i)(2+i)(3-i)
+# 3 divide
+(3+2i)/(1-4i)
+5/(2i)
+(1+i)/(1-i)
+1/i
+(5-i)/3
+(2+4i)/2
+(6-3i)/(2i)
+3/(1+i)
+(7+i)/(3-4i)
+i/(1+i)
+(2+3i)/(2-3i)
+-4/(3i)
+# 4 powers of i
+i^23
+i^0
+i^1
+i^2
+i^3
+i^4
+i^2026
+i^(-3)
+i^(-1)
+i^(-6)
+i^101
+3i^5
+i^3*i^5
+# 5 square roots of negative numbers
+sqrt(-48)
+sqrt(-36)
+sqrt(-7)
+sqrt(-1)
+sqrt(-4)*sqrt(-9)
+sqrt(-12)*sqrt(-3)
+sqrt(-8)
+5+sqrt(-9)
+2-sqrt(-50)
+sqrt(-16)+sqrt(-25)
+# 6 squares and cubes
+(2+3i)^2
+(3-4i)^2
+(1+i)^2
+(2i)^2
+(-1+i)^2
+(2+3i)^3
+(1-i)^3
+(1/2+i)^2
+i^2+3
+# 7 conj and abs
+conj(3+2i)
+conj(2-7i)
+conj(-4i)
+conj(5)+i
+abs(3+4i)
+abs(5-12i)
+abs(1+i)
+abs(-3i)
+abs(2-i)
+conj((1+i)(2-i))
+# 8 two operations
+(3+2i)(3-2i)+(1-i)
+(1+i)^2+(1-i)^2
+abs(3+4i)+i
+2i(1+i)-3
+conj(1+2i)*(3+i)
+(1+i)/(1-i)+i^3
+# refused or no steps (no i, a variable, not number-only, not supported)
+2+3  # expect: nosteps
+(3+2i)  # expect: nosteps
+2i  # expect: nosteps
+-4i  # expect: nosteps
+x+2i  # expect: nosteps
+(x+i)(x-i)  # expect: nosteps
+sqrt(2)+i  # expect: nosteps
+sqrt(-1/4)  # expect: nosteps
+(1+i)^(-2)  # expect: nosteps
+(1+i)^7  # expect: nosteps
+1/0  # expect: nosteps
+i/0  # expect: nosteps
+2^3+i

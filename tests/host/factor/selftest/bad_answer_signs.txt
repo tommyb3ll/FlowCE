@@ -1,0 +1,7 @@
+# selftest: fail not the answer's factors
+== factor(2x^2-3x*y+y^2)   [ok, 4 steps, 7 ms]
+  3 terms, a = 1: two numbers:  y^2,-3*x*y,2*x^2
+  Two numbers: product c, sum b:  (-1)*(-2)=2,(-1)+(-2)=-3
+  = 2*x^2-3*x*y+y^2=(y-x)*(y-2*x)
+  Check: multiply the factors:  (y-x)*(y-2*x)=(2*x^2-3*x*y+y^2)
+   FlowCE answer: (x-y)*(2*x-y)

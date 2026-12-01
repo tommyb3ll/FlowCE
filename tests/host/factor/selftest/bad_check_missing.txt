@@ -1,5 +1,6 @@
 # selftest: fail must end with exactly one
-== factor(x^2-5x+6)   [ok, 2 steps]
+== factor(x^2-5x+6)   [ok, 3 steps]
+  3 terms, a = 1: two numbers:  x^2,-5*x,6
   Two numbers: product c, sum b:  (-2)*(-3)=6,(-2)+(-3)=-5
   = x^2-5*x+6=(x-2)*(x-3)
    FlowCE answer: (x-2)*(x-3)

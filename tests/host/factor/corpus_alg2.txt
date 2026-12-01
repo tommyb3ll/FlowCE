@@ -1,4 +1,4 @@
-# Algebra 2 methods, 15 each. Tags as in corpus_onevar.txt. Every problem shows steps, ends with the check step,
+# Algebra 2 methods, 15 each (docs/ALG2_STEPS.md). Tags as in corpus_onevar.txt. Every problem shows steps, ends with the check step,
 # and is verified step by step by tools/hostgiac/factorcheck.py. Method 8: 64x^6-729y^3 is cubes only (729y^3 is not a square).
 # method 1 GCF first, with variables
 factor(6x^2*y+9x*y^2)  # expect: steps

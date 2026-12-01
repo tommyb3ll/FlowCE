@@ -41,6 +41,7 @@
   Solve each:  x=0,x=-1,x=3
    FlowCE answer: x=-1, x=0, x=3
 == solve(x^2-5x+6=0,x)   [ok, 7 steps]
+   method 1 of 2: quadratic formula
   Identify a, b and c:  a=1, b=-5, c=6
   Quadratic formula:  x=(-(-5)±sqrt((-5)^2-4*1*6))/(2*1)
   The discriminant:  (-5)^2-4*1*6=1
@@ -50,6 +51,7 @@
   = x=2, x=3
    FlowCE answer: x=2, x=3
 == solve(x^2-2x-1=0,x)   [ok, 7 steps]
+   method 1 of 2: quadratic formula
   Identify a, b and c:  a=1, b=-2, c=-1
   Quadratic formula:  x=(-(-2)±sqrt((-2)^2-4*1*(-1)))/(2*1)
   The discriminant:  (-2)^2-4*1*(-1)=8

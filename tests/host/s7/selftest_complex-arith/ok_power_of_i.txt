@@ -1,0 +1,5 @@
+# selftest: pass
+# problem: i^23
+== i^23   [ok, 1 steps]
+  Powers of i repeat every 4:  i^23=i^(4*5+3)=(i^4)^5*i^3=1*i^3=-i
+   FlowCE answer: -i

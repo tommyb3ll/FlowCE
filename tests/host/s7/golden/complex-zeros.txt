@@ -1,0 +1,1371 @@
+== csolve(x^2+9=0)   [ok, 4 steps]
+  Isolate the square, take square roots:  x^2=-9
+  = x=±sqrt(-9)
+  = x=±3*i
+  Fundamental Theorem: degree 2, 2 zeros:  x=3*i,x=-3*i
+   FlowCE answer: x=3*i, x=-3*i
+== csolve(x^2+16=0)   [ok, 4 steps]
+  Isolate the square, take square roots:  x^2=-16
+  = x=±sqrt(-16)
+  = x=±4*i
+  Fundamental Theorem: degree 2, 2 zeros:  x=4*i,x=-4*i
+   FlowCE answer: x=4*i, x=-4*i
+== csolve(x^2+1=0)   [ok, 4 steps]
+  Isolate the square, take square roots:  x^2=-1
+  = x=±sqrt(-1)
+  = x=±i
+  Fundamental Theorem: degree 2, 2 zeros:  x=i,x=-i
+   FlowCE answer: x=i, x=-i
+== csolve(x^2+12=0)   [ok, 4 steps]
+  Isolate the square, take square roots:  x^2=-12
+  = x=±sqrt(-12)
+  = x=±2*i*sqrt(3)
+  Fundamental Theorem: degree 2, 2 zeros:  x=2*i*sqrt(3),x=-2*i*sqrt(3)
+   FlowCE answer: x=2*i*sqrt(3), x=(-2*i)*sqrt(3)
+== csolve(x^2+50=0)   [ok, 4 steps]
+  Isolate the square, take square roots:  x^2=-50
+  = x=±sqrt(-50)
+  = x=±5*i*sqrt(2)
+  Fundamental Theorem: degree 2, 2 zeros:  x=5*i*sqrt(2),x=-5*i*sqrt(2)
+   FlowCE answer: x=5*i*sqrt(2), x=(-5*i)*sqrt(2)
+== csolve(4x^2+9=0)   [ok, 5 steps]
+  Isolate the square, take square roots:  4*x^2=-9
+  = x^2=-9/4
+  = x=±sqrt(-9/4)
+  = x=±3*i/2
+  Fundamental Theorem: degree 2, 2 zeros:  x=-3*i/2,x=3*i/2
+   FlowCE answer: x=(-3*i)/2, x=3*i/2
+== csolve(9x^2+4=0)   [ok, 5 steps]
+  Isolate the square, take square roots:  9*x^2=-4
+  = x^2=-4/9
+  = x=±sqrt(-4/9)
+  = x=±2*i/3
+  Fundamental Theorem: degree 2, 2 zeros:  x=-2*i/3,x=2*i/3
+   FlowCE answer: x=(-2*i)/3, x=2*i/3
+== csolve(3x^2+75=0)   [ok, 5 steps]
+  Isolate the square, take square roots:  3*x^2=-75
+  = x^2=-25
+  = x=±sqrt(-25)
+  = x=±5*i
+  Fundamental Theorem: degree 2, 2 zeros:  x=5*i,x=-5*i
+   FlowCE answer: x=5*i, x=-5*i
+== csolve(x^2/4+1=0)   [ok, 5 steps]
+  Move every term to one side:  1/4*x^2+1=0
+  Isolate the square, take square roots:  x^2=-4
+  = x=±sqrt(-4)
+  = x=±2*i
+  Fundamental Theorem: degree 2, 2 zeros:  x=2*i,x=-2*i
+   FlowCE answer: x=2*i, x=-2*i
+== csolve(x^2=-25)   [ok, 5 steps]
+  Move every term to one side:  x^2+25=0
+  Isolate the square, take square roots:  x^2=-25
+  = x=±sqrt(-25)
+  = x=±5*i
+  Fundamental Theorem: degree 2, 2 zeros:  x=5*i,x=-5*i
+   FlowCE answer: x=5*i, x=-5*i
+== csolve(2x^2+3=0)   [ok, 5 steps]
+  Isolate the square, take square roots:  2*x^2=-3
+  = x^2=-3/2
+  = x=±sqrt(-3/2)
+  = x=±i*sqrt(6)/2
+  Fundamental Theorem: degree 2, 2 zeros:  x=i*sqrt(6)/2,x=-i*sqrt(6)/2
+   FlowCE answer: x=i*sqrt(6)/2, x=(-i)*sqrt(6)/2
+== csolve(x^2-4x+13=0)   [ok, 7 steps]
+  Identify a, b and c:  a=1, b=-4, c=13
+  Quadratic formula:  x=(-(-4)±sqrt((-4)^2-4*1*13))/(2*1)
+  The discriminant:  (-4)^2-4*1*13=-36
+  Square root of a negative: sqrt(-1) = i:  sqrt(-36)=6*i
+  = x=(4±6*i)/2
+  = x=2±3*i
+  Fundamental Theorem: degree 2, 2 zeros:  x=2+3*i,x=2-3*i
+   FlowCE answer: x=2+3*i, x=2-3*i
+== csolve(x^2+2x+5=0)   [ok, 7 steps]
+  Identify a, b and c:  a=1, b=2, c=5
+  Quadratic formula:  x=(-2±sqrt(2^2-4*1*5))/(2*1)
+  The discriminant:  2^2-4*1*5=-16
+  Square root of a negative: sqrt(-1) = i:  sqrt(-16)=4*i
+  = x=(-2±4*i)/2
+  = x=-1±2*i
+  Fundamental Theorem: degree 2, 2 zeros:  x=-1+2*i,x=-1-2*i
+   FlowCE answer: x=-1+2*i, x=-1-2*i
+== csolve(x^2-6x+10=0)   [ok, 7 steps]
+  Identify a, b and c:  a=1, b=-6, c=10
+  Quadratic formula:  x=(-(-6)±sqrt((-6)^2-4*1*10))/(2*1)
+  The discriminant:  (-6)^2-4*1*10=-4
+  Square root of a negative: sqrt(-1) = i:  sqrt(-4)=2*i
+  = x=(6±2*i)/2
+  = x=3±i
+  Fundamental Theorem: degree 2, 2 zeros:  x=3+i,x=3-i
+   FlowCE answer: x=3+i, x=3-i
+== csolve(x^2+4x+8=0)   [ok, 7 steps]
+  Identify a, b and c:  a=1, b=4, c=8
+  Quadratic formula:  x=(-4±sqrt(4^2-4*1*8))/(2*1)
+  The discriminant:  4^2-4*1*8=-16
+  Square root of a negative: sqrt(-1) = i:  sqrt(-16)=4*i
+  = x=(-4±4*i)/2
+  = x=-2±2*i
+  Fundamental Theorem: degree 2, 2 zeros:  x=-2+2*i,x=-2-2*i
+   FlowCE answer: x=-2+2*i, x=-2-2*i
+== csolve(2x^2+2x+5=0)   [ok, 7 steps]
+  Identify a, b and c:  a=2, b=2, c=5
+  Quadratic formula:  x=(-2±sqrt(2^2-4*2*5))/(2*2)
+  The discriminant:  2^2-4*2*5=-36
+  Square root of a negative: sqrt(-1) = i:  sqrt(-36)=6*i
+  = x=(-2±6*i)/4
+  = x=(-1±3*i)/2
+  Fundamental Theorem: degree 2, 2 zeros:  x=(-1+3*i)/2,x=(-1-3*i)/2
+   FlowCE answer: x=(-1+3*i)/2, x=(-1-3*i)/2
+== csolve(4x^2-4x+5=0)   [ok, 7 steps]
+  Identify a, b and c:  a=4, b=-4, c=5
+  Quadratic formula:  x=(-(-4)±sqrt((-4)^2-4*4*5))/(2*4)
+  The discriminant:  (-4)^2-4*4*5=-64
+  Square root of a negative: sqrt(-1) = i:  sqrt(-64)=8*i
+  = x=(4±8*i)/8
+  = x=(1±2*i)/2
+  Fundamental Theorem: degree 2, 2 zeros:  x=(1+2*i)/2,x=(1-2*i)/2
+   FlowCE answer: x=(1+2*i)/2, x=(1-2*i)/2
+== csolve(x^2+x+1=0)   [ok, 6 steps]
+  Identify a, b and c:  a=1, b=1, c=1
+  Quadratic formula:  x=(-1±sqrt(1^2-4*1*1))/(2*1)
+  The discriminant:  1^2-4*1*1=-3
+  Square root of a negative: sqrt(-1) = i:  sqrt(-3)=i*sqrt(3)
+  = x=(-1±i*sqrt(3))/2
+  Fundamental Theorem: degree 2, 2 zeros:  x=(-1+i*sqrt(3))/2,x=(-1-i*sqrt(3))/2
+   FlowCE answer: x=(i*sqrt(3)-1)/2, x=((-i)*sqrt(3)-1)/2
+== csolve(x^2-x+1=0)   [ok, 6 steps]
+  Identify a, b and c:  a=1, b=-1, c=1
+  Quadratic formula:  x=(-(-1)±sqrt((-1)^2-4*1*1))/(2*1)
+  The discriminant:  (-1)^2-4*1*1=-3
+  Square root of a negative: sqrt(-1) = i:  sqrt(-3)=i*sqrt(3)
+  = x=(1±i*sqrt(3))/2
+  Fundamental Theorem: degree 2, 2 zeros:  x=(1+i*sqrt(3))/2,x=(1-i*sqrt(3))/2
+   FlowCE answer: x=(i*sqrt(3)+1)/2, x=((-i)*sqrt(3)+1)/2
+== csolve(3x^2-2x+1=0)   [ok, 7 steps]
+  Identify a, b and c:  a=3, b=-2, c=1
+  Quadratic formula:  x=(-(-2)±sqrt((-2)^2-4*3*1))/(2*3)
+  The discriminant:  (-2)^2-4*3*1=-8
+  Square root of a negative: sqrt(-1) = i:  sqrt(-8)=2*i*sqrt(2)
+  = x=(2±2*i*sqrt(2))/6
+  = x=(1±i*sqrt(2))/3
+  Fundamental Theorem: degree 2, 2 zeros:  x=(1+i*sqrt(2))/3,x=(1-i*sqrt(2))/3
+   FlowCE answer: x=(i*sqrt(2)+1)/3, x=((-i)*sqrt(2)+1)/3
+== csolve(x^2-2x+4=0)   [ok, 7 steps]
+  Identify a, b and c:  a=1, b=-2, c=4
+  Quadratic formula:  x=(-(-2)±sqrt((-2)^2-4*1*4))/(2*1)
+  The discriminant:  (-2)^2-4*1*4=-12
+  Square root of a negative: sqrt(-1) = i:  sqrt(-12)=2*i*sqrt(3)
+  = x=(2±2*i*sqrt(3))/2
+  = x=1±i*sqrt(3)
+  Fundamental Theorem: degree 2, 2 zeros:  x=1+i*sqrt(3),x=1-i*sqrt(3)
+   FlowCE answer: x=i*sqrt(3)+1, x=(-i)*sqrt(3)+1
+== csolve(x^2+6x+12=0)   [ok, 7 steps]
+  Identify a, b and c:  a=1, b=6, c=12
+  Quadratic formula:  x=(-6±sqrt(6^2-4*1*12))/(2*1)
+  The discriminant:  6^2-4*1*12=-12
+  Square root of a negative: sqrt(-1) = i:  sqrt(-12)=2*i*sqrt(3)
+  = x=(-6±2*i*sqrt(3))/2
+  = x=-3±i*sqrt(3)
+  Fundamental Theorem: degree 2, 2 zeros:  x=-3+i*sqrt(3),x=-3-i*sqrt(3)
+   FlowCE answer: x=i*sqrt(3)-3, x=(-i)*sqrt(3)-3
+== csolve(5x^2-2x+1=0)   [ok, 7 steps]
+  Identify a, b and c:  a=5, b=-2, c=1
+  Quadratic formula:  x=(-(-2)±sqrt((-2)^2-4*5*1))/(2*5)
+  The discriminant:  (-2)^2-4*5*1=-16
+  Square root of a negative: sqrt(-1) = i:  sqrt(-16)=4*i
+  = x=(2±4*i)/10
+  = x=(1±2*i)/5
+  Fundamental Theorem: degree 2, 2 zeros:  x=(1-2*i)/5,x=(1+2*i)/5
+   FlowCE answer: x=(1-2*i)/5, x=1/(1-2*i)
+== csolve(x^2+3x+5=0)   [ok, 6 steps]
+  Identify a, b and c:  a=1, b=3, c=5
+  Quadratic formula:  x=(-3±sqrt(3^2-4*1*5))/(2*1)
+  The discriminant:  3^2-4*1*5=-11
+  Square root of a negative: sqrt(-1) = i:  sqrt(-11)=i*sqrt(11)
+  = x=(-3±i*sqrt(11))/2
+  Fundamental Theorem: degree 2, 2 zeros:  x=(-3+i*sqrt(11))/2,x=(-3-i*sqrt(11))/2
+   FlowCE answer: x=(i*sqrt(11)-3)/2, x=((-i)*sqrt(11)-3)/2
+== csolve(x^2/2+x+3=0)   [ok, 10 steps]
+  Move every term to one side:  1/2*x^2+x+3=0
+  Multiply both sides by the common denominator:  2*(1/2*x^2+x+3)=(2*0)
+  = x^2+2*x+6=0
+  Identify a, b and c:  a=1, b=2, c=6
+  Quadratic formula:  x=(-2±sqrt(2^2-4*1*6))/(2*1)
+  The discriminant:  2^2-4*1*6=-20
+  Square root of a negative: sqrt(-1) = i:  sqrt(-20)=2*i*sqrt(5)
+  = x=(-2±2*i*sqrt(5))/2
+  = x=-1±i*sqrt(5)
+  Fundamental Theorem: degree 2, 2 zeros:  x=-1+i*sqrt(5),x=-1-i*sqrt(5)
+   FlowCE answer: x=i*sqrt(5)-1, x=(-i)*sqrt(5)-1
+== csolve(-x^2+2x-5=0)   [ok, 8 steps]
+  Move every term to one side:  x^2-2*x+5=0
+  Identify a, b and c:  a=1, b=-2, c=5
+  Quadratic formula:  x=(-(-2)±sqrt((-2)^2-4*1*5))/(2*1)
+  The discriminant:  (-2)^2-4*1*5=-16
+  Square root of a negative: sqrt(-1) = i:  sqrt(-16)=4*i
+  = x=(2±4*i)/2
+  = x=1±2*i
+  Fundamental Theorem: degree 2, 2 zeros:  x=1+2*i,x=1-2*i
+   FlowCE answer: x=1+2*i, x=1-2*i
+== csolve(x^2+5=2x)   [ok, 8 steps]
+  Move every term to one side:  x^2-2*x+5=0
+  Identify a, b and c:  a=1, b=-2, c=5
+  Quadratic formula:  x=(-(-2)±sqrt((-2)^2-4*1*5))/(2*1)
+  The discriminant:  (-2)^2-4*1*5=-16
+  Square root of a negative: sqrt(-1) = i:  sqrt(-16)=4*i
+  = x=(2±4*i)/2
+  = x=1±2*i
+  Fundamental Theorem: degree 2, 2 zeros:  x=1+2*i,x=1-2*i
+   FlowCE answer: x=1+2*i, x=1-2*i
+== csolve(x^2-5x+6=0)   [ok, 8 steps]
+  Identify a, b and c:  a=1, b=-5, c=6
+  Quadratic formula:  x=(-(-5)±sqrt((-5)^2-4*1*6))/(2*1)
+  The discriminant:  (-5)^2-4*1*6=1
+  Simplify:  x=(5±sqrt(1))/2
+  = x=(5±1)/2
+  Two solutions:  x=(5-1)/2, x=(5+1)/2
+  = x=2, x=3
+  Fundamental Theorem: degree 2, 2 zeros:  x=2,x=3
+   FlowCE answer: x=2, x=3
+== csolve(x^2-2x-1=0)   [ok, 8 steps]
+  Identify a, b and c:  a=1, b=-2, c=-1
+  Quadratic formula:  x=(-(-2)±sqrt((-2)^2-4*1*(-1)))/(2*1)
+  The discriminant:  (-2)^2-4*1*(-1)=8
+  Simplify:  x=(2±sqrt(8))/2
+  = x=(2±2*sqrt(2))/2
+  = x=1±sqrt(2)
+  Two solutions:  x=(1-sqrt(2)), x=(1+sqrt(2))
+  Fundamental Theorem: degree 2, 2 zeros:  x=-sqrt(2)+1,x=sqrt(2)+1
+   FlowCE answer: x=-sqrt(2)+1, x=sqrt(2)+1
+== csolve(x^2-6x+9=0)   [ok, 8 steps]
+  Identify a, b and c:  a=1, b=-6, c=9
+  Quadratic formula:  x=(-(-6)±sqrt((-6)^2-4*1*9))/(2*1)
+  The discriminant:  (-6)^2-4*1*9=0
+  Simplify:  x=(6±sqrt(0))/2
+  The discriminant is 0: one solution:  x=3
+  A double root: it counts twice:  x=3
+  Fundamental Theorem: degree 2, 2 zeros:  x=3,x=3
+  The solutions:  x=3
+   FlowCE answer: x=3
+== csolve(4x^2+4x+1=0)   [ok, 8 steps]
+  Identify a, b and c:  a=4, b=4, c=1
+  Quadratic formula:  x=(-4±sqrt(4^2-4*4*1))/(2*4)
+  The discriminant:  4^2-4*4*1=0
+  Simplify:  x=(-4±sqrt(0))/8
+  The discriminant is 0: one solution:  x=(-1/2)
+  A double root: it counts twice:  x=-1/2
+  Fundamental Theorem: degree 2, 2 zeros:  x=-1/2,x=-1/2
+  The solutions:  x=-1/2
+   FlowCE answer: x=-1/2
+== csolve(x^2-5=0)   [ok, 8 steps]
+  Identify a, b and c:  a=1, b=0, c=-5
+  Quadratic formula:  x=(±sqrt(0^2-4*1*(-5)))/(2*1)
+  The discriminant:  0^2-4*1*(-5)=20
+  Simplify:  x=(±sqrt(20))/2
+  = x=(±2*sqrt(5))/2
+  = x=±sqrt(5)
+  Two solutions:  x=(-sqrt(5)), x=(sqrt(5))
+  Fundamental Theorem: degree 2, 2 zeros:  x=-sqrt(5),x=sqrt(5)
+   FlowCE answer: x=-sqrt(5), x=sqrt(5)
+== csolve(x^3-8=0)   [ok, 11 steps]
+  Difference of cubes:  x^3-8=x^3-2^3=(x-2)*(x^2+2*x+4)
+  Zero product property: each factor is 0:  x-2=0,x^2+2*x+4=0
+  Solve each:  x=2
+  Solve the quadratic factor:  x^2+2*x+4=0
+  Identify a, b and c:  a=1, b=2, c=4
+  Quadratic formula:  x=(-2±sqrt(2^2-4*1*4))/(2*1)
+  The discriminant:  2^2-4*1*4=-12
+  Square root of a negative: sqrt(-1) = i:  sqrt(-12)=2*i*sqrt(3)
+  = x=(-2±2*i*sqrt(3))/2
+  = x=-1±i*sqrt(3)
+  Fundamental Theorem: degree 3, 3 zeros:  x=2,x=-1+i*sqrt(3),x=-1-i*sqrt(3)
+   FlowCE answer: x=2, x=i*sqrt(3)-1, x=(-i)*sqrt(3)-1
+== csolve(x^3+8=0)   [ok, 11 steps]
+  Sum of cubes:  x^3+8=x^3+2^3=(x+2)*(x^2-2*x+4)
+  Zero product property: each factor is 0:  x+2=0,x^2-2*x+4=0
+  Solve each:  x=-2
+  Solve the quadratic factor:  x^2-2*x+4=0
+  Identify a, b and c:  a=1, b=-2, c=4
+  Quadratic formula:  x=(-(-2)±sqrt((-2)^2-4*1*4))/(2*1)
+  The discriminant:  (-2)^2-4*1*4=-12
+  Square root of a negative: sqrt(-1) = i:  sqrt(-12)=2*i*sqrt(3)
+  = x=(2±2*i*sqrt(3))/2
+  = x=1±i*sqrt(3)
+  Fundamental Theorem: degree 3, 3 zeros:  x=-2,x=1+i*sqrt(3),x=1-i*sqrt(3)
+   FlowCE answer: x=-2, x=i*sqrt(3)+1, x=(-i)*sqrt(3)+1
+== csolve(x^3+27=0)   [ok, 10 steps]
+  Sum of cubes:  x^3+27=x^3+3^3=(x+3)*(x^2-3*x+9)
+  Zero product property: each factor is 0:  x+3=0,x^2-3*x+9=0
+  Solve each:  x=-3
+  Solve the quadratic factor:  x^2-3*x+9=0
+  Identify a, b and c:  a=1, b=-3, c=9
+  Quadratic formula:  x=(-(-3)±sqrt((-3)^2-4*1*9))/(2*1)
+  The discriminant:  (-3)^2-4*1*9=-27
+  Square root of a negative: sqrt(-1) = i:  sqrt(-27)=3*i*sqrt(3)
+  = x=(3±3*i*sqrt(3))/2
+  Fundamental Theorem: degree 3, 3 zeros:  x=-3,x=(3+3*i*sqrt(3))/2,x=(3-3*i*sqrt(3))/2
+   FlowCE answer: x=-3, x=(3*i*sqrt(3)+3)/2, x=((-3*i)*sqrt(3)+3)/2
+== csolve(8x^3-1=0)   [ok, 11 steps]
+  Difference of cubes:  8*x^3-1=(2*x)^3-1^3=(2*x-1)*(4*x^2+2*x+1)
+  Zero product property: each factor is 0:  2*x-1=0,4*x^2+2*x+1=0
+  Solve each:  x=1/2
+  Solve the quadratic factor:  4*x^2+2*x+1=0
+  Identify a, b and c:  a=4, b=2, c=1
+  Quadratic formula:  x=(-2±sqrt(2^2-4*4*1))/(2*4)
+  The discriminant:  2^2-4*4*1=-12
+  Square root of a negative: sqrt(-1) = i:  sqrt(-12)=2*i*sqrt(3)
+  = x=(-2±2*i*sqrt(3))/8
+  = x=(-1±i*sqrt(3))/4
+  Fundamental Theorem: degree 3, 3 zeros:  x=(-1+i*sqrt(3))/4,x=(-1-i*sqrt(3))/4,x=1/2
+   FlowCE answer: x=(i*sqrt(3)-1)/4, x=((-i)*sqrt(3)-1)/4, x=1/2
+== csolve(x^3=8)   [ok, 12 steps]
+  Move every term to one side:  x^3-8=0
+  Difference of cubes:  x^3-8=x^3-2^3=(x-2)*(x^2+2*x+4)
+  Zero product property: each factor is 0:  x-2=0,x^2+2*x+4=0
+  Solve each:  x=2
+  Solve the quadratic factor:  x^2+2*x+4=0
+  Identify a, b and c:  a=1, b=2, c=4
+  Quadratic formula:  x=(-2±sqrt(2^2-4*1*4))/(2*1)
+  The discriminant:  2^2-4*1*4=-12
+  Square root of a negative: sqrt(-1) = i:  sqrt(-12)=2*i*sqrt(3)
+  = x=(-2±2*i*sqrt(3))/2
+  = x=-1±i*sqrt(3)
+  Fundamental Theorem: degree 3, 3 zeros:  x=2,x=-1+i*sqrt(3),x=-1-i*sqrt(3)
+   FlowCE answer: x=2, x=i*sqrt(3)-1, x=(-i)*sqrt(3)-1
+== csolve(x^3+x=0)   [ok, 7 steps]
+  Factor out the greatest common factor:  x^3+x=(x*(x^2+1))
+  Zero product property: each factor is 0:  x=0,x^2+1=0
+  Solve each:  x=0
+  Isolate the square, take square roots:  x^2=-1
+  = x=±sqrt(-1)
+  = x=±i
+  Fundamental Theorem: degree 3, 3 zeros:  x=i,x=-i,x=0
+   FlowCE answer: x=i, x=-i, x=0
+== csolve(x^3-x=0)   [ok, 6 steps]
+  Factor out the greatest common factor:  x^3-x=(x*(x^2-1))
+  Difference of squares:  x^2-1=x^2-1^2=(x-1)*(x+1)
+  = x^3-x=(x*(x-1)*(x+1))
+  Zero product property: each factor is 0:  x=0,x-1=0,x+1=0
+  Solve each:  x=0,x=1,x=-1
+  Fundamental Theorem: degree 3, 3 zeros:  x=-1,x=0,x=1
+   FlowCE answer: x=-1, x=0, x=1
+== csolve(x^3+4x=0)   [ok, 7 steps]
+  Factor out the greatest common factor:  x^3+4*x=(x*(x^2+4))
+  Zero product property: each factor is 0:  x=0,x^2+4=0
+  Solve each:  x=0
+  Isolate the square, take square roots:  x^2=-4
+  = x=±sqrt(-4)
+  = x=±2*i
+  Fundamental Theorem: degree 3, 3 zeros:  x=2*i,x=-2*i,x=0
+   FlowCE answer: x=2*i, x=-2*i, x=0
+== csolve(2x^3+18x=0)   [ok, 7 steps]
+  Factor out the greatest common factor:  2*x^3+18*x=(2*x*(x^2+9))
+  Zero product property: each factor is 0:  x=0,x^2+9=0
+  Solve each:  x=0
+  Isolate the square, take square roots:  x^2=-9
+  = x=±sqrt(-9)
+  = x=±3*i
+  Fundamental Theorem: degree 3, 3 zeros:  x=3*i,x=-3*i,x=0
+   FlowCE answer: x=3*i, x=-3*i, x=0
+== csolve(x^3-2x^2+5x=0)   [ok, 11 steps]
+  Factor out the greatest common factor:  x^3-2*x^2+5*x=(x*(x^2-2*x+5))
+  Zero product property: each factor is 0:  x=0,x^2-2*x+5=0
+  Solve each:  x=0
+  Solve the quadratic factor:  x^2-2*x+5=0
+  Identify a, b and c:  a=1, b=-2, c=5
+  Quadratic formula:  x=(-(-2)±sqrt((-2)^2-4*1*5))/(2*1)
+  The discriminant:  (-2)^2-4*1*5=-16
+  Square root of a negative: sqrt(-1) = i:  sqrt(-16)=4*i
+  = x=(2±4*i)/2
+  = x=1±2*i
+  Fundamental Theorem: degree 3, 3 zeros:  x=1+2*i,x=1-2*i,x=0
+   FlowCE answer: x=1+2*i, x=1-2*i, x=0
+== csolve(x^3-3x^2+4x-12=0)   [ok, 8 steps]
+  Factor by grouping:  x^3-3*x^2+4*x-12=(x^3-3*x^2)+(4*x-12)=x^2*(x-3)+4*(x-3)
+  = x^3-3*x^2+4*x-12=(x^2+4)*(x-3)
+  Zero product property: each factor is 0:  x^2+4=0,x-3=0
+  Solve each:  x=3
+  Isolate the square, take square roots:  x^2=-4
+  = x=±sqrt(-4)
+  = x=±2*i
+  Fundamental Theorem: degree 3, 3 zeros:  x=3,x=2*i,x=-2*i
+   FlowCE answer: x=3, x=2*i, x=-2*i
+== csolve(x^3+2x^2+9x+18=0)   [ok, 8 steps]
+  Factor by grouping:  x^3+2*x^2+9*x+18=(x^3+2*x^2)+(9*x+18)=x^2*(x+2)+9*(x+2)
+  = x^3+2*x^2+9*x+18=(x^2+9)*(x+2)
+  Zero product property: each factor is 0:  x^2+9=0,x+2=0
+  Solve each:  x=-2
+  Isolate the square, take square roots:  x^2=-9
+  = x=±sqrt(-9)
+  = x=±3*i
+  Fundamental Theorem: degree 3, 3 zeros:  x=-2,x=3*i,x=-3*i
+   FlowCE answer: x=-2, x=3*i, x=-3*i
+== csolve(x^3+x^2+x+1=0)   [ok, 8 steps]
+  Factor by grouping:  x^3+x^2+x+1=(x^3+x^2)+(x+1)=x^2*(x+1)+1*(x+1)
+  = x^3+x^2+x+1=(x^2+1)*(x+1)
+  Zero product property: each factor is 0:  x^2+1=0,x+1=0
+  Solve each:  x=-1
+  Isolate the square, take square roots:  x^2=-1
+  = x=±sqrt(-1)
+  = x=±i
+  Fundamental Theorem: degree 3, 3 zeros:  x=-1,x=i,x=-i
+   FlowCE answer: x=-1, x=i, x=-i
+== csolve(x^3-6x^2+9x=0)   [ok, 8 steps]
+  Factor out the greatest common factor:  x^3-6*x^2+9*x=(x*(x^2-6*x+9))
+  Perfect square trinomial:  x^2-6*x+9=(x-3)^2
+  = x^3-6*x^2+9*x=(x*(x-3)^2)
+  Zero product property: each factor is 0:  x=0,x-3=0
+  Solve each:  x=0,x=3
+  A double root: it counts twice:  x=3
+  Fundamental Theorem: degree 3, 3 zeros:  x=0,x=3,x=3
+  The solutions:  x=0,x=3
+   FlowCE answer: x=0, x=3
+== csolve(x^3-3x^2+3x-1=0)   [ok, 9 steps]
+  A rational root: divide by its factor:  1^3-3*1^2+3*1-1=0
+  = x^3-3*x^2+3*x-1=(x-1)*(x^2-2*x+1)
+  Perfect square trinomial:  x^2-2*x+1=(x-1)^2
+  = x^3-3*x^2+3*x-1=((x-1)^3)
+  Zero product property: each factor is 0:  x-1=0
+  Solve each:  x=1
+  A triple root: it counts three times:  x=1
+  Fundamental Theorem: degree 3, 3 zeros:  x=1,x=1,x=1
+  The solutions:  x=1
+   FlowCE answer: x=1
+== csolve(x^4-81=0)   [ok, 9 steps]
+  Difference of squares:  x^4-81=(x^2)^2-9^2=(x^2-9)*(x^2+9)
+  Difference of squares:  x^2-9=x^2-3^2=(x-3)*(x+3)
+  = x^4-81=((x-3)*(x+3)*(x^2+9))
+  Zero product property: each factor is 0:  x-3=0,x+3=0,x^2+9=0
+  Solve each:  x=3,x=-3
+  Isolate the square, take square roots:  x^2=-9
+  = x=±sqrt(-9)
+  = x=±3*i
+  Fundamental Theorem: degree 4, 4 zeros:  x=-3,x=3,x=3*i,x=-3*i
+   FlowCE answer: x=-3, x=3, x=3*i, x=-3*i
+== csolve(x^4-16=0)   [ok, 9 steps]
+  Difference of squares:  x^4-16=(x^2)^2-4^2=(x^2-4)*(x^2+4)
+  Difference of squares:  x^2-4=x^2-2^2=(x-2)*(x+2)
+  = x^4-16=((x-2)*(x+2)*(x^2+4))
+  Zero product property: each factor is 0:  x-2=0,x+2=0,x^2+4=0
+  Solve each:  x=2,x=-2
+  Isolate the square, take square roots:  x^2=-4
+  = x=±sqrt(-4)
+  = x=±2*i
+  Fundamental Theorem: degree 4, 4 zeros:  x=-2,x=2,x=2*i,x=-2*i
+   FlowCE answer: x=-2, x=2, x=2*i, x=-2*i
+== csolve(x^4-1=0)   [ok, 9 steps]
+  Difference of squares:  x^4-1=(x^2)^2-1^2=(x^2-1)*(x^2+1)
+  Difference of squares:  x^2-1=x^2-1^2=(x-1)*(x+1)
+  = x^4-1=((x-1)*(x+1)*(x^2+1))
+  Zero product property: each factor is 0:  x-1=0,x+1=0,x^2+1=0
+  Solve each:  x=1,x=-1
+  Isolate the square, take square roots:  x^2=-1
+  = x=±sqrt(-1)
+  = x=±i
+  Fundamental Theorem: degree 4, 4 zeros:  x=-1,x=1,x=i,x=-i
+   FlowCE answer: x=-1, x=1, x=i, x=-i
+== csolve(x^4+5x^2+4=0)   [ok, 10 steps]
+  Two numbers: product c, sum b:  1*4=4,1+4=5
+  = x^4+5*x^2+4=(x^2+1)*(x^2+4)
+  Zero product property: each factor is 0:  x^2+1=0,x^2+4=0
+  Isolate the square, take square roots:  x^2=-1
+  = x=±sqrt(-1)
+  = x=±i
+  Isolate the square, take square roots:  x^2=-4
+  = x=±sqrt(-4)
+  = x=±2*i
+  Fundamental Theorem: degree 4, 4 zeros:  x=2*i,x=-2*i,x=i,x=-i
+   FlowCE answer: x=2*i, x=-2*i, x=i, x=-i
+== csolve(x^4+10x^2+9=0)   [ok, 10 steps]
+  Two numbers: product c, sum b:  1*9=9,1+9=10
+  = x^4+10*x^2+9=(x^2+1)*(x^2+9)
+  Zero product property: each factor is 0:  x^2+1=0,x^2+9=0
+  Isolate the square, take square roots:  x^2=-1
+  = x=±sqrt(-1)
+  = x=±i
+  Isolate the square, take square roots:  x^2=-9
+  = x=±sqrt(-9)
+  = x=±3*i
+  Fundamental Theorem: degree 4, 4 zeros:  x=3*i,x=-3*i,x=i,x=-i
+   FlowCE answer: x=3*i, x=-3*i, x=i, x=-i
+== csolve(x^4-5x^2-36=0)   [ok, 10 steps]
+  Two numbers: product c, sum b:  4*(-9)=-36,4+(-9)=-5
+  = x^4-5*x^2-36=(x^2+4)*(x^2-9)
+  Difference of squares:  x^2-9=x^2-3^2=(x-3)*(x+3)
+  = x^4-5*x^2-36=((x^2+4)*(x-3)*(x+3))
+  Zero product property: each factor is 0:  x^2+4=0,x-3=0,x+3=0
+  Solve each:  x=3,x=-3
+  Isolate the square, take square roots:  x^2=-4
+  = x=±sqrt(-4)
+  = x=±2*i
+  Fundamental Theorem: degree 4, 4 zeros:  x=-3,x=3,x=2*i,x=-2*i
+   FlowCE answer: x=-3, x=3, x=2*i, x=-2*i
+== csolve(x^4-x^2-12=0)   [ok, 10 steps]
+  Two numbers: product c, sum b:  3*(-4)=-12,3+(-4)=-1
+  = x^4-x^2-12=(x^2+3)*(x^2-4)
+  Difference of squares:  x^2-4=x^2-2^2=(x-2)*(x+2)
+  = x^4-x^2-12=((x^2+3)*(x-2)*(x+2))
+  Zero product property: each factor is 0:  x^2+3=0,x-2=0,x+2=0
+  Solve each:  x=2,x=-2
+  Isolate the square, take square roots:  x^2=-3
+  = x=±sqrt(-3)
+  = x=±i*sqrt(3)
+  Fundamental Theorem: degree 4, 4 zeros:  x=-2,x=2,x=i*sqrt(3),x=-i*sqrt(3)
+   FlowCE answer: x=-2, x=2, x=i*sqrt(3), x=(-i)*sqrt(3)
+== csolve(x^4+2x^2+1=0)   [ok, 9 steps]
+  Perfect square trinomial:  x^4+2*x^2+1=(x^2+1)^2
+  Zero product property: each factor is 0:  x^2+1=0
+  Isolate the square, take square roots:  x^2=-1
+  = x=±sqrt(-1)
+  = x=±i
+  A double root: it counts twice:  x=i
+  A double root: it counts twice:  x=-i
+  Fundamental Theorem: degree 4, 4 zeros:  x=i,x=i,x=-i,x=-i
+  The solutions:  x=i,x=-i
+   FlowCE answer: x=i, x=-i
+== csolve(x^4-2x^2+1=0)   [ok, 9 steps]
+  Perfect square trinomial:  x^4-2*x^2+1=(x^2-1)^2
+  Difference of squares:  x^2-1=x^2-1^2=(x-1)*(x+1)
+  = x^4-2*x^2+1=((x-1)^2*(x+1)^2)
+  Zero product property: each factor is 0:  x-1=0,x+1=0
+  Solve each:  x=1,x=-1
+  A double root: it counts twice:  x=-1
+  A double root: it counts twice:  x=1
+  Fundamental Theorem: degree 4, 4 zeros:  x=-1,x=-1,x=1,x=1
+  The solutions:  x=-1,x=1
+   FlowCE answer: x=-1, x=1
+== csolve(x^4+3x^2=0)   [ok, 9 steps]
+  Factor out the greatest common factor:  x^4+3*x^2=(x^2*(x^2+3))
+  Zero product property: each factor is 0:  x=0,x^2+3=0
+  Solve each:  x=0
+  Isolate the square, take square roots:  x^2=-3
+  = x=±sqrt(-3)
+  = x=±i*sqrt(3)
+  A double root: it counts twice:  x=0
+  Fundamental Theorem: degree 4, 4 zeros:  x=i*sqrt(3),x=-i*sqrt(3),x=0,x=0
+  The solutions:  x=i*sqrt(3),x=-i*sqrt(3),x=0
+   FlowCE answer: x=i*sqrt(3), x=(-i)*sqrt(3), x=0
+== csolve(x^4-8x=0)   [ok, 13 steps]
+  Factor out the greatest common factor:  x^4-8*x=(x*(x^3-8))
+  Difference of cubes:  x^3-8=x^3-2^3=(x-2)*(x^2+2*x+4)
+  = x^4-8*x=(x*(x-2)*(x^2+2*x+4))
+  Zero product property: each factor is 0:  x=0,x-2=0,x^2+2*x+4=0
+  Solve each:  x=0,x=2
+  Solve the quadratic factor:  x^2+2*x+4=0
+  Identify a, b and c:  a=1, b=2, c=4
+  Quadratic formula:  x=(-2±sqrt(2^2-4*1*4))/(2*1)
+  The discriminant:  2^2-4*1*4=-12
+  Square root of a negative: sqrt(-1) = i:  sqrt(-12)=2*i*sqrt(3)
+  = x=(-2±2*i*sqrt(3))/2
+  = x=-1±i*sqrt(3)
+  Fundamental Theorem: degree 4, 4 zeros:  x=-1+i*sqrt(3),x=-1-i*sqrt(3),x=0,x=2
+   FlowCE answer: x=i*sqrt(3)-1, x=(-i)*sqrt(3)-1, x=0, x=2
+== csolve(x^4+4x^2=0)   [ok, 9 steps]
+  Factor out the greatest common factor:  x^4+4*x^2=(x^2*(x^2+4))
+  Zero product property: each factor is 0:  x=0,x^2+4=0
+  Solve each:  x=0
+  Isolate the square, take square roots:  x^2=-4
+  = x=±sqrt(-4)
+  = x=±2*i
+  A double root: it counts twice:  x=0
+  Fundamental Theorem: degree 4, 4 zeros:  x=2*i,x=-2*i,x=0,x=0
+  The solutions:  x=2*i,x=-2*i,x=0
+   FlowCE answer: x=2*i, x=-2*i, x=0
+== csolve(x^4=0)   [ok, 6 steps]
+  Factor out the greatest common factor:  x^4=(x^4)
+  Zero product property: each factor is 0:  x=0
+  Solve each:  x=0
+  A repeated root: once for each factor:  x=0
+  Fundamental Theorem: degree 4, 4 zeros:  x=0,x=0,x=0,x=0
+  The solutions:  x=0
+   FlowCE answer: x=0
+== csolve(x^5+x^3=0)   [ok, 9 steps]
+  Factor out the greatest common factor:  x^5+x^3=(x^3*(x^2+1))
+  Zero product property: each factor is 0:  x=0,x^2+1=0
+  Solve each:  x=0
+  Isolate the square, take square roots:  x^2=-1
+  = x=±sqrt(-1)
+  = x=±i
+  A triple root: it counts three times:  x=0
+  Fundamental Theorem: degree 5, 5 zeros:  x=i,x=-i,x=0,x=0,x=0
+  The solutions:  x=i,x=-i,x=0
+   FlowCE answer: x=i, x=-i, x=0
+== csolve(x^5-16x=0)   [ok, 11 steps]
+  Factor out the greatest common factor:  x^5-16*x=(x*(x^4-16))
+  Difference of squares:  x^4-16=(x^2)^2-4^2=(x^2-4)*(x^2+4)
+  = x^5-16*x=(x*(x^2-4)*(x^2+4))
+  Difference of squares:  x^2-4=x^2-2^2=(x-2)*(x+2)
+  = x^5-16*x=(x*(x-2)*(x+2)*(x^2+4))
+  Zero product property: each factor is 0:  x=0,x-2=0,x+2=0,x^2+4=0
+  Solve each:  x=0,x=2,x=-2
+  Isolate the square, take square roots:  x^2=-4
+  = x=±sqrt(-4)
+  = x=±2*i
+  Fundamental Theorem: degree 5, 5 zeros:  x=-2,x=2,x=2*i,x=-2*i,x=0
+   FlowCE answer: x=-2, x=2, x=2*i, x=-2*i, x=0
+== csolve(x^5+5x^3+4x=0)   [ok, 13 steps]
+  Factor out the greatest common factor:  x^5+5*x^3+4*x=(x*(x^4+5*x^2+4))
+  Two numbers: product c, sum b:  1*4=4,1+4=5
+  = x^4+5*x^2+4=(x^2+1)*(x^2+4)
+  = x^5+5*x^3+4*x=(x*(x^2+1)*(x^2+4))
+  Zero product property: each factor is 0:  x=0,x^2+1=0,x^2+4=0
+  Solve each:  x=0
+  Isolate the square, take square roots:  x^2=-1
+  = x=±sqrt(-1)
+  = x=±i
+  Isolate the square, take square roots:  x^2=-4
+  = x=±sqrt(-4)
+  = x=±2*i
+  Fundamental Theorem: degree 5, 5 zeros:  x=2*i,x=-2*i,x=i,x=-i,x=0
+   FlowCE answer: x=2*i, x=-2*i, x=i, x=-i, x=0
+== csolve(x^6-64=0)   [ok, 22 steps]
+  Difference of squares:  x^6-64=(x^3)^2-8^2=(x^3-8)*(x^3+8)
+  Difference of cubes:  x^3-8=x^3-2^3=(x-2)*(x^2+2*x+4)
+  = x^6-64=((x-2)*(x^2+2*x+4)*(x^3+8))
+  Sum of cubes:  x^3+8=x^3+2^3=(x+2)*(x^2-2*x+4)
+  = x^6-64=((x-2)*(x^2+2*x+4)*(x+2)*(x^2-2*x+4))
+  Zero product property: each factor is 0:  x-2=0,x^2+2*x+4=0,x+2=0,x^2-2*x+4=0
+  Solve each:  x=2,x=-2
+  Solve the quadratic factor:  x^2+2*x+4=0
+  Identify a, b and c:  a=1, b=2, c=4
+  Quadratic formula:  x=(-2±sqrt(2^2-4*1*4))/(2*1)
+  The discriminant:  2^2-4*1*4=-12
+  Square root of a negative: sqrt(-1) = i:  sqrt(-12)=2*i*sqrt(3)
+  = x=(-2±2*i*sqrt(3))/2
+  = x=-1±i*sqrt(3)
+  Solve the quadratic factor:  x^2-2*x+4=0
+  Identify a, b and c:  a=1, b=-2, c=4
+  Quadratic formula:  x=(-(-2)±sqrt((-2)^2-4*1*4))/(2*1)
+  The discriminant:  (-2)^2-4*1*4=-12
+  Square root of a negative: sqrt(-1) = i:  sqrt(-12)=2*i*sqrt(3)
+  = x=(2±2*i*sqrt(3))/2
+  = x=1±i*sqrt(3)
+  Fundamental Theorem: degree 6, 6 zeros:  x=-2,x=2,x=1+i*sqrt(3),x=1-i*sqrt(3),x=-1+i*sqrt(3),x=-1-i*sqrt(3)
+   FlowCE answer: x=-2, x=2, x=(-i)*sqrt(3)-1, x=i*sqrt(3)-1, x=(-i)*sqrt(3)+1, x=i*sqrt(3)+1
+== csolve(x^6-1=0)   [ok, 20 steps]
+  Difference of squares:  x^6-1=(x^3)^2-1^2=(x^3-1)*(x^3+1)
+  Difference of cubes:  x^3-1=x^3-1^3=(x-1)*(x^2+x+1)
+  = x^6-1=((x-1)*(x^2+x+1)*(x^3+1))
+  Sum of cubes:  x^3+1=x^3+1^3=(x+1)*(x^2-x+1)
+  = x^6-1=((x-1)*(x^2+x+1)*(x+1)*(x^2-x+1))
+  Zero product property: each factor is 0:  x-1=0,x^2+x+1=0,x+1=0,x^2-x+1=0
+  Solve each:  x=1,x=-1
+  Solve the quadratic factor:  x^2+x+1=0
+  Identify a, b and c:  a=1, b=1, c=1
+  Quadratic formula:  x=(-1±sqrt(1^2-4*1*1))/(2*1)
+  The discriminant:  1^2-4*1*1=-3
+  Square root of a negative: sqrt(-1) = i:  sqrt(-3)=i*sqrt(3)
+  = x=(-1±i*sqrt(3))/2
+  Solve the quadratic factor:  x^2-x+1=0
+  Identify a, b and c:  a=1, b=-1, c=1
+  Quadratic formula:  x=(-(-1)±sqrt((-1)^2-4*1*1))/(2*1)
+  The discriminant:  (-1)^2-4*1*1=-3
+  Square root of a negative: sqrt(-1) = i:  sqrt(-3)=i*sqrt(3)
+  = x=(1±i*sqrt(3))/2
+  Fundamental Theorem: degree 6, 6 zeros:  x=-1,x=1,x=(1-i*sqrt(3))/2,x=(1+i*sqrt(3))/2,x=(-1-i*sqrt(3))/2,x=(-1+i*sqrt(3))/2
+   FlowCE answer: x=-1, x=1, x=(i*sqrt(3)+1)/2, x=((-i)*sqrt(3)+1)/2, x=(i*sqrt(3)-1)/2, x=((-i)*sqrt(3)-1)/2
+== csolve(x^6+7x^3-8=0)   [ok, 22 steps]
+  Two numbers: product c, sum b:  (-1)*8=-8,(-1)+8=7
+  = x^6+7*x^3-8=(x^3-1)*(x^3+8)
+  Difference of cubes:  x^3-1=x^3-1^3=(x-1)*(x^2+x+1)
+  = x^6+7*x^3-8=((x-1)*(x^2+x+1)*(x^3+8))
+  Sum of cubes:  x^3+8=x^3+2^3=(x+2)*(x^2-2*x+4)
+  = x^6+7*x^3-8=((x-1)*(x^2+x+1)*(x+2)*(x^2-2*x+4))
+  Zero product property: each factor is 0:  x-1=0,x^2+x+1=0,x+2=0,x^2-2*x+4=0
+  Solve each:  x=1,x=-2
+  Solve the quadratic factor:  x^2+x+1=0
+  Identify a, b and c:  a=1, b=1, c=1
+  Quadratic formula:  x=(-1±sqrt(1^2-4*1*1))/(2*1)
+  The discriminant:  1^2-4*1*1=-3
+  Square root of a negative: sqrt(-1) = i:  sqrt(-3)=i*sqrt(3)
+  = x=(-1±i*sqrt(3))/2
+  Solve the quadratic factor:  x^2-2*x+4=0
+  Identify a, b and c:  a=1, b=-2, c=4
+  Quadratic formula:  x=(-(-2)±sqrt((-2)^2-4*1*4))/(2*1)
+  The discriminant:  (-2)^2-4*1*4=-12
+  Square root of a negative: sqrt(-1) = i:  sqrt(-12)=2*i*sqrt(3)
+  = x=(2±2*i*sqrt(3))/2
+  = x=1±i*sqrt(3)
+  Fundamental Theorem: degree 6, 6 zeros:  x=-2,x=1,x=(-1+i*sqrt(3))/2,x=(-1-i*sqrt(3))/2,x=1+i*sqrt(3),x=1-i*sqrt(3)
+   FlowCE answer: x=-2, x=1, x=(i*sqrt(3)-1)/2, x=((-i)*sqrt(3)-1)/2, x=i*sqrt(3)+1, x=(-i)*sqrt(3)+1
+== csolve(x^6+9x^4=0)   [ok, 9 steps]
+  Factor out the greatest common factor:  x^6+9*x^4=(x^4*(x^2+9))
+  Zero product property: each factor is 0:  x=0,x^2+9=0
+  Solve each:  x=0
+  Isolate the square, take square roots:  x^2=-9
+  = x=±sqrt(-9)
+  = x=±3*i
+  A repeated root: once for each factor:  x=0
+  Fundamental Theorem: degree 6, 6 zeros:  x=3*i,x=-3*i,x=0,x=0,x=0,x=0
+  The solutions:  x=3*i,x=-3*i,x=0
+   FlowCE answer: x=3*i, x=-3*i, x=0
+== csolve(x^6+2x^4+x^2=0)   [ok, 13 steps]
+  Factor out the greatest common factor:  x^6+2*x^4+x^2=(x^2*(x^4+2*x^2+1))
+  Perfect square trinomial:  x^4+2*x^2+1=(x^2+1)^2
+  = x^6+2*x^4+x^2=(x^2*(x^2+1)^2)
+  Zero product property: each factor is 0:  x=0,x^2+1=0
+  Solve each:  x=0
+  Isolate the square, take square roots:  x^2=-1
+  = x=±sqrt(-1)
+  = x=±i
+  A double root: it counts twice:  x=i
+  A double root: it counts twice:  x=-i
+  A double root: it counts twice:  x=0
+  Fundamental Theorem: degree 6, 6 zeros:  x=i,x=i,x=-i,x=-i,x=0,x=0
+  The solutions:  x=i,x=-i,x=0
+   FlowCE answer: x=i, x=-i, x=0
+== csolve(x^2+9)   [ok, 4 steps]
+  Isolate the square, take square roots:  x^2=-9
+  = x=±sqrt(-9)
+  = x=±3*i
+  Fundamental Theorem: degree 2, 2 zeros:  x=3*i,x=-3*i
+   FlowCE answer: x=3*i, x=-3*i
+== csolve(x^2+9=0,x)   [ok, 4 steps]
+  Isolate the square, take square roots:  x^2=-9
+  = x=±sqrt(-9)
+  = x=±3*i
+  Fundamental Theorem: degree 2, 2 zeros:  x=3*i,x=-3*i
+   FlowCE answer: x=3*i, x=-3*i
+== csolve(t^2+4=0,t)   [ok, 4 steps]
+  Isolate the square, take square roots:  t^2=-4
+  = t=±sqrt(-4)
+  = t=±2*i
+  Fundamental Theorem: degree 2, 2 zeros:  t=2*i,t=-2*i
+   FlowCE answer: t=2*i, t=-2*i
+== csolve(x^3+x,x)   [ok, 7 steps]
+  Factor out the greatest common factor:  x^3+x=(x*(x^2+1))
+  Zero product property: each factor is 0:  x=0,x^2+1=0
+  Solve each:  x=0
+  Isolate the square, take square roots:  x^2=-1
+  = x=±sqrt(-1)
+  = x=±i
+  Fundamental Theorem: degree 3, 3 zeros:  x=i,x=-i,x=0
+   FlowCE answer: x=i, x=-i, x=0
+== csolve(2x+3=0)   [ok, 4 steps]
+  Subtract from both sides:  2*x+3-3=(0-3)
+  = 2*x=-3
+  Divide both sides:  2*x/2=((-3)/2)
+  = x=(-3/2)
+   FlowCE answer: x=-3/2
+== cfactor(x^2+9)   [ok, 6 steps]
+  Solve the quadratic factor:  x^2+9=0
+  Isolate the square, take square roots:  x^2=-9
+  = x=±sqrt(-9)
+  = x=±3*i
+  Factor:  x^2+9=(x-3*i)*(x+3*i)
+  Check: multiply the factors:  (x-3*i)*(x+3*i)=(x^2+9)
+   FlowCE answer: (x+3*i)*(x-3*i)
+== cfactor(x^2+16)   [ok, 6 steps]
+  Solve the quadratic factor:  x^2+16=0
+  Isolate the square, take square roots:  x^2=-16
+  = x=±sqrt(-16)
+  = x=±4*i
+  Factor:  x^2+16=(x-4*i)*(x+4*i)
+  Check: multiply the factors:  (x-4*i)*(x+4*i)=(x^2+16)
+   FlowCE answer: (x+4*i)*(x-4*i)
+== cfactor(4x^2+9)   [ok, 8 steps]
+  Solve the quadratic factor:  4*x^2+9=0
+  Isolate the square, take square roots:  4*x^2=-9
+  = x^2=-9/4
+  = x=±sqrt(-9/4)
+  = x=±3*i/2
+  Factor:  4*x^2+9=4*(x-3*i/2)*(x+3*i/2)
+  = 4*x^2+9=((2*x-3*i)*(2*x+3*i))
+  Check: multiply the factors:  (2*x-3*i)*(2*x+3*i)=(4*x^2+9)
+   FlowCE answer: (2*x-3*i)*(2*x+3*i)
+== cfactor(x^2+12)   [ok, 6 steps]
+  Solve the quadratic factor:  x^2+12=0
+  Isolate the square, take square roots:  x^2=-12
+  = x=±sqrt(-12)
+  = x=±2*i*sqrt(3)
+  Factor:  x^2+12=(x-2*i*sqrt(3))*(x+2*i*sqrt(3))
+  Check: multiply the factors:  (x-2*i*sqrt(3))*(x+2*i*sqrt(3))=(x^2+12)
+   FlowCE answer: (x+2*i*sqrt(3))*(x+2*(-i)*sqrt(3))
+== cfactor(3x^2+6)   [ok, 9 steps]
+  Common factor in every term:  3
+  Factor out the greatest common factor:  3*x^2+6=(3*(x^2+2))
+  Solve the quadratic factor:  x^2+2=0
+  Isolate the square, take square roots:  x^2=-2
+  = x=±sqrt(-2)
+  = x=±i*sqrt(2)
+  Factor:  x^2+2=(x-i*sqrt(2))*(x+i*sqrt(2))
+  = 3*x^2+6=(3*(x-i*sqrt(2))*(x+i*sqrt(2)))
+  Check: multiply the factors:  3*(x-i*sqrt(2))*(x+i*sqrt(2))=(3*x^2+6)
+   FlowCE answer: 3*(x+i*sqrt(2))*(x+(-i)*sqrt(2))
+== cfactor(-x^2-9)   [ok, 9 steps]
+  Common factor in every term:  -1
+  Factor out the greatest common factor:  -x^2-9=(-(x^2+9))
+  Solve the quadratic factor:  x^2+9=0
+  Isolate the square, take square roots:  x^2=-9
+  = x=±sqrt(-9)
+  = x=±3*i
+  Factor:  x^2+9=(x-3*i)*(x+3*i)
+  = -x^2-9=(-(x-3*i)*(x+3*i))
+  Check: multiply the factors:  -(x-3*i)*(x+3*i)=(-x^2-9)
+   FlowCE answer: -(x+3*i)*(x-3*i)
+== cfactor(x^2/4+1)   [ok, 9 steps]
+  Common factor in every term:  1/4
+  Factor out the greatest common factor:  1/4*x^2+1=(1/4*(x^2+4))
+  Solve the quadratic factor:  x^2+4=0
+  Isolate the square, take square roots:  x^2=-4
+  = x=±sqrt(-4)
+  = x=±2*i
+  Factor:  x^2+4=(x-2*i)*(x+2*i)
+  = 1/4*x^2+1=(1/4*(x-2*i)*(x+2*i))
+  Check: multiply the factors:  1/4*(x-2*i)*(x+2*i)=(1/4*x^2+1)
+   FlowCE answer: (x-2*i)*(x+2*i)/4
+== cfactor(2x^2+3)   [ok, 8 steps]
+  Solve the quadratic factor:  2*x^2+3=0
+  Isolate the square, take square roots:  2*x^2=-3
+  = x^2=-3/2
+  = x=±sqrt(-3/2)
+  = x=±i*sqrt(6)/2
+  Factor:  2*x^2+3=2*(x-i*sqrt(6)/2)*(x+i*sqrt(6)/2)
+  = 2*x^2+3=((x+1/2*i*sqrt(6))*(2*x+(-i)*sqrt(6)))
+  Check: multiply the factors:  (x+1/2*i*sqrt(6))*(2*x+(-i)*sqrt(6))=(2*x^2+3)
+   FlowCE answer: (x+1/2*i*sqrt(6))*(2*x+(-i)*sqrt(6))
+== cfactor(x^2+2x+5)   [ok, 10 steps]
+  Solve the quadratic factor:  x^2+2*x+5=0
+  Identify a, b and c:  a=1, b=2, c=5
+  Quadratic formula:  x=(-2±sqrt(2^2-4*1*5))/(2*1)
+  The discriminant:  2^2-4*1*5=-16
+  Square root of a negative: sqrt(-1) = i:  sqrt(-16)=4*i
+  = x=(-2±4*i)/2
+  = x=-1±2*i
+  Factor:  x^2+2*x+5=(x-(-1+2*i))*(x-(-1-2*i))
+  = x^2+2*x+5=(x+1-2*i)*(x+1+2*i)
+  Check: multiply the factors:  (x+1-2*i)*(x+1+2*i)=(x^2+2*x+5)
+   FlowCE answer: (x+1+2*i)*(x+1-2*i)
+== cfactor(x^2-4x+13)   [ok, 10 steps]
+  Solve the quadratic factor:  x^2-4*x+13=0
+  Identify a, b and c:  a=1, b=-4, c=13
+  Quadratic formula:  x=(-(-4)±sqrt((-4)^2-4*1*13))/(2*1)
+  The discriminant:  (-4)^2-4*1*13=-36
+  Square root of a negative: sqrt(-1) = i:  sqrt(-36)=6*i
+  = x=(4±6*i)/2
+  = x=2±3*i
+  Factor:  x^2-4*x+13=(x-(2+3*i))*(x-(2-3*i))
+  = x^2-4*x+13=(x-2-3*i)*(x-2+3*i)
+  Check: multiply the factors:  (x-2-3*i)*(x-2+3*i)=(x^2-4*x+13)
+   FlowCE answer: (x-2-3*i)*(x-2+3*i)
+== cfactor(2x^2+2x+5)   [ok, 11 steps]
+  Solve the quadratic factor:  2*x^2+2*x+5=0
+  Identify a, b and c:  a=2, b=2, c=5
+  Quadratic formula:  x=(-2±sqrt(2^2-4*2*5))/(2*2)
+  The discriminant:  2^2-4*2*5=-36
+  Square root of a negative: sqrt(-1) = i:  sqrt(-36)=6*i
+  = x=(-2±6*i)/4
+  = x=(-1±3*i)/2
+  Factor:  2*x^2+2*x+5=2*(x-(-1+3*i)/2)*(x-(-1-3*i)/2)
+  = 2*x^2+2*x+5=2*(x+1/2-3*i/2)*(x+1/2+3*i/2)
+  = 2*x^2+2*x+5=(i*(x*(1-i)+2+i)*(x*(1-i)-1-2*i))
+  Check: multiply the factors:  i*(x*(1-i)+2+i)*(x*(1-i)-1-2*i)=(2*x^2+2*x+5)
+   FlowCE answer: i*(x*(1-i)+2+i)*(x*(1-i)-1-2*i)
+== cfactor(x^2+x+1)   [ok, 10 steps]
+  Solve the quadratic factor:  x^2+x+1=0
+  Identify a, b and c:  a=1, b=1, c=1
+  Quadratic formula:  x=(-1±sqrt(1^2-4*1*1))/(2*1)
+  The discriminant:  1^2-4*1*1=-3
+  Square root of a negative: sqrt(-1) = i:  sqrt(-3)=i*sqrt(3)
+  = x=(-1±i*sqrt(3))/2
+  Factor:  x^2+x+1=(x-(-1+i*sqrt(3))/2)*(x-(-1-i*sqrt(3))/2)
+  = x^2+x+1=(x+1/2-i*sqrt(3)/2)*(x+1/2+i*sqrt(3)/2)
+  = x^2+x+1=((2*x+i*sqrt(3)+1)*(2*x+(-i)*sqrt(3)+1)/4)
+  Check: multiply the factors:  (2*x+i*sqrt(3)+1)*(2*x+(-i)*sqrt(3)+1)/4=(x^2+x+1)
+   FlowCE answer: (2*x+i*sqrt(3)+1)*(2*x+(-i)*sqrt(3)+1)/4
+== cfactor(5x^2-2x+1)   [ok, 11 steps]
+  Solve the quadratic factor:  5*x^2-2*x+1=0
+  Identify a, b and c:  a=5, b=-2, c=1
+  Quadratic formula:  x=(-(-2)±sqrt((-2)^2-4*5*1))/(2*5)
+  The discriminant:  (-2)^2-4*5*1=-16
+  Square root of a negative: sqrt(-1) = i:  sqrt(-16)=4*i
+  = x=(2±4*i)/10
+  = x=(1±2*i)/5
+  Factor:  5*x^2-2*x+1=5*(x-(1+2*i)/5)*(x-(1-2*i)/5)
+  = 5*x^2-2*x+1=5*(x-1/5-2*i/5)*(x-1/5+2*i/5)
+  = 5*x^2-2*x+1=(i*(-1+x*(1-2*i))*(x*(2-i)+i))
+  Check: multiply the factors:  i*(-1+x*(1-2*i))*(x*(2-i)+i)=(5*x^2-2*x+1)
+   FlowCE answer: i*(-1+x*(1-2*i))*(x*(2-i)+i)
+== cfactor(x^3+x)   [ok, 9 steps]
+  Common factor in every term:  x
+  Factor out the greatest common factor:  x^3+x=(x*(x^2+1))
+  Solve the quadratic factor:  x^2+1=0
+  Isolate the square, take square roots:  x^2=-1
+  = x=±sqrt(-1)
+  = x=±i
+  Factor:  x^2+1=(x-i)*(x+i)
+  = x^3+x=(x*(x-i)*(x+i))
+  Check: multiply the factors:  x*(x-i)*(x+i)=(x^3+x)
+   FlowCE answer: x*(x-i)*(x+i)
+== cfactor(x^3-8)   [ok, 14 steps]
+  2 terms: cubes, subtracted:  x^3,-8
+  Difference of cubes:  x^3-8=x^3-2^3=(x-2)*(x^2+2*x+4)
+  SOAP: Same, Opposite, Always Positive:  -2,+2*x,+4
+  Solve the quadratic factor:  x^2+2*x+4=0
+  Identify a, b and c:  a=1, b=2, c=4
+  Quadratic formula:  x=(-2±sqrt(2^2-4*1*4))/(2*1)
+  The discriminant:  2^2-4*1*4=-12
+  Square root of a negative: sqrt(-1) = i:  sqrt(-12)=2*i*sqrt(3)
+  = x=(-2±2*i*sqrt(3))/2
+  = x=-1±i*sqrt(3)
+  Factor:  x^2+2*x+4=(x-(-1+i*sqrt(3)))*(x-(-1-i*sqrt(3)))
+  = x^2+2*x+4=(x+1-i*sqrt(3))*(x+1+i*sqrt(3))
+  = x^3-8=((x-2)*(x+1-i*sqrt(3))*(x+1+i*sqrt(3)))
+  Check: multiply the factors:  (x-2)*(x+1-i*sqrt(3))*(x+1+i*sqrt(3))=(x^3-8)
+   FlowCE answer: (x-2)*(x+1+i*sqrt(3))*(x+1+(-i)*sqrt(3))
+== cfactor(x^3+27)   [ok, 14 steps]
+  2 terms: cubes, added:  x^3,27
+  Sum of cubes:  x^3+27=x^3+3^3=(x+3)*(x^2-3*x+9)
+  SOAP: Same, Opposite, Always Positive:  +3,-3*x,+9
+  Solve the quadratic factor:  x^2-3*x+9=0
+  Identify a, b and c:  a=1, b=-3, c=9
+  Quadratic formula:  x=(-(-3)±sqrt((-3)^2-4*1*9))/(2*1)
+  The discriminant:  (-3)^2-4*1*9=-27
+  Square root of a negative: sqrt(-1) = i:  sqrt(-27)=3*i*sqrt(3)
+  = x=(3±3*i*sqrt(3))/2
+  Factor:  x^2-3*x+9=(x-(3+3*i*sqrt(3))/2)*(x-(3-3*i*sqrt(3))/2)
+  = x^2-3*x+9=(x-3/2-3*i*sqrt(3)/2)*(x-3/2+3*i*sqrt(3)/2)
+  = x^3+27=((x+3)*(x-3/2-3*i*sqrt(3)/2)*(x-3/2+3*i*sqrt(3)/2))
+  = x^3+27=((x+3)*(2*x+3*i*sqrt(3)-3)*(2*x+(-3*i)*sqrt(3)-3)/4)
+  Check: multiply the factors:  (x+3)*(2*x+3*i*sqrt(3)-3)*(2*x+(-3*i)*sqrt(3)-3)/4=(x^3+27)
+   FlowCE answer: (x+3)*(2*x+3*i*sqrt(3)-3)*(2*x+(-3*i)*sqrt(3)-3)/4
+== cfactor(x^3-1)   [ok, 14 steps]
+  2 terms: cubes, subtracted:  x^3,-1
+  Difference of cubes:  x^3-1=x^3-1^3=(x-1)*(x^2+x+1)
+  SOAP: Same, Opposite, Always Positive:  -1,+x,+1
+  Solve the quadratic factor:  x^2+x+1=0
+  Identify a, b and c:  a=1, b=1, c=1
+  Quadratic formula:  x=(-1±sqrt(1^2-4*1*1))/(2*1)
+  The discriminant:  1^2-4*1*1=-3
+  Square root of a negative: sqrt(-1) = i:  sqrt(-3)=i*sqrt(3)
+  = x=(-1±i*sqrt(3))/2
+  Factor:  x^2+x+1=(x-(-1+i*sqrt(3))/2)*(x-(-1-i*sqrt(3))/2)
+  = x^2+x+1=(x+1/2-i*sqrt(3)/2)*(x+1/2+i*sqrt(3)/2)
+  = x^3-1=((x-1)*(x+1/2-i*sqrt(3)/2)*(x+1/2+i*sqrt(3)/2))
+  = x^3-1=((x-1)*(2*x+i*sqrt(3)+1)*(2*x+(-i)*sqrt(3)+1)/4)
+  Check: multiply the factors:  (x-1)*(2*x+i*sqrt(3)+1)*(2*x+(-i)*sqrt(3)+1)/4=(x^3-1)
+   FlowCE answer: (x-1)*(2*x+i*sqrt(3)+1)*(2*x+(-i)*sqrt(3)+1)/4
+== cfactor(x^3-3x^2+4x-12)   [ok, 10 steps]
+  4 terms: grouping:  x^3,-3*x^2,4*x,-12
+  Factor by grouping:  x^3-3*x^2+4*x-12=(x^3-3*x^2)+(4*x-12)=x^2*(x-3)+4*(x-3)
+  = x^3-3*x^2+4*x-12=(x^2+4)*(x-3)
+  Solve the quadratic factor:  x^2+4=0
+  Isolate the square, take square roots:  x^2=-4
+  = x=±sqrt(-4)
+  = x=±2*i
+  Factor:  x^2+4=(x-2*i)*(x+2*i)
+  = x^3-3*x^2+4*x-12=((x-2*i)*(x+2*i)*(x-3))
+  Check: multiply the factors:  (x-2*i)*(x+2*i)*(x-3)=(x^3-3*x^2+4*x-12)
+   FlowCE answer: (x-3)*(x+2*i)*(x-2*i)
+== cfactor(x^4-16)   [ok, 12 steps]
+  2 terms: squares, subtracted:  x^4,-16
+  Difference of squares:  x^4-16=(x^2)^2-4^2=(x^2-4)*(x^2+4)
+  2 terms: squares, subtracted:  x^2,-4
+  Difference of squares:  x^2-4=x^2-2^2=(x-2)*(x+2)
+  = x^4-16=((x-2)*(x+2)*(x^2+4))
+  Solve the quadratic factor:  x^2+4=0
+  Isolate the square, take square roots:  x^2=-4
+  = x=±sqrt(-4)
+  = x=±2*i
+  Factor:  x^2+4=(x-2*i)*(x+2*i)
+  = x^4-16=((x-2)*(x+2)*(x-2*i)*(x+2*i))
+  Check: multiply the factors:  (x-2)*(x+2)*(x-2*i)*(x+2*i)=(x^4-16)
+   FlowCE answer: (x-2)*(x+2)*(x-2*i)*(x+2*i)
+== cfactor(x^4-81)   [ok, 12 steps]
+  2 terms: squares, subtracted:  x^4,-81
+  Difference of squares:  x^4-81=(x^2)^2-9^2=(x^2-9)*(x^2+9)
+  2 terms: squares, subtracted:  x^2,-9
+  Difference of squares:  x^2-9=x^2-3^2=(x-3)*(x+3)
+  = x^4-81=((x-3)*(x+3)*(x^2+9))
+  Solve the quadratic factor:  x^2+9=0
+  Isolate the square, take square roots:  x^2=-9
+  = x=±sqrt(-9)
+  = x=±3*i
+  Factor:  x^2+9=(x-3*i)*(x+3*i)
+  = x^4-81=((x-3)*(x+3)*(x-3*i)*(x+3*i))
+  Check: multiply the factors:  (x-3)*(x+3)*(x-3*i)*(x+3*i)=(x^4-81)
+   FlowCE answer: (x-3)*(x+3)*(x+3*i)*(x-3*i)
+== cfactor(x^4+5x^2+4)   [ok, 17 steps]
+  Quadratic form: substitute u:  x^4+5*x^2+4=u^2+5*u+4,u=x^2
+  3 terms, a = 1: two numbers:  x^4,5*x^2,4
+  Two numbers: product c, sum b:  1*4=4,1+4=5
+  = x^4+5*x^2+4=(x^2+1)*(x^2+4)
+  Solve the quadratic factor:  x^2+1=0
+  Isolate the square, take square roots:  x^2=-1
+  = x=±sqrt(-1)
+  = x=±i
+  Factor:  x^2+1=(x-i)*(x+i)
+  = x^4+5*x^2+4=((x-i)*(x+i)*(x^2+4))
+  Solve the quadratic factor:  x^2+4=0
+  Isolate the square, take square roots:  x^2=-4
+  = x=±sqrt(-4)
+  = x=±2*i
+  Factor:  x^2+4=(x-2*i)*(x+2*i)
+  = x^4+5*x^2+4=((x-i)*(x+i)*(x-2*i)*(x+2*i))
+  Check: multiply the factors:  (x-i)*(x+i)*(x-2*i)*(x+2*i)=(x^4+5*x^2+4)
+   FlowCE answer: (x-i)*(x-2*i)*(x+i)*(x+2*i)
+== cfactor(x^4+2x^2+1)   [ok, 9 steps]
+  3 terms: ends squares, middle 2ab:  x^4,2*x^2,1
+  Perfect square trinomial:  x^4+2*x^2+1=(x^2+1)^2
+  Solve the quadratic factor:  x^2+1=0
+  Isolate the square, take square roots:  x^2=-1
+  = x=±sqrt(-1)
+  = x=±i
+  Factor:  x^2+1=(x-i)*(x+i)
+  = x^4+2*x^2+1=((x-i)^2*(x+i)^2)
+  Check: multiply the factors:  (x-i)^2*(x+i)^2=(x^4+2*x^2+1)
+   FlowCE answer: (x+i)^2*(x-i)^2
+== cfactor(x^6-64)   [ok, 31 steps]
+  2 terms: squares, subtracted:  x^6,-64
+  Difference of squares:  x^6-64=(x^3)^2-8^2=(x^3-8)*(x^3+8)
+  2 terms: cubes, subtracted:  x^3,-8
+  Difference of cubes:  x^3-8=x^3-2^3=(x-2)*(x^2+2*x+4)
+  = x^6-64=((x-2)*(x^2+2*x+4)*(x^3+8))
+  SOAP: Same, Opposite, Always Positive:  -2,+2*x,+4
+  Solve the quadratic factor:  x^2+2*x+4=0
+  Identify a, b and c:  a=1, b=2, c=4
+  Quadratic formula:  x=(-2±sqrt(2^2-4*1*4))/(2*1)
+  The discriminant:  2^2-4*1*4=-12
+  Square root of a negative: sqrt(-1) = i:  sqrt(-12)=2*i*sqrt(3)
+  = x=(-2±2*i*sqrt(3))/2
+  = x=-1±i*sqrt(3)
+  Factor:  x^2+2*x+4=(x-(-1+i*sqrt(3)))*(x-(-1-i*sqrt(3)))
+  = x^2+2*x+4=(x+1-i*sqrt(3))*(x+1+i*sqrt(3))
+  = x^6-64=((x-2)*(x+1-i*sqrt(3))*(x+1+i*sqrt(3))*(x^3+8))
+  2 terms: cubes, added:  x^3,8
+  Sum of cubes:  x^3+8=x^3+2^3=(x+2)*(x^2-2*x+4)
+  = x^6-64=((x-2)*(x+1-i*sqrt(3))*(x+1+i*sqrt(3))*(x+2)*(x^2-2*x+4))
+  SOAP: Same, Opposite, Always Positive:  +2,-2*x,+4
+  Solve the quadratic factor:  x^2-2*x+4=0
+  Identify a, b and c:  a=1, b=-2, c=4
+  Quadratic formula:  x=(-(-2)±sqrt((-2)^2-4*1*4))/(2*1)
+  The discriminant:  (-2)^2-4*1*4=-12
+  Square root of a negative: sqrt(-1) = i:  sqrt(-12)=2*i*sqrt(3)
+  = x=(2±2*i*sqrt(3))/2
+  = x=1±i*sqrt(3)
+  Factor:  x^2-2*x+4=(x-(1+i*sqrt(3)))*(x-(1-i*sqrt(3)))
+  = x^2-2*x+4=(x-1-i*sqrt(3))*(x-1+i*sqrt(3))
+  = x^6-64=((x-2)*(x+1-i*sqrt(3))*(x+1+i*sqrt(3))*(x+2)*(x-1-i*sqrt(3))*(x-1+i*sqrt(3)))
+  Check: multiply the factors:  (x-2)*(x+1-i*sqrt(3))*(x+1+i*sqrt(3))*(x+2)*(x-1-i*sqrt(3))*(x-1+i*sqrt(3))=(x^6-64)
+   FlowCE answer: (x-2)*(x+2)*(x-1+i*sqrt(3))*(x-1+(-i)*sqrt(3))*(x+1+i*sqrt(3))*(x+1+(-i)*sqrt(3))
+== cfactor(x^2-20)   [ok, 4 steps]
+  No whole numbers: roots by the formula:  x=(±sqrt(80))/2
+  = x=-2*sqrt(5),x=2*sqrt(5)
+  = x^2-20=(x+2*sqrt(5))*(x-2*sqrt(5))
+  Check: multiply the factors:  (x+2*sqrt(5))*(x-2*sqrt(5))=(x^2-20)
+   FlowCE answer: (x+2*sqrt(5))*(x-2*sqrt(5))
+== cfactor(x^2-5x+6)   [ok, 4 steps]
+  3 terms, a = 1: two numbers:  x^2,-5*x,6
+  Two numbers: product c, sum b:  (-2)*(-3)=6,(-2)+(-3)=-5
+  = x^2-5*x+6=(x-2)*(x-3)
+  Check: multiply the factors:  (x-2)*(x-3)=(x^2-5*x+6)
+   FlowCE answer: (x-2)*(x-3)
+== cfactor(4x^2-4x+5)   [ok, 11 steps]
+  Solve the quadratic factor:  4*x^2-4*x+5=0
+  Identify a, b and c:  a=4, b=-4, c=5
+  Quadratic formula:  x=(-(-4)±sqrt((-4)^2-4*4*5))/(2*4)
+  The discriminant:  (-4)^2-4*4*5=-64
+  Square root of a negative: sqrt(-1) = i:  sqrt(-64)=8*i
+  = x=(4±8*i)/8
+  = x=(1±2*i)/2
+  Factor:  4*x^2-4*x+5=4*(x-(1+2*i)/2)*(x-(1-2*i)/2)
+  = 4*x^2-4*x+5=4*(x-1/2-i)*(x-1/2+i)
+  = 4*x^2-4*x+5=((2*x-1-2*i)*(2*x-1+2*i))
+  Check: multiply the factors:  (2*x-1-2*i)*(2*x-1+2*i)=(4*x^2-4*x+5)
+   FlowCE answer: (2*x-1-2*i)*(2*x-1+2*i)
+== cfactor(9x^2+4)   [ok, 8 steps]
+  Solve the quadratic factor:  9*x^2+4=0
+  Isolate the square, take square roots:  9*x^2=-4
+  = x^2=-4/9
+  = x=±sqrt(-4/9)
+  = x=±2*i/3
+  Factor:  9*x^2+4=9*(x-2*i/3)*(x+2*i/3)
+  = 9*x^2+4=((3*x-2*i)*(3*x+2*i))
+  Check: multiply the factors:  (3*x-2*i)*(3*x+2*i)=(9*x^2+4)
+   FlowCE answer: (3*x-2*i)*(3*x+2*i)
+== cfactor(2x^2-4x+10)   [ok, 13 steps]
+  Common factor in every term:  2
+  Factor out the greatest common factor:  2*x^2-4*x+10=(2*(x^2-2*x+5))
+  Solve the quadratic factor:  x^2-2*x+5=0
+  Identify a, b and c:  a=1, b=-2, c=5
+  Quadratic formula:  x=(-(-2)±sqrt((-2)^2-4*1*5))/(2*1)
+  The discriminant:  (-2)^2-4*1*5=-16
+  Square root of a negative: sqrt(-1) = i:  sqrt(-16)=4*i
+  = x=(2±4*i)/2
+  = x=1±2*i
+  Factor:  x^2-2*x+5=(x-(1+2*i))*(x-(1-2*i))
+  = x^2-2*x+5=(x-1-2*i)*(x-1+2*i)
+  = 2*x^2-4*x+10=(2*(x-1-2*i)*(x-1+2*i))
+  Check: multiply the factors:  2*(x-1-2*i)*(x-1+2*i)=(2*x^2-4*x+10)
+   FlowCE answer: 2*(x-1-2*i)*(x-1+2*i)
+== cfactor(x^2+3)   [ok, 6 steps]
+  Solve the quadratic factor:  x^2+3=0
+  Isolate the square, take square roots:  x^2=-3
+  = x=±sqrt(-3)
+  = x=±i*sqrt(3)
+  Factor:  x^2+3=(x-i*sqrt(3))*(x+i*sqrt(3))
+  Check: multiply the factors:  (x-i*sqrt(3))*(x+i*sqrt(3))=(x^2+3)
+   FlowCE answer: (x+i*sqrt(3))*(x+(-i)*sqrt(3))
+== cfactor(4x^2+3)   [ok, 8 steps]
+  Solve the quadratic factor:  4*x^2+3=0
+  Isolate the square, take square roots:  4*x^2=-3
+  = x^2=-3/4
+  = x=±sqrt(-3/4)
+  = x=±i*sqrt(3)/2
+  Factor:  4*x^2+3=4*(x-i*sqrt(3)/2)*(x+i*sqrt(3)/2)
+  = 4*x^2+3=((x+1/2*i*sqrt(3))*(4*x+2*(-i)*sqrt(3)))
+  Check: multiply the factors:  (x+1/2*i*sqrt(3))*(4*x+2*(-i)*sqrt(3))=(4*x^2+3)
+   FlowCE answer: (x+1/2*i*sqrt(3))*(4*x+2*(-i)*sqrt(3))
+== cfactor(x^2/2+2)   [ok, 9 steps]
+  Common factor in every term:  1/2
+  Factor out the greatest common factor:  1/2*x^2+2=(1/2*(x^2+4))
+  Solve the quadratic factor:  x^2+4=0
+  Isolate the square, take square roots:  x^2=-4
+  = x=±sqrt(-4)
+  = x=±2*i
+  Factor:  x^2+4=(x-2*i)*(x+2*i)
+  = 1/2*x^2+2=(1/2*(x-2*i)*(x+2*i))
+  Check: multiply the factors:  1/2*(x-2*i)*(x+2*i)=(1/2*x^2+2)
+   FlowCE answer: (x-2*i)*(x+2*i)/2
+== cfactor(x^3-x^2+4x-4)   [ok, 10 steps]
+  4 terms: grouping:  x^3,-x^2,4*x,-4
+  Factor by grouping:  x^3-x^2+4*x-4=(x^3-x^2)+(4*x-4)=x^2*(x-1)+4*(x-1)
+  = x^3-x^2+4*x-4=(x^2+4)*(x-1)
+  Solve the quadratic factor:  x^2+4=0
+  Isolate the square, take square roots:  x^2=-4
+  = x=±sqrt(-4)
+  = x=±2*i
+  Factor:  x^2+4=(x-2*i)*(x+2*i)
+  = x^3-x^2+4*x-4=((x-2*i)*(x+2*i)*(x-1))
+  Check: multiply the factors:  (x-2*i)*(x+2*i)*(x-1)=(x^3-x^2+4*x-4)
+   FlowCE answer: (x-1)*(x-2*i)*(x+2*i)
+== cfactor(x^4+13x^2+36)   [ok, 17 steps]
+  Quadratic form: substitute u:  x^4+13*x^2+36=u^2+13*u+36,u=x^2
+  3 terms, a = 1: two numbers:  x^4,13*x^2,36
+  Two numbers: product c, sum b:  4*9=36,4+9=13
+  = x^4+13*x^2+36=(x^2+4)*(x^2+9)
+  Solve the quadratic factor:  x^2+4=0
+  Isolate the square, take square roots:  x^2=-4
+  = x=±sqrt(-4)
+  = x=±2*i
+  Factor:  x^2+4=(x-2*i)*(x+2*i)
+  = x^4+13*x^2+36=((x-2*i)*(x+2*i)*(x^2+9))
+  Solve the quadratic factor:  x^2+9=0
+  Isolate the square, take square roots:  x^2=-9
+  = x=±sqrt(-9)
+  = x=±3*i
+  Factor:  x^2+9=(x-3*i)*(x+3*i)
+  = x^4+13*x^2+36=((x-2*i)*(x+2*i)*(x-3*i)*(x+3*i))
+  Check: multiply the factors:  (x-2*i)*(x+2*i)*(x-3*i)*(x+3*i)=(x^4+13*x^2+36)
+   FlowCE answer: (x-2*i)*(x+3*i)*(x+2*i)*(x-3*i)
+== cfactor(x^2-6x+10)   [ok, 10 steps]
+  Solve the quadratic factor:  x^2-6*x+10=0
+  Identify a, b and c:  a=1, b=-6, c=10
+  Quadratic formula:  x=(-(-6)±sqrt((-6)^2-4*1*10))/(2*1)
+  The discriminant:  (-6)^2-4*1*10=-4
+  Square root of a negative: sqrt(-1) = i:  sqrt(-4)=2*i
+  = x=(6±2*i)/2
+  = x=3±i
+  Factor:  x^2-6*x+10=(x-(3+i))*(x-(3-i))
+  = x^2-6*x+10=(x-3-i)*(x-3+i)
+  Check: multiply the factors:  (x-3-i)*(x-3+i)=(x^2-6*x+10)
+   FlowCE answer: (x-3+i)*(x-3-i)
+== cfactor(16x^2+25)   [ok, 8 steps]
+  Solve the quadratic factor:  16*x^2+25=0
+  Isolate the square, take square roots:  16*x^2=-25
+  = x^2=-25/16
+  = x=±sqrt(-25/16)
+  = x=±5*i/4
+  Factor:  16*x^2+25=16*(x-5*i/4)*(x+5*i/4)
+  = 16*x^2+25=((4*x-5*i)*(4*x+5*i))
+  Check: multiply the factors:  (4*x-5*i)*(4*x+5*i)=(16*x^2+25)
+   FlowCE answer: (4*x-5*i)*(4*x+5*i)
+== csolve(x^5-x=0)   [ok, 11 steps]
+  Factor out the greatest common factor:  x^5-x=(x*(x^4-1))
+  Difference of squares:  x^4-1=(x^2)^2-1^2=(x^2-1)*(x^2+1)
+  = x^5-x=(x*(x^2-1)*(x^2+1))
+  Difference of squares:  x^2-1=x^2-1^2=(x-1)*(x+1)
+  = x^5-x=(x*(x-1)*(x+1)*(x^2+1))
+  Zero product property: each factor is 0:  x=0,x-1=0,x+1=0,x^2+1=0
+  Solve each:  x=0,x=1,x=-1
+  Isolate the square, take square roots:  x^2=-1
+  = x=±sqrt(-1)
+  = x=±i
+  Fundamental Theorem: degree 5, 5 zeros:  x=0,x=1,x=-1,x=i,x=-i
+   FlowCE answer: x=0, x=1, x=-1, x=i, x=-i
+== csolve(x^5=x)   [ok, 12 steps]
+  Move every term to one side:  x^5-x=0
+  Factor out the greatest common factor:  x^5-x=(x*(x^4-1))
+  Difference of squares:  x^4-1=(x^2)^2-1^2=(x^2-1)*(x^2+1)
+  = x^5-x=(x*(x^2-1)*(x^2+1))
+  Difference of squares:  x^2-1=x^2-1^2=(x-1)*(x+1)
+  = x^5-x=(x*(x-1)*(x+1)*(x^2+1))
+  Zero product property: each factor is 0:  x=0,x-1=0,x+1=0,x^2+1=0
+  Solve each:  x=0,x=1,x=-1
+  Isolate the square, take square roots:  x^2=-1
+  = x=±sqrt(-1)
+  = x=±i
+  Fundamental Theorem: degree 5, 5 zeros:  x=0,x=1,x=-1,x=i,x=-i
+   FlowCE answer: x=0, x=1, x=-1, x=i, x=-i
+== csolve(2x^5-2x=0)   [ok, 11 steps]
+  Factor out the greatest common factor:  2*x^5-2*x=(2*x*(x^4-1))
+  Difference of squares:  x^4-1=(x^2)^2-1^2=(x^2-1)*(x^2+1)
+  = 2*x^5-2*x=(2*x*(x^2-1)*(x^2+1))
+  Difference of squares:  x^2-1=x^2-1^2=(x-1)*(x+1)
+  = 2*x^5-2*x=(2*x*(x-1)*(x+1)*(x^2+1))
+  Zero product property: each factor is 0:  x=0,x-1=0,x+1=0,x^2+1=0
+  Solve each:  x=0,x=1,x=-1
+  Isolate the square, take square roots:  x^2=-1
+  = x=±sqrt(-1)
+  = x=±i
+  Fundamental Theorem: degree 5, 5 zeros:  x=0,x=1,x=-1,x=i,x=-i
+   FlowCE answer: x=0, x=1, x=-1, x=i, x=-i
+== csolve(-x^5+x=0)   [ok, 11 steps]
+  Factor out the greatest common factor:  -x^5+x=(-x*(x^4-1))
+  Difference of squares:  x^4-1=(x^2)^2-1^2=(x^2-1)*(x^2+1)
+  = -x^5+x=(-x*(x^2-1)*(x^2+1))
+  Difference of squares:  x^2-1=x^2-1^2=(x-1)*(x+1)
+  = -x^5+x=(-x*(x-1)*(x+1)*(x^2+1))
+  Zero product property: each factor is 0:  x=0,x-1=0,x+1=0,x^2+1=0
+  Solve each:  x=0,x=1,x=-1
+  Isolate the square, take square roots:  x^2=-1
+  = x=±sqrt(-1)
+  = x=±i
+  Fundamental Theorem: degree 5, 5 zeros:  x=0,x=1,x=-1,x=i,x=-i
+   FlowCE answer: x=0, x=1, x=-1, x=i, x=-i
+== csolve(x^7-x^3=0)   [ok, 13 steps]
+  Factor out the greatest common factor:  x^7-x^3=(x^3*(x^4-1))
+  Difference of squares:  x^4-1=(x^2)^2-1^2=(x^2-1)*(x^2+1)
+  = x^7-x^3=(x^3*(x^2-1)*(x^2+1))
+  Difference of squares:  x^2-1=x^2-1^2=(x-1)*(x+1)
+  = x^7-x^3=(x^3*(x-1)*(x+1)*(x^2+1))
+  Zero product property: each factor is 0:  x=0,x-1=0,x+1=0,x^2+1=0
+  Solve each:  x=0,x=1,x=-1
+  Isolate the square, take square roots:  x^2=-1
+  = x=±sqrt(-1)
+  = x=±i
+  A triple root: it counts three times:  x=0
+  Fundamental Theorem: degree 7, 7 zeros:  x=-1,x=1,x=i,x=-i,x=0,x=0,x=0
+  The solutions:  x=-1,x=1,x=i,x=-i,x=0
+   FlowCE answer: x=-1, x=1, x=i, x=-i, x=0
+== csolve(x^8=x^4)   [ok, 14 steps]
+  Move every term to one side:  x^8-x^4=0
+  Factor out the greatest common factor:  x^8-x^4=(x^4*(x^4-1))
+  Difference of squares:  x^4-1=(x^2)^2-1^2=(x^2-1)*(x^2+1)
+  = x^8-x^4=(x^4*(x^2-1)*(x^2+1))
+  Difference of squares:  x^2-1=x^2-1^2=(x-1)*(x+1)
+  = x^8-x^4=(x^4*(x-1)*(x+1)*(x^2+1))
+  Zero product property: each factor is 0:  x=0,x-1=0,x+1=0,x^2+1=0
+  Solve each:  x=0,x=1,x=-1
+  Isolate the square, take square roots:  x^2=-1
+  = x=±sqrt(-1)
+  = x=±i
+  A repeated root: once for each factor:  x=0
+  Fundamental Theorem: degree 8, 8 zeros:  x=-1,x=1,x=i,x=-i,x=0,x=0,x=0,x=0
+  The solutions:  x=-1,x=1,x=i,x=-i,x=0
+   FlowCE answer: x=-1, x=1, x=i, x=-i, x=0
+== csolve(y^5-81y=0)   [ok, 11 steps]
+  Factor out the greatest common factor:  y^5-81*y=(y*(y^4-81))
+  Difference of squares:  y^4-81=(y^2)^2-9^2=(y^2-9)*(y^2+9)
+  = y^5-81*y=(y*(y^2-9)*(y^2+9))
+  Difference of squares:  y^2-9=y^2-3^2=(y-3)*(y+3)
+  = y^5-81*y=(y*(y-3)*(y+3)*(y^2+9))
+  Zero product property: each factor is 0:  y=0,y-3=0,y+3=0,y^2+9=0
+  Solve each:  y=0,y=3,y=-3
+  Isolate the square, take square roots:  y^2=-9
+  = y=±sqrt(-9)
+  = y=±3*i
+  Fundamental Theorem: degree 5, 5 zeros:  y=-3,y=3,y=3*i,y=-3*i,y=0
+   FlowCE answer: y=-3, y=3, y=3*i, y=-3*i, y=0
+== csolve(x^5-x,x)   [ok, 11 steps]
+  Factor out the greatest common factor:  x^5-x=(x*(x^4-1))
+  Difference of squares:  x^4-1=(x^2)^2-1^2=(x^2-1)*(x^2+1)
+  = x^5-x=(x*(x^2-1)*(x^2+1))
+  Difference of squares:  x^2-1=x^2-1^2=(x-1)*(x+1)
+  = x^5-x=(x*(x-1)*(x+1)*(x^2+1))
+  Zero product property: each factor is 0:  x=0,x-1=0,x+1=0,x^2+1=0
+  Solve each:  x=0,x=1,x=-1
+  Isolate the square, take square roots:  x^2=-1
+  = x=±sqrt(-1)
+  = x=±i
+  Fundamental Theorem: degree 5, 5 zeros:  x=0,x=1,x=-1,x=i,x=-i
+   FlowCE answer: x=0, x=1, x=-1, x=i, x=-i
+== csolve(t^2+4=0)   [ok, 4 steps]
+  Isolate the square, take square roots:  t^2=-4
+  = t=±sqrt(-4)
+  = t=±2*i
+  Fundamental Theorem: degree 2, 2 zeros:  t=2*i,t=-2*i
+   FlowCE answer: t=2*i, t=-2*i
+== csolve(z^4-1)   [ok, 9 steps]
+  Difference of squares:  z^4-1=(z^2)^2-1^2=(z^2-1)*(z^2+1)
+  Difference of squares:  z^2-1=z^2-1^2=(z-1)*(z+1)
+  = z^4-1=((z-1)*(z+1)*(z^2+1))
+  Zero product property: each factor is 0:  z-1=0,z+1=0,z^2+1=0
+  Solve each:  z=1,z=-1
+  Isolate the square, take square roots:  z^2=-1
+  = z=±sqrt(-1)
+  = z=±i
+  Fundamental Theorem: degree 4, 4 zeros:  z=-1,z=1,z=i,z=-i
+   FlowCE answer: z=-1, z=1, z=i, z=-i
+== csolve(y^2=-25)   [ok, 5 steps]
+  Move every term to one side:  y^2+25=0
+  Isolate the square, take square roots:  y^2=-25
+  = y=±sqrt(-25)
+  = y=±5*i
+  Fundamental Theorem: degree 2, 2 zeros:  y=5*i,y=-5*i
+   FlowCE answer: y=5*i, y=-5*i
+== csolve(t^3-t=0)   [ok, 6 steps]
+  Factor out the greatest common factor:  t^3-t=(t*(t^2-1))
+  Difference of squares:  t^2-1=t^2-1^2=(t-1)*(t+1)
+  = t^3-t=(t*(t-1)*(t+1))
+  Zero product property: each factor is 0:  t=0,t-1=0,t+1=0
+  Solve each:  t=0,t=1,t=-1
+  Fundamental Theorem: degree 3, 3 zeros:  t=-1,t=0,t=1
+   FlowCE answer: t=-1, t=0, t=1
+== csolve(x^3+x+1=0)   [NO STEPS, 2 steps]
+   FlowCE answer: x=-0.682328, x=0.341164+1.16154*i, x=0.341164-1.16154*i
+== csolve(x^3-2=0)   [NO STEPS, 2 steps]
+   FlowCE answer: x=2^(1/3), x=2^(1/3)*(i/2*sqrt(3)-1/2), x=2^(1/3)*((-i)/2*sqrt(3)-1/2)
+== csolve(x^4+1=0)   [NO STEPS, 1 steps]
+   FlowCE answer: x=(1-i)*sqrt(2)/2, x=(-1+i)*sqrt(2)/2, x=(-1-i)*sqrt(2)/2, x=(1+i)*sqrt(2)/2
+== csolve(x^4+x^2+1=0)   [NO STEPS, 1 steps]
+   FlowCE answer: x=(i*sqrt(3)+1)/2, x=((-i)*sqrt(3)+1)/2, x=(i*sqrt(3)-1)/2, x=((-i)*sqrt(3)-1)/2
+== csolve(x^2+y^2=0)   [NO STEPS, 0 steps]
+   FlowCE answer: x=(-i)*y, x=i*y
+== csolve(x^2+1=0,y)   [NO STEPS, 0 steps]
+   FlowCE answer: no solution
+== csolve(0.5x^2+1=0)   [NO STEPS, 0 steps]
+   FlowCE answer: x=1.41421*i, x=-1.41421*i
+== csolve(sqrt(2)*x^2+1=0)   [NO STEPS, 0 steps]
+   FlowCE answer: x=i*sqrt(2*sqrt(2))/2, x=(-i)*sqrt(2*sqrt(2))/2
+== csolve(1/x=2)   [NO STEPS, 0 steps]
+   FlowCE answer: x=1/2
+== cfactor(x^3+x+1)   [NO STEPS, 0 steps]
+   FlowCE answer: x^3+x+1
+== cfactor(x^4+1)   [NO STEPS, 0 steps]
+   FlowCE answer: (x+1/2*sqrt(2)*(1-i))*(x-1/2*sqrt(2)*(1-i))*(x+1/2*sqrt(2)*(1+i))*(x-1/2*sqrt(2)*(1+i))
+== cfactor(x^4+x^2+1)   [NO STEPS, 0 steps]
+   FlowCE answer: (2*x+i*sqrt(3)-1)*(2*x+(-i)*sqrt(3)-1)*(2*x+i*sqrt(3)+1)*(2*x+(-i)*sqrt(3)+1)/16
+== cfactor(x^2+y^2)   [NO STEPS, 0 steps]
+   FlowCE answer: (x+y*i)*(x+y*(-i))
+== cfactor(0.5x^2+2)   [NO STEPS, 0 steps]
+   FlowCE answer: 0.5*(x+2.0*i)*(x-2.0*i)
+== cfactor(x+1)   [NO STEPS, 1 steps]
+   FlowCE answer: x+1
+== csolve(x^5+x=0)   [NO STEPS, 1 steps]
+   FlowCE answer: x=0, x=(1+i)*sqrt(2)/2, x=(-1-i)*sqrt(2)/2, x=(1-i)*sqrt(2)/2, x=(-1+i)*sqrt(2)/2
+== csolve(x^6-5x^2=0)   [NO STEPS, 3 steps]
+   FlowCE answer: x=5^(1/4), x=i*5^(1/4), x=(-i)*5^(1/4), x=-5^(1/4), x=0
+== csolve(x^5-2x=0)   [NO STEPS, 1 steps]
+   FlowCE answer: x=0, x=2^(1/4), x=i*2^(1/4), x=(-i)*2^(1/4), x=-2^(1/4)
+== csolve(x^7+x=0)   [NO STEPS, 8 steps]
+   FlowCE answer: x=0, x=i, x=-i, x=(sqrt(3)+i)/2, x=(-sqrt(3)+i)/2, x=(sqrt(3)-i)/2, x=(-sqrt(3)-i)/2
+== csolve(x^9-x=0)   [NO STEPS, 7 steps]
+   FlowCE answer: x=0, x=1, x=-1, x=i, x=-i, x=(1+i)*sqrt(2)/2, x=(-1-i)*sqrt(2)/2, x=(1-i)*sqrt(2)/2, x=(-1+i)*sqrt(2)/2
+== csolve(8x^7+12x^6-136x^5-2x^4-82x^3+136x^2-6x+70=0)   [NO STEPS, 10 steps]
+   FlowCE answer: x=1, x=-5, x=7/2, x=i*sqrt(2)/2, x=(-i)*sqrt(2)/2, x=(i*sqrt(3)-1)/2, x=((-i)*sqrt(3)-1)/2
+== cfactor(x^5-5x^4+18x^3-34x^2+45x-25)   [NO STEPS, 2 steps]
+   FlowCE answer: (x-1)*(x-1-2*i)^2*(x-1+2*i)^2
+== cfactor(x^6-4x^5+13x^4-16x^3+11x^2+20x-25)   [NO STEPS, 5 steps]
+   FlowCE answer: (x-1)*(x+1)*(x-1-2*i)^2*(x-1+2*i)^2
+== cfactor(x^5-10x^4+48x^3-128x^2+192x-128)   [NO STEPS, 2 steps]
+   FlowCE answer: (x-2)*(x-2-2*i)^2*(x-2+2*i)^2

@@ -1,0 +1,855 @@
+== canonical_form(x^2+6x+2)   [ok, 10 steps]
+  Group the x terms:  (x^2+6*x)+2
+  Half the x coefficient, squared:  (6/2)^2=9
+  Add it and subtract it:  (x^2+6*x+9)-9+2
+  Write the perfect square:  (x+3)^2-9+2
+  Combine the numbers:  (x+3)^2-7
+  The vertex:  ((-3,-7))
+  The value of a:  a=1
+  Opens up:  a>0
+  Shift left:  3
+  Shift down:  7
+   FlowCE answer: (x+3)^2-7
+== canonical_form(x^2-6x+2)   [ok, 10 steps]
+  Group the x terms:  (x^2-6*x)+2
+  Half the x coefficient, squared:  (-6/2)^2=9
+  Add it and subtract it:  (x^2-6*x+9)-9+2
+  Write the perfect square:  (x-3)^2-9+2
+  Combine the numbers:  (x-3)^2-7
+  The vertex:  ((3,-7))
+  The value of a:  a=1
+  Opens up:  a>0
+  Shift right:  3
+  Shift down:  7
+   FlowCE answer: (x-3)^2-7
+== canonical_form(x^2+4x+7)   [ok, 10 steps]
+  Group the x terms:  (x^2+4*x)+7
+  Half the x coefficient, squared:  (4/2)^2=4
+  Add it and subtract it:  (x^2+4*x+4)-4+7
+  Write the perfect square:  (x+2)^2-4+7
+  Combine the numbers:  (x+2)^2+3
+  The vertex:  ((-2,3))
+  The value of a:  a=1
+  Opens up:  a>0
+  Shift left:  2
+  Shift up:  3
+   FlowCE answer: (x+2)^2+3
+== canonical_form(x^2-8x+3)   [ok, 10 steps]
+  Group the x terms:  (x^2-8*x)+3
+  Half the x coefficient, squared:  (-8/2)^2=16
+  Add it and subtract it:  (x^2-8*x+16)-16+3
+  Write the perfect square:  (x-4)^2-16+3
+  Combine the numbers:  (x-4)^2-13
+  The vertex:  ((4,-13))
+  The value of a:  a=1
+  Opens up:  a>0
+  Shift right:  4
+  Shift down:  13
+   FlowCE answer: (x-4)^2-13
+== canonical_form(x^2+10x)   [ok, 8 steps]
+  Half the x coefficient, squared:  (10/2)^2=25
+  Add it and subtract it:  (x^2+10*x+25)-25
+  Write the perfect square:  (x+5)^2-25
+  The vertex:  ((-5,-25))
+  The value of a:  a=1
+  Opens up:  a>0
+  Shift left:  5
+  Shift down:  25
+   FlowCE answer: (x+5)^2-25
+== canonical_form(x^2-2x-5)   [ok, 10 steps]
+  Group the x terms:  (x^2-2*x)-5
+  Half the x coefficient, squared:  (-2/2)^2=1
+  Add it and subtract it:  (x^2-2*x+1)-1-5
+  Write the perfect square:  (x-1)^2-1-5
+  Combine the numbers:  (x-1)^2-6
+  The vertex:  ((1,-6))
+  The value of a:  a=1
+  Opens up:  a>0
+  Shift right:  1
+  Shift down:  6
+   FlowCE answer: (x-1)^2-6
+== canonical_form(x^2+12x+20)   [ok, 10 steps]
+  Group the x terms:  (x^2+12*x)+20
+  Half the x coefficient, squared:  (12/2)^2=36
+  Add it and subtract it:  (x^2+12*x+36)-36+20
+  Write the perfect square:  (x+6)^2-36+20
+  Combine the numbers:  (x+6)^2-16
+  The vertex:  ((-6,-16))
+  The value of a:  a=1
+  Opens up:  a>0
+  Shift left:  6
+  Shift down:  16
+   FlowCE answer: (x+6)^2-16
+== canonical_form(x^2-4x-12)   [ok, 10 steps]
+  Group the x terms:  (x^2-4*x)-12
+  Half the x coefficient, squared:  (-4/2)^2=4
+  Add it and subtract it:  (x^2-4*x+4)-4-12
+  Write the perfect square:  (x-2)^2-4-12
+  Combine the numbers:  (x-2)^2-16
+  The vertex:  ((2,-16))
+  The value of a:  a=1
+  Opens up:  a>0
+  Shift right:  2
+  Shift down:  16
+   FlowCE answer: (x-2)^2-16
+== canonical_form(x^2+2x-8)   [ok, 10 steps]
+  Group the x terms:  (x^2+2*x)-8
+  Half the x coefficient, squared:  (2/2)^2=1
+  Add it and subtract it:  (x^2+2*x+1)-1-8
+  Write the perfect square:  (x+1)^2-1-8
+  Combine the numbers:  (x+1)^2-9
+  The vertex:  ((-1,-9))
+  The value of a:  a=1
+  Opens up:  a>0
+  Shift left:  1
+  Shift down:  9
+   FlowCE answer: (x+1)^2-9
+== canonical_form(x^2+3x+1)   [ok, 10 steps]
+  Group the x terms:  (x^2+3*x)+1
+  Half the x coefficient, squared:  (3/2)^2=9/4
+  Add it and subtract it:  (x^2+3*x+9/4)-9/4+1
+  Write the perfect square:  (x+3/2)^2-9/4+1
+  Combine the numbers:  (x+3/2)^2-5/4
+  The vertex:  ((-3/2,-5/4))
+  The value of a:  a=1
+  Opens up:  a>0
+  Shift left:  3/2
+  Shift down:  5/4
+   FlowCE answer: (x+3/2)^2-5/4
+== canonical_form(x^2-5x+2)   [ok, 10 steps]
+  Group the x terms:  (x^2-5*x)+2
+  Half the x coefficient, squared:  (-5/2)^2=25/4
+  Add it and subtract it:  (x^2-5*x+25/4)-25/4+2
+  Write the perfect square:  (x-5/2)^2-25/4+2
+  Combine the numbers:  (x-5/2)^2-17/4
+  The vertex:  ((5/2,-17/4))
+  The value of a:  a=1
+  Opens up:  a>0
+  Shift right:  5/2
+  Shift down:  17/4
+   FlowCE answer: (x-5/2)^2-17/4
+== canonical_form(x^2+x+1)   [ok, 10 steps]
+  Group the x terms:  (x^2+x)+1
+  Half the x coefficient, squared:  (1/2)^2=1/4
+  Add it and subtract it:  (x^2+x+1/4)-1/4+1
+  Write the perfect square:  (x+1/2)^2-1/4+1
+  Combine the numbers:  (x+1/2)^2+3/4
+  The vertex:  ((-1/2,3/4))
+  The value of a:  a=1
+  Opens up:  a>0
+  Shift left:  1/2
+  Shift up:  3/4
+   FlowCE answer: (x+1/2)^2+3/4
+== canonical_form(x^2-x-1)   [ok, 10 steps]
+  Group the x terms:  (x^2-x)-1
+  Half the x coefficient, squared:  (-1/2)^2=1/4
+  Add it and subtract it:  (x^2-x+1/4)-1/4-1
+  Write the perfect square:  (x-1/2)^2-1/4-1
+  Combine the numbers:  (x-1/2)^2-5/4
+  The vertex:  ((1/2,-5/4))
+  The value of a:  a=1
+  Opens up:  a>0
+  Shift right:  1/2
+  Shift down:  5/4
+   FlowCE answer: (x-1/2)^2-5/4
+== canonical_form(x^2+7x+10)   [ok, 10 steps]
+  Group the x terms:  (x^2+7*x)+10
+  Half the x coefficient, squared:  (7/2)^2=49/4
+  Add it and subtract it:  (x^2+7*x+49/4)-49/4+10
+  Write the perfect square:  (x+7/2)^2-49/4+10
+  Combine the numbers:  (x+7/2)^2-9/4
+  The vertex:  ((-7/2,-9/4))
+  The value of a:  a=1
+  Opens up:  a>0
+  Shift left:  7/2
+  Shift down:  9/4
+   FlowCE answer: (x+7/2)^2-9/4
+== canonical_form(x^2-3x-4)   [ok, 10 steps]
+  Group the x terms:  (x^2-3*x)-4
+  Half the x coefficient, squared:  (-3/2)^2=9/4
+  Add it and subtract it:  (x^2-3*x+9/4)-9/4-4
+  Write the perfect square:  (x-3/2)^2-9/4-4
+  Combine the numbers:  (x-3/2)^2-25/4
+  The vertex:  ((3/2,-25/4))
+  The value of a:  a=1
+  Opens up:  a>0
+  Shift right:  3/2
+  Shift down:  25/4
+   FlowCE answer: (x-3/2)^2-25/4
+== canonical_form(x^2+2x+1)   [ok, 9 steps]
+  Group the x terms:  (x^2+2*x)+1
+  Half the x coefficient, squared:  (2/2)^2=1
+  Add it and subtract it:  (x^2+2*x+1)-1+1
+  Write the perfect square:  (x+1)^2-1+1
+  Combine the numbers:  (x+1)^2
+  The vertex:  ((-1,0))
+  The value of a:  a=1
+  Opens up:  a>0
+  Shift left:  1
+   FlowCE answer: (x+1)^2
+== canonical_form(x^2-6x+9)   [ok, 9 steps]
+  Group the x terms:  (x^2-6*x)+9
+  Half the x coefficient, squared:  (-6/2)^2=9
+  Add it and subtract it:  (x^2-6*x+9)-9+9
+  Write the perfect square:  (x-3)^2-9+9
+  Combine the numbers:  (x-3)^2
+  The vertex:  ((3,0))
+  The value of a:  a=1
+  Opens up:  a>0
+  Shift right:  3
+   FlowCE answer: (x-3)^2
+== canonical_form(x^2+10x+25)   [ok, 9 steps]
+  Group the x terms:  (x^2+10*x)+25
+  Half the x coefficient, squared:  (10/2)^2=25
+  Add it and subtract it:  (x^2+10*x+25)-25+25
+  Write the perfect square:  (x+5)^2-25+25
+  Combine the numbers:  (x+5)^2
+  The vertex:  ((-5,0))
+  The value of a:  a=1
+  Opens up:  a>0
+  Shift left:  5
+   FlowCE answer: (x+5)^2
+== canonical_form(x^2-x+1/4)   [ok, 9 steps]
+  Group the x terms:  (x^2-x)+1/4
+  Half the x coefficient, squared:  (-1/2)^2=1/4
+  Add it and subtract it:  (x^2-x+1/4)-1/4+1/4
+  Write the perfect square:  (x-1/2)^2-1/4+1/4
+  Combine the numbers:  (x-1/2)^2
+  The vertex:  ((1/2,0))
+  The value of a:  a=1
+  Opens up:  a>0
+  Shift right:  1/2
+   FlowCE answer: (x-1/2)^2
+== canonical_form(2x^2-8x+5)   [ok, 12 steps]
+  Factor a out of the x terms:  2*(x^2-4*x)+5
+  Half the x coefficient, squared:  (-4/2)^2=4
+  Add it and subtract it:  2*(x^2-4*x+4-4)+5
+  Write the perfect square:  2*((x-2)^2-4)+5
+  Distribute:  2*(x-2)^2-8+5
+  Combine the numbers:  2*(x-2)^2-3
+  The vertex:  ((2,-3))
+  The value of a:  a=2
+  Vertical stretch:  2
+  Opens up:  a>0
+  Shift right:  2
+  Shift down:  3
+   FlowCE answer: 2*(x-2)^2-3
+== canonical_form(3x^2+12x+7)   [ok, 12 steps]
+  Factor a out of the x terms:  3*(x^2+4*x)+7
+  Half the x coefficient, squared:  (4/2)^2=4
+  Add it and subtract it:  3*(x^2+4*x+4-4)+7
+  Write the perfect square:  3*((x+2)^2-4)+7
+  Distribute:  3*(x+2)^2-12+7
+  Combine the numbers:  3*(x+2)^2-5
+  The vertex:  ((-2,-5))
+  The value of a:  a=3
+  Vertical stretch:  3
+  Opens up:  a>0
+  Shift left:  2
+  Shift down:  5
+   FlowCE answer: 3*(x+2)^2-5
+== canonical_form(2x^2+4x-3)   [ok, 12 steps]
+  Factor a out of the x terms:  2*(x^2+2*x)-3
+  Half the x coefficient, squared:  (2/2)^2=1
+  Add it and subtract it:  2*(x^2+2*x+1-1)-3
+  Write the perfect square:  2*((x+1)^2-1)-3
+  Distribute:  2*(x+1)^2-2-3
+  Combine the numbers:  2*(x+1)^2-5
+  The vertex:  ((-1,-5))
+  The value of a:  a=2
+  Vertical stretch:  2
+  Opens up:  a>0
+  Shift left:  1
+  Shift down:  5
+   FlowCE answer: 2*(x+1)^2-5
+== canonical_form(4x^2-8x+1)   [ok, 12 steps]
+  Factor a out of the x terms:  4*(x^2-2*x)+1
+  Half the x coefficient, squared:  (-2/2)^2=1
+  Add it and subtract it:  4*(x^2-2*x+1-1)+1
+  Write the perfect square:  4*((x-1)^2-1)+1
+  Distribute:  4*(x-1)^2-4+1
+  Combine the numbers:  4*(x-1)^2-3
+  The vertex:  ((1,-3))
+  The value of a:  a=4
+  Vertical stretch:  4
+  Opens up:  a>0
+  Shift right:  1
+  Shift down:  3
+   FlowCE answer: 4*(x-1)^2-3
+== canonical_form(5x^2+10x+2)   [ok, 12 steps]
+  Factor a out of the x terms:  5*(x^2+2*x)+2
+  Half the x coefficient, squared:  (2/2)^2=1
+  Add it and subtract it:  5*(x^2+2*x+1-1)+2
+  Write the perfect square:  5*((x+1)^2-1)+2
+  Distribute:  5*(x+1)^2-5+2
+  Combine the numbers:  5*(x+1)^2-3
+  The vertex:  ((-1,-3))
+  The value of a:  a=5
+  Vertical stretch:  5
+  Opens up:  a>0
+  Shift left:  1
+  Shift down:  3
+   FlowCE answer: 5*(x+1)^2-3
+== canonical_form(2x^2+3x+1)   [ok, 12 steps]
+  Factor a out of the x terms:  2*(x^2+3/2*x)+1
+  Half the x coefficient, squared:  ((3/2)/2)^2=9/16
+  Add it and subtract it:  2*(x^2+3/2*x+9/16-9/16)+1
+  Write the perfect square:  2*((x+3/4)^2-9/16)+1
+  Distribute:  2*(x+3/4)^2-9/8+1
+  Combine the numbers:  2*(x+3/4)^2-1/8
+  The vertex:  ((-3/4,-1/8))
+  The value of a:  a=2
+  Vertical stretch:  2
+  Opens up:  a>0
+  Shift left:  3/4
+  Shift down:  1/8
+   FlowCE answer: 2*(x+3/4)^2-1/8
+== canonical_form(3x^2+2x+1)   [ok, 12 steps]
+  Factor a out of the x terms:  3*(x^2+2/3*x)+1
+  Half the x coefficient, squared:  ((2/3)/2)^2=1/9
+  Add it and subtract it:  3*(x^2+2/3*x+1/9-1/9)+1
+  Write the perfect square:  3*((x+1/3)^2-1/9)+1
+  Distribute:  3*(x+1/3)^2-1/3+1
+  Combine the numbers:  3*(x+1/3)^2+2/3
+  The vertex:  ((-1/3,2/3))
+  The value of a:  a=3
+  Vertical stretch:  3
+  Opens up:  a>0
+  Shift left:  1/3
+  Shift up:  2/3
+   FlowCE answer: 3*(x+1/3)^2+2/3
+== canonical_form(2x^2-5x+7)   [ok, 12 steps]
+  Factor a out of the x terms:  2*(x^2-5/2*x)+7
+  Half the x coefficient, squared:  ((-5/2)/2)^2=25/16
+  Add it and subtract it:  2*(x^2-5/2*x+25/16-25/16)+7
+  Write the perfect square:  2*((x-5/4)^2-25/16)+7
+  Distribute:  2*(x-5/4)^2-25/8+7
+  Combine the numbers:  2*(x-5/4)^2+31/8
+  The vertex:  ((5/4,31/8))
+  The value of a:  a=2
+  Vertical stretch:  2
+  Opens up:  a>0
+  Shift right:  5/4
+  Shift up:  31/8
+   FlowCE answer: 2*(x-5/4)^2+31/8
+== canonical_form(6x^2+7x-3)   [ok, 12 steps]
+  Factor a out of the x terms:  6*(x^2+7/6*x)-3
+  Half the x coefficient, squared:  ((7/6)/2)^2=49/144
+  Add it and subtract it:  6*(x^2+7/6*x+49/144-49/144)-3
+  Write the perfect square:  6*((x+7/12)^2-49/144)-3
+  Distribute:  6*(x+7/12)^2-49/24-3
+  Combine the numbers:  6*(x+7/12)^2-121/24
+  The vertex:  ((-7/12,-121/24))
+  The value of a:  a=6
+  Vertical stretch:  6
+  Opens up:  a>0
+  Shift left:  7/12
+  Shift down:  121/24
+   FlowCE answer: 6*(x+7/12)^2-121/24
+== canonical_form(2x^2+8x+8)   [ok, 11 steps]
+  Factor a out of the x terms:  2*(x^2+4*x)+8
+  Half the x coefficient, squared:  (4/2)^2=4
+  Add it and subtract it:  2*(x^2+4*x+4-4)+8
+  Write the perfect square:  2*((x+2)^2-4)+8
+  Distribute:  2*(x+2)^2-8+8
+  Combine the numbers:  2*(x+2)^2
+  The vertex:  ((-2,0))
+  The value of a:  a=2
+  Vertical stretch:  2
+  Opens up:  a>0
+  Shift left:  2
+   FlowCE answer: 2*(x+2)^2
+== canonical_form(3x^2-6x+3)   [ok, 11 steps]
+  Factor a out of the x terms:  3*(x^2-2*x)+3
+  Half the x coefficient, squared:  (-2/2)^2=1
+  Add it and subtract it:  3*(x^2-2*x+1-1)+3
+  Write the perfect square:  3*((x-1)^2-1)+3
+  Distribute:  3*(x-1)^2-3+3
+  Combine the numbers:  3*(x-1)^2
+  The vertex:  ((1,0))
+  The value of a:  a=3
+  Vertical stretch:  3
+  Opens up:  a>0
+  Shift right:  1
+   FlowCE answer: 3*(x-1)^2
+== canonical_form(4x^2+4x+1)   [ok, 11 steps]
+  Factor a out of the x terms:  4*(x^2+x)+1
+  Half the x coefficient, squared:  (1/2)^2=1/4
+  Add it and subtract it:  4*(x^2+x+1/4-1/4)+1
+  Write the perfect square:  4*((x+1/2)^2-1/4)+1
+  Distribute:  4*(x+1/2)^2-1+1
+  Combine the numbers:  4*(x+1/2)^2
+  The vertex:  ((-1/2,0))
+  The value of a:  a=4
+  Vertical stretch:  4
+  Opens up:  a>0
+  Shift left:  1/2
+   FlowCE answer: 4*(x+1/2)^2
+== canonical_form((1/2)x^2+x+3)   [ok, 12 steps]
+  Factor a out of the x terms:  (1/2)*(x^2+2*x)+3
+  Half the x coefficient, squared:  (2/2)^2=1
+  Add it and subtract it:  (1/2)*(x^2+2*x+1-1)+3
+  Write the perfect square:  (1/2)*((x+1)^2-1)+3
+  Distribute:  (1/2)*(x+1)^2-1/2+3
+  Combine the numbers:  1/2*(x+1)^2+5/2
+  The vertex:  ((-1,5/2))
+  The value of a:  a=(1/2)
+  Vertical compression:  1/2
+  Opens up:  a>0
+  Shift left:  1
+  Shift up:  5/2
+   FlowCE answer: (x+1)^2/2+5/2
+== canonical_form((1/2)x^2-2x+1)   [ok, 12 steps]
+  Factor a out of the x terms:  (1/2)*(x^2-4*x)+1
+  Half the x coefficient, squared:  (-4/2)^2=4
+  Add it and subtract it:  (1/2)*(x^2-4*x+4-4)+1
+  Write the perfect square:  (1/2)*((x-2)^2-4)+1
+  Distribute:  (1/2)*(x-2)^2-2+1
+  Combine the numbers:  1/2*(x-2)^2-1
+  The vertex:  ((2,-1))
+  The value of a:  a=(1/2)
+  Vertical compression:  1/2
+  Opens up:  a>0
+  Shift right:  2
+  Shift down:  1
+   FlowCE answer: (x-2)^2/2-1
+== canonical_form((1/3)x^2+2x+4)   [ok, 12 steps]
+  Factor a out of the x terms:  (1/3)*(x^2+6*x)+4
+  Half the x coefficient, squared:  (6/2)^2=9
+  Add it and subtract it:  (1/3)*(x^2+6*x+9-9)+4
+  Write the perfect square:  (1/3)*((x+3)^2-9)+4
+  Distribute:  (1/3)*(x+3)^2-3+4
+  Combine the numbers:  1/3*(x+3)^2+1
+  The vertex:  ((-3,1))
+  The value of a:  a=(1/3)
+  Vertical compression:  1/3
+  Opens up:  a>0
+  Shift left:  3
+  Shift up:  1
+   FlowCE answer: (x+3)^2/3+1
+== canonical_form((2/3)x^2-4x+1)   [ok, 12 steps]
+  Factor a out of the x terms:  (2/3)*(x^2-6*x)+1
+  Half the x coefficient, squared:  (-6/2)^2=9
+  Add it and subtract it:  (2/3)*(x^2-6*x+9-9)+1
+  Write the perfect square:  (2/3)*((x-3)^2-9)+1
+  Distribute:  (2/3)*(x-3)^2-6+1
+  Combine the numbers:  2/3*(x-3)^2-5
+  The vertex:  ((3,-5))
+  The value of a:  a=(2/3)
+  Vertical compression:  2/3
+  Opens up:  a>0
+  Shift right:  3
+  Shift down:  5
+   FlowCE answer: 2*(x-3)^2/3-5
+== canonical_form((1/4)x^2-x-2)   [ok, 12 steps]
+  Factor a out of the x terms:  (1/4)*(x^2-4*x)-2
+  Half the x coefficient, squared:  (-4/2)^2=4
+  Add it and subtract it:  (1/4)*(x^2-4*x+4-4)-2
+  Write the perfect square:  (1/4)*((x-2)^2-4)-2
+  Distribute:  (1/4)*(x-2)^2-1-2
+  Combine the numbers:  1/4*(x-2)^2-3
+  The vertex:  ((2,-3))
+  The value of a:  a=(1/4)
+  Vertical compression:  1/4
+  Opens up:  a>0
+  Shift right:  2
+  Shift down:  3
+   FlowCE answer: (x-2)^2/4-3
+== canonical_form(0.5x^2+x+3)   [ok, 12 steps]
+  Factor a out of the x terms:  (1/2)*(x^2+2*x)+3.0
+  Half the x coefficient, squared:  (2/2)^2=1
+  Add it and subtract it:  (1/2)*(x^2+2*x+1-1)+3.0
+  Write the perfect square:  (1/2)*((x+1)^2-1)+3.0
+  Distribute:  (1/2)*(x+1)^2-1/2+3.0
+  Combine the numbers:  1/2*(x+1)^2+2.5
+  The vertex:  ((-1,2.5))
+  The value of a:  a=(1/2)
+  Vertical compression:  1/2
+  Opens up:  a>0
+  Shift left:  1
+  Shift up:  2.5
+   FlowCE answer: 0.5*(x+1.0)^2+2.5
+== canonical_form((3/2)x^2+3x+1)   [ok, 12 steps]
+  Factor a out of the x terms:  (3/2)*(x^2+2*x)+1
+  Half the x coefficient, squared:  (2/2)^2=1
+  Add it and subtract it:  (3/2)*(x^2+2*x+1-1)+1
+  Write the perfect square:  (3/2)*((x+1)^2-1)+1
+  Distribute:  (3/2)*(x+1)^2-3/2+1
+  Combine the numbers:  3/2*(x+1)^2-1/2
+  The vertex:  ((-1,-1/2))
+  The value of a:  a=(3/2)
+  Vertical stretch:  3/2
+  Opens up:  a>0
+  Shift left:  1
+  Shift down:  1/2
+   FlowCE answer: 3*(x+1)^2/2-1/2
+== canonical_form((1/2)x^2+x+1/2)   [ok, 11 steps]
+  Factor a out of the x terms:  (1/2)*(x^2+2*x)+1/2
+  Half the x coefficient, squared:  (2/2)^2=1
+  Add it and subtract it:  (1/2)*(x^2+2*x+1-1)+1/2
+  Write the perfect square:  (1/2)*((x+1)^2-1)+1/2
+  Distribute:  (1/2)*(x+1)^2-1/2+1/2
+  Combine the numbers:  1/2*(x+1)^2
+  The vertex:  ((-1,0))
+  The value of a:  a=(1/2)
+  Vertical compression:  1/2
+  Opens up:  a>0
+  Shift left:  1
+   FlowCE answer: (x+1)^2/2
+== canonical_form(-x^2+4x+1)   [ok, 11 steps]
+  Factor a out of the x terms:  -(x^2-4*x)+1
+  Half the x coefficient, squared:  (-4/2)^2=4
+  Add it and subtract it:  -(x^2-4*x+4-4)+1
+  Write the perfect square:  -((x-2)^2-4)+1
+  Distribute:  -(x-2)^2+4+1
+  Combine the numbers:  5-(x-2)^2
+  The vertex:  ((2,5))
+  The value of a:  a=-1
+  Reflect over the x-axis: opens down:  a<0
+  Shift right:  2
+  Shift up:  5
+   FlowCE answer: 5-(x-2)^2
+== canonical_form(-x^2-6x-5)   [ok, 11 steps]
+  Factor a out of the x terms:  -(x^2+6*x)-5
+  Half the x coefficient, squared:  (6/2)^2=9
+  Add it and subtract it:  -(x^2+6*x+9-9)-5
+  Write the perfect square:  -((x+3)^2-9)-5
+  Distribute:  -(x+3)^2+9-5
+  Combine the numbers:  4-(x+3)^2
+  The vertex:  ((-3,4))
+  The value of a:  a=-1
+  Reflect over the x-axis: opens down:  a<0
+  Shift left:  3
+  Shift up:  4
+   FlowCE answer: 4-(x+3)^2
+== canonical_form(-2x^2-3x)   [ok, 12 steps]
+  Factor a out of the x terms:  (-2)*(x^2+3/2*x)
+  Half the x coefficient, squared:  ((3/2)/2)^2=9/16
+  Add it and subtract it:  (-2)*(x^2+3/2*x+9/16-9/16)
+  Write the perfect square:  (-2)*((x+3/4)^2-9/16)
+  Distribute:  (-2)*(x+3/4)^2+9/8
+  Combine the numbers:  9/8-2*(x+3/4)^2
+  The vertex:  ((-3/4,9/8))
+  The value of a:  a=-2
+  Vertical stretch:  2
+  Reflect over the x-axis: opens down:  a<0
+  Shift left:  3/4
+  Shift up:  9/8
+   FlowCE answer: 9/8-2*(x+3/4)^2
+== canonical_form(-2x^2+8x-3)   [ok, 12 steps]
+  Factor a out of the x terms:  (-2)*(x^2-4*x)-3
+  Half the x coefficient, squared:  (-4/2)^2=4
+  Add it and subtract it:  (-2)*(x^2-4*x+4-4)-3
+  Write the perfect square:  (-2)*((x-2)^2-4)-3
+  Distribute:  (-2)*(x-2)^2+8-3
+  Combine the numbers:  5-2*(x-2)^2
+  The vertex:  ((2,5))
+  The value of a:  a=-2
+  Vertical stretch:  2
+  Reflect over the x-axis: opens down:  a<0
+  Shift right:  2
+  Shift up:  5
+   FlowCE answer: 5-2*(x-2)^2
+== canonical_form(-3x^2+6x-1)   [ok, 12 steps]
+  Factor a out of the x terms:  (-3)*(x^2-2*x)-1
+  Half the x coefficient, squared:  (-2/2)^2=1
+  Add it and subtract it:  (-3)*(x^2-2*x+1-1)-1
+  Write the perfect square:  (-3)*((x-1)^2-1)-1
+  Distribute:  (-3)*(x-1)^2+3-1
+  Combine the numbers:  2-3*(x-1)^2
+  The vertex:  ((1,2))
+  The value of a:  a=-3
+  Vertical stretch:  3
+  Reflect over the x-axis: opens down:  a<0
+  Shift right:  1
+  Shift up:  2
+   FlowCE answer: 2-3*(x-1)^2
+== canonical_form(-x^2+x)   [ok, 11 steps]
+  Factor a out of the x terms:  -(x^2-x)
+  Half the x coefficient, squared:  (-1/2)^2=1/4
+  Add it and subtract it:  -(x^2-x+1/4-1/4)
+  Write the perfect square:  -((x-1/2)^2-1/4)
+  Distribute:  -(x-1/2)^2+1/4
+  Combine the numbers:  1/4-(x-1/2)^2
+  The vertex:  ((1/2,1/4))
+  The value of a:  a=-1
+  Reflect over the x-axis: opens down:  a<0
+  Shift right:  1/2
+  Shift up:  1/4
+   FlowCE answer: 1/4-(x-1/2)^2
+== canonical_form(-(1/2)x^2+2x+1)   [ok, 12 steps]
+  Factor a out of the x terms:  (-1/2)*(x^2-4*x)+1
+  Half the x coefficient, squared:  (-4/2)^2=4
+  Add it and subtract it:  (-1/2)*(x^2-4*x+4-4)+1
+  Write the perfect square:  (-1/2)*((x-2)^2-4)+1
+  Distribute:  (-1/2)*(x-2)^2+2+1
+  Combine the numbers:  3-1/2*(x-2)^2
+  The vertex:  ((2,3))
+  The value of a:  a=(-1/2)
+  Vertical compression:  1/2
+  Reflect over the x-axis: opens down:  a<0
+  Shift right:  2
+  Shift up:  3
+   FlowCE answer: 3-(x-2)^2/2
+== canonical_form(-x^2-2x-1)   [ok, 10 steps]
+  Factor a out of the x terms:  -(x^2+2*x)-1
+  Half the x coefficient, squared:  (2/2)^2=1
+  Add it and subtract it:  -(x^2+2*x+1-1)-1
+  Write the perfect square:  -((x+1)^2-1)-1
+  Distribute:  -(x+1)^2+1-1
+  Combine the numbers:  -(x+1)^2
+  The vertex:  ((-1,0))
+  The value of a:  a=-1
+  Reflect over the x-axis: opens down:  a<0
+  Shift left:  1
+   FlowCE answer: -(x+1)^2
+== canonical_form(-4x^2+4x-1)   [ok, 11 steps]
+  Factor a out of the x terms:  (-4)*(x^2-x)-1
+  Half the x coefficient, squared:  (-1/2)^2=1/4
+  Add it and subtract it:  (-4)*(x^2-x+1/4-1/4)-1
+  Write the perfect square:  (-4)*((x-1/2)^2-1/4)-1
+  Distribute:  (-4)*(x-1/2)^2+1-1
+  Combine the numbers:  -4*(x-1/2)^2
+  The vertex:  ((1/2,0))
+  The value of a:  a=-4
+  Vertical stretch:  4
+  Reflect over the x-axis: opens down:  a<0
+  Shift right:  1/2
+   FlowCE answer: -4*(x-1/2)^2
+== canonical_form(-(2/3)x^2+4x+5)   [ok, 12 steps]
+  Factor a out of the x terms:  (-2/3)*(x^2-6*x)+5
+  Half the x coefficient, squared:  (-6/2)^2=9
+  Add it and subtract it:  (-2/3)*(x^2-6*x+9-9)+5
+  Write the perfect square:  (-2/3)*((x-3)^2-9)+5
+  Distribute:  (-2/3)*(x-3)^2+6+5
+  Combine the numbers:  11-2/3*(x-3)^2
+  The vertex:  ((3,11))
+  The value of a:  a=(-2/3)
+  Vertical compression:  2/3
+  Reflect over the x-axis: opens down:  a<0
+  Shift right:  3
+  Shift up:  11
+   FlowCE answer: 11-2*(x-3)^2/3
+== canonical_form(2x^2+4x+2)   [ok, 11 steps]
+  Factor a out of the x terms:  2*(x^2+2*x)+2
+  Half the x coefficient, squared:  (2/2)^2=1
+  Add it and subtract it:  2*(x^2+2*x+1-1)+2
+  Write the perfect square:  2*((x+1)^2-1)+2
+  Distribute:  2*(x+1)^2-2+2
+  Combine the numbers:  2*(x+1)^2
+  The vertex:  ((-1,0))
+  The value of a:  a=2
+  Vertical stretch:  2
+  Opens up:  a>0
+  Shift left:  1
+   FlowCE answer: 2*(x+1)^2
+== canonical_form(-3x^2+6x-3)   [ok, 11 steps]
+  Factor a out of the x terms:  (-3)*(x^2-2*x)-3
+  Half the x coefficient, squared:  (-2/2)^2=1
+  Add it and subtract it:  (-3)*(x^2-2*x+1-1)-3
+  Write the perfect square:  (-3)*((x-1)^2-1)-3
+  Distribute:  (-3)*(x-1)^2+3-3
+  Combine the numbers:  -3*(x-1)^2
+  The vertex:  ((1,0))
+  The value of a:  a=-3
+  Vertical stretch:  3
+  Reflect over the x-axis: opens down:  a<0
+  Shift right:  1
+   FlowCE answer: -3*(x-1)^2
+== canonical_form((1/2)x^2+2x+2)   [ok, 11 steps]
+  Factor a out of the x terms:  (1/2)*(x^2+4*x)+2
+  Half the x coefficient, squared:  (4/2)^2=4
+  Add it and subtract it:  (1/2)*(x^2+4*x+4-4)+2
+  Write the perfect square:  (1/2)*((x+2)^2-4)+2
+  Distribute:  (1/2)*(x+2)^2-2+2
+  Combine the numbers:  1/2*(x+2)^2
+  The vertex:  ((-2,0))
+  The value of a:  a=(1/2)
+  Vertical compression:  1/2
+  Opens up:  a>0
+  Shift left:  2
+   FlowCE answer: (x+2)^2/2
+== canonical_form(-(1/4)x^2+x-1)   [ok, 11 steps]
+  Factor a out of the x terms:  (-1/4)*(x^2-4*x)-1
+  Half the x coefficient, squared:  (-4/2)^2=4
+  Add it and subtract it:  (-1/4)*(x^2-4*x+4-4)-1
+  Write the perfect square:  (-1/4)*((x-2)^2-4)-1
+  Distribute:  (-1/4)*(x-2)^2+1-1
+  Combine the numbers:  -1/4*(x-2)^2
+  The vertex:  ((2,0))
+  The value of a:  a=(-1/4)
+  Vertical compression:  1/4
+  Reflect over the x-axis: opens down:  a<0
+  Shift right:  2
+   FlowCE answer: -(x-2)^2/4
+== canonical_form(x^2+x-3/4)   [ok, 10 steps]
+  Group the x terms:  (x^2+x)-3/4
+  Half the x coefficient, squared:  (1/2)^2=1/4
+  Add it and subtract it:  (x^2+x+1/4)-1/4-3/4
+  Write the perfect square:  (x+1/2)^2-1/4-3/4
+  Combine the numbers:  (x+1/2)^2-1
+  The vertex:  ((-1/2,-1))
+  The value of a:  a=1
+  Opens up:  a>0
+  Shift left:  1/2
+  Shift down:  1
+   FlowCE answer: (x+1/2)^2-1
+== canonical_form(x^2-(2/3)x+1/9)   [ok, 9 steps]
+  Group the x terms:  (x^2-2/3*x)+1/9
+  Half the x coefficient, squared:  ((-2/3)/2)^2=1/9
+  Add it and subtract it:  (x^2-2/3*x+1/9)-1/9+1/9
+  Write the perfect square:  (x-1/3)^2-1/9+1/9
+  Combine the numbers:  (x-1/3)^2
+  The vertex:  ((1/3,0))
+  The value of a:  a=1
+  Opens up:  a>0
+  Shift right:  1/3
+   FlowCE answer: (x-1/3)^2
+== canonical_form((3/4)x^2+x+1)   [ok, 12 steps]
+  Factor a out of the x terms:  (3/4)*(x^2+4/3*x)+1
+  Half the x coefficient, squared:  ((4/3)/2)^2=4/9
+  Add it and subtract it:  (3/4)*(x^2+4/3*x+4/9-4/9)+1
+  Write the perfect square:  (3/4)*((x+2/3)^2-4/9)+1
+  Distribute:  (3/4)*(x+2/3)^2-1/3+1
+  Combine the numbers:  3/4*(x+2/3)^2+2/3
+  The vertex:  ((-2/3,2/3))
+  The value of a:  a=(3/4)
+  Vertical compression:  3/4
+  Opens up:  a>0
+  Shift left:  2/3
+  Shift up:  2/3
+   FlowCE answer: 3*(x+2/3)^2/4+2/3
+== canonical_form(x^2+(1/2)x+1)   [ok, 10 steps]
+  Group the x terms:  (x^2+1/2*x)+1
+  Half the x coefficient, squared:  ((1/2)/2)^2=1/16
+  Add it and subtract it:  (x^2+1/2*x+1/16)-1/16+1
+  Write the perfect square:  (x+1/4)^2-1/16+1
+  Combine the numbers:  (x+1/4)^2+15/16
+  The vertex:  ((-1/4,15/16))
+  The value of a:  a=1
+  Opens up:  a>0
+  Shift left:  1/4
+  Shift up:  15/16
+   FlowCE answer: (x+1/4)^2+15/16
+== canonical_form(-x^2+(3/2)x+2)   [ok, 11 steps]
+  Factor a out of the x terms:  -(x^2-3/2*x)+2
+  Half the x coefficient, squared:  ((-3/2)/2)^2=9/16
+  Add it and subtract it:  -(x^2-3/2*x+9/16-9/16)+2
+  Write the perfect square:  -((x-3/4)^2-9/16)+2
+  Distribute:  -(x-3/4)^2+9/16+2
+  Combine the numbers:  41/16-(x-3/4)^2
+  The vertex:  ((3/4,41/16))
+  The value of a:  a=-1
+  Reflect over the x-axis: opens down:  a<0
+  Shift right:  3/4
+  Shift up:  41/16
+   FlowCE answer: 41/16-(x-3/4)^2
+== canonical_form(2x^2+x/3-1)   [ok, 12 steps]
+  Factor a out of the x terms:  2*(x^2+1/6*x)-1
+  Half the x coefficient, squared:  ((1/6)/2)^2=1/144
+  Add it and subtract it:  2*(x^2+1/6*x+1/144-1/144)-1
+  Write the perfect square:  2*((x+1/12)^2-1/144)-1
+  Distribute:  2*(x+1/12)^2-1/72-1
+  Combine the numbers:  2*(x+1/12)^2-73/72
+  The vertex:  ((-1/12,-73/72))
+  The value of a:  a=2
+  Vertical stretch:  2
+  Opens up:  a>0
+  Shift left:  1/12
+  Shift down:  73/72
+   FlowCE answer: 2*(x+1/12)^2-73/72
+== canonical_form(x^2+3)   [NO STEPS, 0 steps]
+   FlowCE answer: x^2+3
+== canonical_form(2x^2+3)   [NO STEPS, 0 steps]
+   FlowCE answer: 2*x^2+3
+== canonical_form(-x^2+4)   [NO STEPS, 0 steps]
+   FlowCE answer: 4-x^2
+== canonical_form(x^2)   [NO STEPS, 0 steps]
+   FlowCE answer: x^2
+== canonical_form(-3x^2)   [NO STEPS, 0 steps]
+   FlowCE answer: -3*x^2
+== canonical_form((1/2)x^2-1)   [NO STEPS, 0 steps]
+   FlowCE answer: x^2/2-1
+== canonical_form(x^2+5x)   [ok, 8 steps]
+  Half the x coefficient, squared:  (5/2)^2=25/4
+  Add it and subtract it:  (x^2+5*x+25/4)-25/4
+  Write the perfect square:  (x+5/2)^2-25/4
+  The vertex:  ((-5/2,-25/4))
+  The value of a:  a=1
+  Opens up:  a>0
+  Shift left:  5/2
+  Shift down:  25/4
+   FlowCE answer: (x+5/2)^2-25/4
+== canonical_form(3x^2-9x)   [ok, 11 steps]
+  Factor a out of the x terms:  3*(x^2-3*x)
+  Half the x coefficient, squared:  (-3/2)^2=9/4
+  Add it and subtract it:  3*(x^2-3*x+9/4-9/4)
+  Write the perfect square:  3*((x-3/2)^2-9/4)
+  Distribute:  3*(x-3/2)^2-27/4
+  The vertex:  ((3/2,-27/4))
+  The value of a:  a=3
+  Vertical stretch:  3
+  Opens up:  a>0
+  Shift right:  3/2
+  Shift down:  27/4
+   FlowCE answer: 3*(x-3/2)^2-27/4
+== canonical_form(-x^2+2x)   [ok, 11 steps]
+  Factor a out of the x terms:  -(x^2-2*x)
+  Half the x coefficient, squared:  (-2/2)^2=1
+  Add it and subtract it:  -(x^2-2*x+1-1)
+  Write the perfect square:  -((x-1)^2-1)
+  Distribute:  -(x-1)^2+1
+  Combine the numbers:  1-(x-1)^2
+  The vertex:  ((1,1))
+  The value of a:  a=-1
+  Reflect over the x-axis: opens down:  a<0
+  Shift right:  1
+  Shift up:  1
+   FlowCE answer: 1-(x-1)^2
+== canonical_form(x^3+3x^2+1)   [NO STEPS, 0 steps]
+   FlowCE answer: "// canonical_form(x^3+3*x^2+1) 
+ Error: Bad Argument Value"
+== canonical_form(3x+1)   [NO STEPS, 0 steps]
+   FlowCE answer: 3*x+1
+== canonical_form(x^2+y^2+2x)   [NO STEPS, 0 steps]
+   FlowCE answer: (x+1)^2+y^2-1
+== canonical_form(x^2+2x*y+y^2)   [NO STEPS, 0 steps]
+   FlowCE answer: (x+y)^2+(4*y^2-(2*y)^2)/4
+== canonical_form(x^2+100x+7)   [ok, 10 steps]
+  Group the x terms:  (x^2+100*x)+7
+  Half the x coefficient, squared:  (100/2)^2=2500
+  Add it and subtract it:  (x^2+100*x+2500)-2500+7
+  Write the perfect square:  (x+50)^2-2500+7
+  Combine the numbers:  (x+50)^2-2493
+  The vertex:  ((-50,-2493))
+  The value of a:  a=1
+  Opens up:  a>0
+  Shift left:  50
+  Shift down:  2493
+   FlowCE answer: (x+50)^2-2493
+== canonical_form(25x^2-30x+10)   [ok, 12 steps]
+  Factor a out of the x terms:  25*(x^2-6/5*x)+10
+  Half the x coefficient, squared:  ((-6/5)/2)^2=9/25
+  Add it and subtract it:  25*(x^2-6/5*x+9/25-9/25)+10
+  Write the perfect square:  25*((x-3/5)^2-9/25)+10
+  Distribute:  25*(x-3/5)^2-9+10
+  Combine the numbers:  25*(x-3/5)^2+1
+  The vertex:  ((3/5,1))
+  The value of a:  a=25
+  Vertical stretch:  25
+  Opens up:  a>0
+  Shift right:  3/5
+  Shift up:  1
+   FlowCE answer: 25*(x-3/5)^2+1
+== canonical_form(x^2-1000x+1)   [ok, 10 steps]
+  Group the x terms:  (x^2-1000*x)+1
+  Half the x coefficient, squared:  (-1000/2)^2=250000
+  Add it and subtract it:  (x^2-1000*x+250000)-250000+1
+  Write the perfect square:  (x-500)^2-250000+1
+  Combine the numbers:  (x-500)^2-249999
+  The vertex:  ((500,-249999))
+  The value of a:  a=1
+  Opens up:  a>0
+  Shift right:  500
+  Shift down:  249999
+   FlowCE answer: (x-500)^2-249999

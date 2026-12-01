@@ -1587,7 +1587,7 @@
       Back to x with a right triangle:  sin(t)=(u/sqrt(5)), cos(t)=(sqrt(-u^2+5)/sqrt(5))
       = integrate(sqrt(-u^2+5),u)=(1/10*(5*u*sqrt(-u^2+5)+25*asin(u/sqrt(5))))
   Substitute back:  integrate(sqrt(-(x-2)^2+5),x)=(1/10*(5*(x-2)*sqrt(-(x-2)^2+5)+25*asin((x-2)/sqrt(5))))
-   FlowCE answer: 5*asin((x-2)/sqrt(5))/2+(x-2)*sqrt(-x^2+4*x+1)/2
+   FlowCE answer: (x-2)*sqrt(-x^2+4*x+1)/2+5*asin((x-2)/sqrt(5))/2
 == integrate(tan(x)^5*sec(x)^3,x)   [ok, 8 steps]
   Substitution:  u=(sec(x)), du=(sin(x)*dx/cos(x)^2)
   = integrate(tan(x)^5*sec(x)^3,x)=(integrate(u^6-2*u^4+u^2,u))
@@ -2618,7 +2618,7 @@
       = du=(-sin(x)*dx), v=(-exp(-x))
       = integrate(-cos(x)*exp(-x),x)=(cos(x)*exp(-x)+integrate(exp(-x)*sin(x),x))
   The integral comes back: solve for it:  integrate(exp(-x)*sin(x),x)=(1/2*(-sin(x)*exp(-x)-cos(x)*exp(-x)))
-   FlowCE answer: -exp(-x)*(cos(x)+sin(x))/2
+   FlowCE answer: -exp(-x)*(sin(x)+cos(x))/2
 == integrate(1/sqrt(9-x^2),x,0,3)   [ok, 3 steps]
   Arcsine formula:  integrate(1/sqrt(9-x^2),x)=(asin(1/3*x))
   Evaluate from a to b:  integrate(1/sqrt(9-x^2),x,0,3)=(asin(1))
@@ -3239,7 +3239,7 @@
       Back to x with a right triangle:  sin(t)=(1/2*u), cos(t)=(1/2*sqrt(-u^2+4))
       = integrate(sqrt(-u^2+4),u)=(1/2*(u*sqrt(-u^2+4)+4*asin(1/2*u)))
   Substitute back:  integrate(sqrt(-(x-2)^2+4),x)=(1/2*((x-2)*sqrt(-(x-2)^2+4)+4*asin(1/2*(x-2))))
-   FlowCE answer: 2*asin((x-2)/2)+(x-2)*sqrt(4*x-x^2)/2
+   FlowCE answer: (x-2)*sqrt(4*x-x^2)/2+2*asin((x-2)/2)
 == integrate(exp(3*x)*cos(4*x),x)   [ok, 7 steps]
   Integration by parts:  u=(cos(4*x)), dv=(exp(3*x)*dx)
   = du=(-4*sin(4*x)*dx), v=(1/3*exp(3*x))
@@ -3319,7 +3319,7 @@
       = integrate(-2*x/(x^2+8)-8/(x^2+8),x)=(-ln(x^2+8)-4*atan(1/4*x*sqrt(2))/sqrt(2))
       = integrate((-2*x-8)/(3*(x^2+8)),x)=(1/3*(-ln(x^2+8)-4*atan(1/4*x*sqrt(2))/sqrt(2)))
   = integrate(5/(3*(x+5))+(-2*x-8)/(3*(x^2+8)),x)=(5/3*ln(abs(x+5))+1/3*(-ln(x^2+8)-4*atan(1/4*x*sqrt(2))/sqrt(2)))
-   FlowCE answer: -4*atan(x/(2*sqrt(2)))/(3*sqrt(2))+5*ln(abs(x+5))/3-ln(x^2+8)/3
+   FlowCE answer: -4*atan(x/(2*sqrt(2)))/(3*sqrt(2))-ln(x^2+8)/3+5*ln(abs(x+5))/3
 == integrate(cos(4*x)*sin(2*x),x)   [ok, 5 steps]
   Trig identity:  cos(4*x)*sin(2*x)=(1/2*sin(6*x)-1/2*sin(2*x))
   Sum rule:  integrate(1/2*sin(6*x)-1/2*sin(2*x),x)=(integrate(1/2*sin(6*x),x)-integrate(1/2*sin(2*x),x))
@@ -3538,7 +3538,7 @@
       Back to x with a right triangle:  sin(t)=(u/(2*sqrt(2))), cos(t)=(sqrt(-u^2+8)/(2*sqrt(2)))
       = integrate(sqrt(-u^2+8),u)=(1/2*(u*sqrt(-u^2+8)+8*asin(u/(2*sqrt(2)))))
   Substitute back:  integrate(sqrt(-(x+1)^2+8),x)=(1/2*((x+1)*sqrt(-(x+1)^2+8)+8*asin((x+1)/(2*sqrt(2)))))
-   FlowCE answer: 4*asin((x+1)/(2*sqrt(2)))+(x+1)*sqrt(-x^2-2*x+7)/2
+   FlowCE answer: (x+1)*sqrt(-x^2-2*x+7)/2+4*asin((x+1)/(2*sqrt(2)))
 == integrate(5*x^(3/2)-9/sqrt(x)+3/x-4,x)   [ok, 6 steps]
   Sum rule:  integrate(5*x^(3/2)-9/sqrt(x)+3/x-4,x)=(integrate(5*x^(3/2),x)-integrate(9/sqrt(x),x)+integrate(3/x,x)+integrate(-4,x))
       Power rule:  integrate(5*x^(3/2),x)=(2*x^(5/2))
@@ -3570,7 +3570,7 @@
       = du=(-4*sin(4*x)*dx), v=(-1/4*exp(-4*x))
       = integrate(-cos(4*x)*exp(-4*x),x)=(1/4*cos(4*x)*exp(-4*x)+integrate(exp(-4*x)*sin(4*x),x))
   The integral comes back: solve for it:  integrate(exp(-4*x)*sin(4*x),x)=(1/2*(-1/4*sin(4*x)*exp(-4*x)-1/4*cos(4*x)*exp(-4*x)))
-   FlowCE answer: -exp(-4*x)*(cos(4*x)+sin(4*x))/8
+   FlowCE answer: -exp(-4*x)*(sin(4*x)+cos(4*x))/8
 == integrate(7*cot(4*x-1),x)   [ok, 1 steps]
   Known integral:  integrate(7*cot(4*x-1),x)=(7/4*ln(abs(sin(4*x-1))))
    FlowCE answer: 7*ln(abs(sin(4*x-1)))/4
@@ -4568,7 +4568,7 @@
   Substitute back:  integrate(((x+2)^2+9)^(-3/2),x)=((x+2)/(9*sqrt((x+2)^2+9)))
    FlowCE answer: (x+2)/(9*sqrt(x^2+4*x+13))
 == integrate(x*sqrt(-8+6*x-x^2),x)   [NO STEPS, 0 steps]
-   FlowCE answer: 3*asin(x-3)/2+(2*x^2-3*x-11)*sqrt(-x^2+6*x-8)/6
+   FlowCE answer: (2*x^2-3*x-11)*sqrt(-x^2+6*x-8)/6+3*asin(x-3)/2
 == integrate((9*x^2+11*x+7)/(x*(x+1)^2),x)   [ok, 6 steps]
   Partial fractions:  (9*x^2+11*x+7)/(x*(x+1)^2)=(7/x-5/(x+1)^2+2/(x+1))
   Sum rule:  integrate(7/x-5/(x+1)^2+2/(x+1),x)=(integrate(7/x,x)-integrate(5/(x+1)^2,x)+integrate(2/(x+1),x))
@@ -4630,7 +4630,7 @@
       Power rule:  integrate(2/x^2,x)=(-2/x)
       Integral of 1/x:  integrate(1/x,x)=(ln(abs(x)))
   = integrate((-x+2)/(x^2+1)-2/x^2+1/x,x)=(-1/2*ln(x^2+1)+2*atan(x)+2/x+ln(abs(x)))
-   FlowCE answer: 2*atan(x)+ln(abs(x))-ln(x^2+1)/2+2/x
+   FlowCE answer: 2*atan(x)-ln(x^2+1)/2+ln(abs(x))+2/x
 == integrate((x^3+x+1)/(x^4-1),x)   [ok, 6 steps]
   Partial fractions:  (x^3+x+1)/(x^4-1)=(3/(4*(x-1))+1/(4*(x+1))-1/(2*(x^2+1)))
   Sum rule:  integrate(3/(4*(x-1))+1/(4*(x+1))-1/(2*(x^2+1)),x)=(integrate(3/(4*(x-1)),x)+integrate(1/(4*(x+1)),x)-integrate(1/(2*(x^2+1)),x))
@@ -4716,7 +4716,7 @@
       Back to x with a right triangle:  sin(t)=(u/sqrt(4+u^2)), cos(t)=(2/sqrt(4+u^2))
       = integrate(sqrt(4+u^2),u)=(1/2*(u*sqrt(4+u^2)+4*ln(1/2*u+1/2*sqrt(4+u^2))))
   Substitute back:  integrate(exp(x)*sqrt(4+exp(2*x)),x)=(1/2*(exp(x)*sqrt(4+exp(x)^2)+4*ln(1/2*exp(x)+1/2*sqrt(4+exp(x)^2))))
-   FlowCE answer: exp(x)*sqrt(exp(x)^2+4)/2+2*ln(exp(x)+sqrt(exp(x)^2+4))
+   FlowCE answer: exp(x)*sqrt(exp(x)^2+4)/2+2*ln(sqrt(exp(x)^2+4)+exp(x))
 == integrate(tan(x)/sqrt(9-cos(x)^2),x)   [ok, 10 steps]
   Substitution:  u=(sqrt(9-cos(x)^2)), du=(sin(x)*cos(x)*dx/sqrt(9-cos(x)^2))
   = integrate(tan(x)/sqrt(9-cos(x)^2),x)=(integrate(-1/(u^2-9),u))
@@ -4817,7 +4817,7 @@
   = integrate(1/(x-10)+1/(x^2+4*x+5),x)=(ln(abs(x-10))+atan(x+2))
   Evaluate from a to b:  integrate((x^2+5*x-5)/((x-10)*(x^2+4*x+5)),x,-1,1)=(ln(abs(1-10))+atan(1+2)-(ln(abs(-1-10))+atan(-1+2)))
   = integrate((x^2+5*x-5)/((x-10)*(x^2+4*x+5)),x,-1,1)=(1/4*(-pi+4*atan(3)+ln(6561/14641)))
-   FlowCE answer: atan(3)-(4*ln(11)+pi)/4+ln(9)  ~ 0.262977
+   FlowCE answer: -(4*ln(11)+pi)/4+atan(3)+ln(9)  ~ 0.262977
 == integrate(exp(5-2*x),x,0,inf)   [ok, 3 steps]
   Known integral:  integrate(exp(5-2*x),x)=(-1/2*exp(5-2*x))
   Improper integral: a limit:  integrate(exp(5-2*x),x,0,+infinity)=(limit(-1/2*exp(5-2*x),x,+infinity)+1/2*exp(5))

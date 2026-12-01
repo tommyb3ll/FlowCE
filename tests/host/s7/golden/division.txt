@@ -1,0 +1,131 @@
+# golden: the exact -S output, times stripped. Written by: bash tests/host/s7/run_s7_tests.sh <binary> --regen (problems: golden/division.in).
+== quo(x^3-2x^2+4,x-3)   [ok, 8 steps]
+   method 1 of 2: long division
+  Divide the leading terms:  (x^3)/(x)=x^2
+  Multiply back and subtract:  (x^3-2*x^2+4)-x^2*(x-3)=x^2+4
+  Divide the leading terms:  (x^2)/(x)=x
+  Multiply back and subtract:  (x^2+4)-x*(x-3)=3*x+4
+  Divide the leading terms:  (3*x)/(x)=3
+  Multiply back and subtract:  (3*x+4)-3*(x-3)=13
+  The remainder's degree is lower: done:  13
+  Check: divisor times quotient, plus remainder:  x^3-2*x^2+4=(x-3)*(x^2+x+3)+13
+   FlowCE answer: x^2+x+3
+== rem(x^3-2x^2+4,x-3)   [ok, 8 steps]
+   method 1 of 2: long division
+  Divide the leading terms:  (x^3)/(x)=x^2
+  Multiply back and subtract:  (x^3-2*x^2+4)-x^2*(x-3)=x^2+4
+  Divide the leading terms:  (x^2)/(x)=x
+  Multiply back and subtract:  (x^2+4)-x*(x-3)=3*x+4
+  Divide the leading terms:  (3*x)/(x)=3
+  Multiply back and subtract:  (3*x+4)-3*(x-3)=13
+  The remainder's degree is lower: done:  13
+  Check: divisor times quotient, plus remainder:  x^3-2*x^2+4=(x-3)*(x^2+x+3)+13
+   FlowCE answer: 13
+== quorem(x^3-2x^2+4,x-3)   [ok, 8 steps]
+   method 1 of 2: long division
+  Divide the leading terms:  (x^3)/(x)=x^2
+  Multiply back and subtract:  (x^3-2*x^2+4)-x^2*(x-3)=x^2+4
+  Divide the leading terms:  (x^2)/(x)=x
+  Multiply back and subtract:  (x^2+4)-x*(x-3)=3*x+4
+  Divide the leading terms:  (3*x)/(x)=3
+  Multiply back and subtract:  (3*x+4)-3*(x-3)=13
+  The remainder's degree is lower: done:  13
+  Check: divisor times quotient, plus remainder:  x^3-2*x^2+4=(x-3)*(x^2+x+3)+13
+   FlowCE answer: [x^2+x+3, 13]
+== quo(x^3-2x^2+4,x-3,x)   [ok, 8 steps]
+   method 1 of 2: long division
+  Divide the leading terms:  (x^3)/(x)=x^2
+  Multiply back and subtract:  (x^3-2*x^2+4)-x^2*(x-3)=x^2+4
+  Divide the leading terms:  (x^2)/(x)=x
+  Multiply back and subtract:  (x^2+4)-x*(x-3)=3*x+4
+  Divide the leading terms:  (3*x)/(x)=3
+  Multiply back and subtract:  (3*x+4)-3*(x-3)=13
+  The remainder's degree is lower: done:  13
+  Check: divisor times quotient, plus remainder:  x^3-2*x^2+4=(x-3)*(x^2+x+3)+13
+   FlowCE answer: x^2+x+3
+== quo(t^3-2t^2+4,t-3,t)   [ok, 8 steps]
+   method 1 of 2: long division
+  Divide the leading terms:  (t^3)/(t)=t^2
+  Multiply back and subtract:  (t^3-2*t^2+4)-t^2*(t-3)=t^2+4
+  Divide the leading terms:  (t^2)/(t)=t
+  Multiply back and subtract:  (t^2+4)-t*(t-3)=3*t+4
+  Divide the leading terms:  (3*t)/(t)=3
+  Multiply back and subtract:  (3*t+4)-3*(t-3)=13
+  The remainder's degree is lower: done:  13
+  Check: divisor times quotient, plus remainder:  t^3-2*t^2+4=(t-3)*(t^2+t+3)+13
+   FlowCE answer: t^2+t+3
+== quo(6x^3-x^2+4,3x+1)   [ok, 8 steps]
+   method 1 of 2: long division
+  Divide the leading terms:  (6*x^3)/(3*x)=2*x^2
+  Multiply back and subtract:  (6*x^3-x^2+4)-2*x^2*(3*x+1)=-3*x^2+4
+  Divide the leading terms:  (-3*x^2)/(3*x)=-x
+  Multiply back and subtract:  (-3*x^2+4)-(-x)*(3*x+1)=x+4
+  Divide the leading terms:  (x)/(3*x)=1/3
+  Multiply back and subtract:  (x+4)-(1/3)*(3*x+1)=11/3
+  The remainder's degree is lower: done:  11/3
+  Check: divisor times quotient, plus remainder:  6*x^3-x^2+4=(3*x+1)*(2*x^2-x+1/3)+11/3
+   FlowCE answer: 2*x^2-x+1/3
+== rem(x^3-8,x-2)   [ok, 7 steps]
+   method 1 of 2: long division
+  Divide the leading terms:  (x^3)/(x)=x^2
+  Multiply back and subtract:  (x^3-8)-x^2*(x-2)=2*x^2-8
+  Divide the leading terms:  (2*x^2)/(x)=2*x
+  Multiply back and subtract:  (2*x^2-8)-2*x*(x-2)=4*x-8
+  Divide the leading terms:  (4*x)/(x)=4
+  Multiply back and subtract:  (4*x-8)-4*(x-2)=0
+  Check: divisor times quotient, plus remainder:  x^3-8=(x-2)*(x^2+2*x+4)
+   FlowCE answer: 0
+== quo(2x^3+3x^2-5x+6,x^2+1)   [ok, 6 steps]
+  Divide the leading terms:  (2*x^3)/(x^2)=2*x
+  Multiply back and subtract:  (2*x^3+3*x^2-5*x+6)-2*x*(x^2+1)=3*x^2-7*x+6
+  Divide the leading terms:  (3*x^2)/(x^2)=3
+  Multiply back and subtract:  (3*x^2-7*x+6)-3*(x^2+1)=-7*x+3
+  The remainder's degree is lower: done:  -7*x+3
+  Check: divisor times quotient, plus remainder:  2*x^3+3*x^2-5*x+6=(x^2+1)*(2*x+3)-7*x+3
+   FlowCE answer: 2*x+3
+== rem(2x^3+3x^2-5x+6,x^2+1)   [ok, 6 steps]
+  Divide the leading terms:  (2*x^3)/(x^2)=2*x
+  Multiply back and subtract:  (2*x^3+3*x^2-5*x+6)-2*x*(x^2+1)=3*x^2-7*x+6
+  Divide the leading terms:  (3*x^2)/(x^2)=3
+  Multiply back and subtract:  (3*x^2-7*x+6)-3*(x^2+1)=-7*x+3
+  The remainder's degree is lower: done:  -7*x+3
+  Check: divisor times quotient, plus remainder:  2*x^3+3*x^2-5*x+6=(x^2+1)*(2*x+3)-7*x+3
+   FlowCE answer: 3-7*x
+== quorem(6x^4-5x^3+x-1,2x^2+x-1)   [ok, 8 steps]
+  Divide the leading terms:  (6*x^4)/(2*x^2)=3*x^2
+  Multiply back and subtract:  (6*x^4-5*x^3+x-1)-3*x^2*(2*x^2+x-1)=-8*x^3+3*x^2+x-1
+  Divide the leading terms:  (-8*x^3)/(2*x^2)=-4*x
+  Multiply back and subtract:  (-8*x^3+3*x^2+x-1)-(-4*x)*(2*x^2+x-1)=7*x^2-3*x-1
+  Divide the leading terms:  (7*x^2)/(2*x^2)=7/2
+  Multiply back and subtract:  (7*x^2-3*x-1)-(7/2)*(2*x^2+x-1)=-13/2*x+5/2
+  The remainder's degree is lower: done:  -13/2*x+5/2
+  Check: divisor times quotient, plus remainder:  6*x^4-5*x^3+x-1=(2*x^2+x-1)*(3*x^2-4*x+7/2)-13/2*x+5/2
+   FlowCE answer: [(6*x^2-8*x+7)/2, (-13*x+5)/2]
+== quo(-x^3+4x-2,x+2)   [ok, 6 steps]
+   method 1 of 2: long division
+  Divide the leading terms:  (-x^3)/(x)=-x^2
+  Multiply back and subtract:  (-x^3+4*x-2)-(-x^2)*(x+2)=2*x^2+4*x-2
+  Divide the leading terms:  (2*x^2)/(x)=2*x
+  Multiply back and subtract:  (2*x^2+4*x-2)-2*x*(x+2)=-2
+  The remainder's degree is lower: done:  -2
+  Check: divisor times quotient, plus remainder:  -x^3+4*x-2=(x+2)*(-x^2+2*x)-2
+   FlowCE answer: 2*x-x^2
+== quo(x^3 - 2x^2 + 4, x - 3)   [ok, 8 steps]
+   method 1 of 2: long division
+  Divide the leading terms:  (x^3)/(x)=x^2
+  Multiply back and subtract:  (x^3-2*x^2+4)-x^2*(x-3)=x^2+4
+  Divide the leading terms:  (x^2)/(x)=x
+  Multiply back and subtract:  (x^2+4)-x*(x-3)=3*x+4
+  Divide the leading terms:  (3*x)/(x)=3
+  Multiply back and subtract:  (3*x+4)-3*(x-3)=13
+  The remainder's degree is lower: done:  13
+  Check: divisor times quotient, plus remainder:  x^3-2*x^2+4=(x-3)*(x^2+x+3)+13
+   FlowCE answer: x^2+x+3
+== quo(x^2,x^3)   [NO STEPS, 0 steps]
+   FlowCE answer: 0
+== quo(t^3-2t^2+4,t-3)   [NO STEPS, 0 steps]
+   FlowCE answer: (t^3-2*t^2+4)/(t-3)
+== quo(x^3+y,x-3)   [NO STEPS, 0 steps]
+   FlowCE answer: x^2+3*x+9
+== quo(x^2+0.5x,x-1)   [NO STEPS, 0 steps]
+   FlowCE answer: x+1.5

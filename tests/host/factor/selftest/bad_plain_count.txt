@@ -1,4 +1,5 @@
 # selftest: fail plain evaluator
-== factor(x^3-x)   [ok, 1 steps]
+== factor(x^3-x)   [ok, 2 steps]
+  Common factor in every term:  x
   Factor out the greatest common factor:  x^3-x=(x*(x^2-1))
    FlowCE answer: x*(x^2-1)

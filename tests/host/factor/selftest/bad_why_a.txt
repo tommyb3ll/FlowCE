@@ -1,0 +1,9 @@
+# selftest: fail the title says a = 1
+== factor(6x^2-13x-28)   [ok, 6 steps]
+  3 terms, a = 1: two numbers:  6*x^2,-13*x,-28
+  Two numbers: product c, sum b:  6*(-28)=-168,8+(-21)=-13
+  = 6*x^2-13*x-28=(6*x^2+8*x-21*x-28)
+  Factor by grouping:  6*x^2-13*x-28=2*x*(3*x+4)-7*(3*x+4)
+  = 6*x^2-13*x-28=(2*x-7)*(3*x+4)
+  Check: multiply the factors:  (2*x-7)*(3*x+4)=(6*x^2-13*x-28)
+   FlowCE answer: (3*x+4)*(2*x-7)

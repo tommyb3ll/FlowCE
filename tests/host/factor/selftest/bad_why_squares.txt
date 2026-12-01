@@ -1,0 +1,6 @@
+# selftest: fail not a difference of two perfect squares
+== factor(x^2-4)   [ok, 3 steps]
+  2 terms: squares, subtracted:  x^2,-5
+  Difference of squares:  x^2-5=x^2-2^2=(x-2)*(x+2)
+  Check: multiply the factors:  (x-2)*(x+2)=(x^2-4)
+   FlowCE answer: (x-2)*(x+2)

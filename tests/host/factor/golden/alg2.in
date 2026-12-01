@@ -1,4 +1,4 @@
-# the nine Algebra 2 methods: the problems of ../corpus_alg2.txt, golden output with SOAP, quadratic-form and check lines
+# the nine Algebra 2 methods (docs/ALG2_STEPS.md): the problems of ../corpus_alg2.txt, golden output with SOAP, quadratic-form and check lines
 factor(6x^2*y+9x*y^2)
 factor(12x^3-18x^2+6x)
 factor(4a^3*b^2+10a^2*b^3)

@@ -1,0 +1,66 @@
+== degree(3x^2-x^5+4)   [ok, 2 steps]
+  Standard form:  -x^5+3*x^2+4
+  Highest power: the degree:  n=5
+   FlowCE answer: 5
+== degree(x^2+1)   [ok, 2 steps]
+  Standard form:  x^2+1
+  Highest power: the degree:  n=2
+   FlowCE answer: 2
+== degree((x+1)^2*(x-3))   [ok, 2 steps]
+  Standard form:  x^3-x^2-5*x-3
+  Highest power: the degree:  n=3
+   FlowCE answer: 3
+== degree(5x-x^3)   [ok, 2 steps]
+  Standard form:  -x^3+5*x
+  Highest power: the degree:  n=3
+   FlowCE answer: 3
+== degree(2x^3+x^3-4)   [ok, 2 steps]
+  Standard form:  3*x^3-4
+  Highest power: the degree:  n=3
+   FlowCE answer: 3
+== degree(x*(x+1)*(x+2)*(x+3))   [ok, 2 steps]
+  Standard form:  x^4+6*x^3+11*x^2+6*x
+  Highest power: the degree:  n=4
+   FlowCE answer: 4
+== degree(4x)   [ok, 2 steps]
+  Standard form:  4*x
+  Highest power: the degree:  n=1
+   FlowCE answer: 1
+== degree(-x^7+x)   [ok, 2 steps]
+  Standard form:  -x^7+x
+  Highest power: the degree:  n=7
+   FlowCE answer: 7
+== degree((x^2+1)^3)   [ok, 2 steps]
+  Standard form:  x^6+3*x^4+3*x^2+1
+  Highest power: the degree:  n=6
+   FlowCE answer: 6
+== degree(x^2+x^2-2x^2+x)   [ok, 2 steps]
+  Standard form:  x
+  Highest power: the degree:  n=1
+   FlowCE answer: 1
+== degree((2x-1)(3x+2))   [ok, 2 steps]
+  Standard form:  6*x^2+x-2
+  Highest power: the degree:  n=2
+   FlowCE answer: 2
+== degree((1/2)x^6-x)   [NO STEPS, 0 steps]
+   FlowCE answer: 6
+== degree(7-x+x^2-x^3+x^4)   [ok, 2 steps]
+  Standard form:  x^4-x^3+x^2-x+7
+  Highest power: the degree:  n=4
+   FlowCE answer: 4
+== degree(x^2-x^2+3x)   [ok, 2 steps]
+  Standard form:  3*x
+  Highest power: the degree:  n=1
+   FlowCE answer: 1
+== degree(3y^4-y+2)   [NO STEPS, 0 steps]
+   FlowCE answer: 0
+== degree(7)   [NO STEPS, 0 steps]
+   FlowCE answer: 0
+== degree(x^2*y+1)   [NO STEPS, 0 steps]
+   FlowCE answer: 2
+== degree(sin(x))   [NO STEPS, 0 steps]
+   FlowCE answer: 0
+== degree(1/x)   [NO STEPS, 0 steps]
+   FlowCE answer: -1
+== degree(x^2+1,x)   [NO STEPS, 0 steps]
+   FlowCE answer: 2

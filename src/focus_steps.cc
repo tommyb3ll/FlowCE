@@ -228,6 +228,27 @@ static int div_able(const char * s, const char * ans) {
   const int ad = !strchr(ans, '/') ? text_deg(ans, ae) >= 0 ? 0 : -1 : as ? text_deg(as + 1, ae) : -1;
   return ad >= 0 && ad < dd;
 }
+// (trinomial-audit) quo(p,d), rem(p,d), quorem(p,d), a third argument the name: polynomials in one name, the
+// top's degree not lower than the bottom's, the bottom not a number (steps.cc qr_steps)
+static int qr_able(const char * s0) {
+  char s[200]; // (spaces dropped: quo(x^3 - 2x^2 + 4, x - 3))
+  unsigned n = 0;
+  for (const char * p = s0; *p; ++p) if (*p != ' ') { if (n == sizeof s - 1) return 0; s[n++] = *p; }
+  s[n] = 0;
+  const char * a = strchr(s, '(') + 1, * e = s + strlen(s) - 1, * c1 = 0, * c2 = 0;
+  int d = 0;
+  for (const char * p = a; p < e; ++p) {
+    if (*p == '(') ++d;
+    else if (*p == ')' && --d < 0) return 0;
+    else if (*p == ',' && !d) { if (c2) return 0; if (c1) c2 = p; else c1 = p; }
+  }
+  int vn = 0;
+  const char * v = names(s, vn, true);
+  if (d || !c1 || *e != ')' || !v || (!c2 && (vn != 1 || *v != 'x'))) return 0; // (quo(t^2,t-1): giac divides by x)
+  if (!one_name(s)) return 0;
+  const int dn = text_deg(a, c1), dd = text_deg(c1 + 1, c2 ? c2 : e);
+  return dn >= 0 && dd >= 1 && dn >= dd;
+}
 // (DeltaCE) inequalities and absolute values (steps.cc ineq_steps, abs_steps): one name, no
 // function but abs; -1: neither (another check's)
 static int ineq_able(const char * s) {
@@ -285,6 +306,72 @@ int focus_steps_able(const char * s, const char * ans) {
   free(d);
   return r;
 }
+// (poly-from-zeros) expand( a product of factors in one letter: (x-3)(x-5), 5(x-2)(x+1), (x-3)^2 ) and
+// pcoeff([zeros]), the chain steps.cc's poly_zeros writes; numbers, i and sqrt( only besides the one letter
+static int zeros_able(const char * s) {
+  const bool pc = starts(s, "pcoeff([");
+  const char * a = s + (pc ? 8 : 7), * e = s + strlen(s) - (pc ? 2 : 1), * v = 0;
+  if (e <= a || *e != (pc ? ']' : ')')) return 0;
+  int d = 0, vn = 0, sum = 0, mul = 0, nf = pc; // (review-fixes: nf the factors or zeros, at most 8 as steps.cc's; a power's exponent 2 to 8 counts them)
+  for (const char * p = a; p < e; ++p) {
+    const char c = *p;
+    if (isalpha((unsigned char)c)) {
+      const char * q = p;
+      while (isalnum((unsigned char)*q) || *q == '_') ++q;
+      const int m = q - p;
+      if ((m == 1 && c == 'i') || (m == 4 && !strncmp(p, "sqrt", 4) && *q == '(')) { if (!d && !pc) return 0; }
+      else {
+        if (pc || (v && (m != vn || strncmp(v, p, m)))) return 0;
+        v = p; vn = m; nf += !d;
+      }
+      p = q - 1;
+    }
+    else if (c == '(') { mul |= !d && p > a; nf += !d && !pc; ++d; }
+    else if (c == ')') { if (--d < 0) return 0; }
+    else if (c == '+' || c == '-') {
+      if (d ? p[-1] != '(' : !pc && p > a && p[-1] != '*') { if (!d) return 0; sum = 1; }
+    }
+    else if (c == '^') {
+      if (pc || !isdigit((unsigned char)p[1])) return 0;
+      if (!d) { if (isdigit((unsigned char)p[2]) || p[1] > '8') return 0; nf += p[1] - '1'; mul = 1; }
+    }
+    else if (c == '/') { if (!isdigit((unsigned char)p[-1]) || !isdigit((unsigned char)p[1])) return 0; }
+    else if (c == '*') mul |= !d;
+    else if (c == ',') { if (!pc) return 0; nf += !d; }
+    else if (!isdigit((unsigned char)c) && c != ' ') return 0;
+    if (pc && c != ' ') mul = 1;
+  }
+  return !d && nf < 9 && (pc ? mul && *a != ',' && strpbrk(a, "123456789i") : v && sum && mul); // (pcoeff([0,0]): x*x, nothing to multiply out)
+}
+// (complex-arith) numbers with i or the root of a negative number (steps.cc cx_steps): digits, + - * / ^ ( ), i,
+// sqrt(-n), conj(, abs(; a power of i any whole number, another base 2 to 4; a+bi alone is done. Names are read
+// whole (pi, sin, i2, ai are names)
+static int cx_able(const char * s) {
+  // (review-fixes: -(2-3i) is worked out, -(3i) is not; whole numbers of 6 digits at most, the calculator's)
+  int ni = 0, sq = 0, ops = s[0] == '-' && s[1] == '(' && !strchr(s + 2, '(') && strchr(s, ')') == s + strlen(s) - 1, pl = 1;
+  for (const char * p = s; *p; ++p) {
+    const char c = *p;
+    if (isdigit((unsigned char)c) || c == ' ' || c == '(' || c == ')') continue;
+    if (c == '+' || c == '-') ops += p > s && !strchr("(^*/+-", p[-1]);
+    else if (c == '*' || c == '/') pl = 0;
+    else if (c == '^') { // a power of i, any; another base, 2 to 4
+      const char * t = p + 1 + (p[1] == '(');
+      pl = 0;
+      if (p > s && p[-1] == 'i') { t += *t == '-'; const char * u = t; while (isdigit((unsigned char)*u)) ++u; if (u == t || u > t + 6) return 0; }
+      else if (*t < '2' || *t > '4' || isdigit((unsigned char)t[1])) return 0;
+    }
+    else if (c == 'i' && !isalnum((unsigned char)p[1]) && p[1] != '_') ++ni;
+    else if (starts(p, "sqrt(-")) {
+      const char * t = p + 6;
+      while (isdigit((unsigned char)*t)) ++t;
+      if (t == p + 6 || t > p + 12 || *t != ')' || p[6] == '0') return 0; // (sqrt(-0) is 0)
+      ++sq; pl = 0; p += 5;
+    }
+    else if (starts(p, "conj(") || starts(p, "abs(")) { pl = 0; p += 3; }
+    else return 0;
+  }
+  return (ni || sq) && !(pl && ni == 1 && ops < 2);
+}
 #ifdef FLOWCE_SERIES
 extern char ti_seq_names[4]; // (tiinput_glue.cc: the sequences' names)
 #endif
@@ -294,6 +381,15 @@ static int steps_able(const char * s, const char * ans) {
   if (isalpha((unsigned char)*s) && (s[1] == '(' || s[1] == '_') && strchr(ti_seq_names, *s)) return 1; // (a_3 of a recurrence: its terms one by one)
 #endif
   if (starts(s, "implicitdiff(")) return 1;
+  // (port30) our commands whose text or answer has a bracket are decided here, before the vectors gate offers
+  // every text with [ or an answer starting with [: pcoeff([zeros]), quorem's [quotient, remainder]
+  if (starts(s, "pcoeff(")) return zeros_able(s);
+  if (starts(s, "quo(") || starts(s, "rem(") || starts(s, "quorem(")) return qr_able(s);
+  if (starts(s, "csolve(") || starts(s, "cfactor(")) { // (complex-zeros) as solve( and factor(: a polynomial in one letter, no decimals, no letter or ( after /
+    if (strchr(s, '[') || strchr(s, '.') || !one_name(s)) return 0; // (port30: csolve(t^2+9=0) is solved in t now, csolve-missing-roots: offered)
+    for (const char * p = s; (p = strchr(p, '/')); ++p) if (isalpha((unsigned char)p[1]) || p[1] == '(') return 0;
+    return alg_able(s + 1);
+  }
 #if defined FLOWCE_VECTORS || defined HOSTGIAC
   { // (M3: vectors, typed or the answer one; their computations and the lines' and curves' forms)
     static const char * const vops[] = {"\xc3\x97", "\xc2\xb7", "proj_", "scal_", "angle(", "pn(", "cross(", "lines(", "tanline(",
@@ -308,6 +404,12 @@ static int steps_able(const char * s, const char * ans) {
     return steps_able(b, ans);
   }
   if (starts(s, "solve(")) { int k = ineq_able(s); if (k >= 0) return k; k = more_able(s); if (k >= 0) return k; }
+  if (starts(s, "degree(")) { // (a polynomial in one letter: no letter or bracket under a /, no second argument)
+    if (strchr(s, ',')) return 0;
+    for (const char * p = s; (p = strchr(p, '/')); ++p) if (isalpha((unsigned char)p[1]) || p[1] == '(') return 0;
+    for (const char * p = s; (p = strchr(p, '^')); ++p) if (!isdigit((unsigned char)p[1])) return 0; // (review-fixes: degree(2^x), not a polynomial)
+    return one_name(s) && strchr(s + 7, 'x'); // (device-qa: the name x, giac's degree is in x: degree(3y^4-y+2) is 0)
+  }
   if (starts(s, "canonical_form(") || starts(s, "propfrac(") || starts(s, "partfrac(")) return one_name(s);
   static const char * const ops[] = {"diff(", "integrate(", "int(", "derive(", "limit(", "series(", "taylor(", "sum(",
                                      "area(", "volume(", "arclength(", "surfacearea(", "average("};
@@ -316,6 +418,8 @@ static int steps_able(const char * s, const char * ans) {
       for (unsigned k = 0; k < sizeof(ops) / sizeof(ops[0]); ++k)
         if (starts(p, ops[k])) return 1;
   if ((starts(s, "solve(") || (starts(s, "factor(") && !strchr(s, '.'))) && alg_able(s)) return 1; // (factor(0.5x^2-2): decimals)
+  if (starts(s, "expand(") && zeros_able(s)) return 1;
+  if (cx_able(s)) return 1;
   if (isalpha((unsigned char)*s) && strchr(s, '(') && steps_user_series(s, contextptr)) return 1; // (f(1) of a series f defined)
   return div_able(s, ans);
 }
@@ -568,6 +672,7 @@ static __attribute__((noinline)) void lay_steps(const char * head, const std::ve
   // left side s[0,eqn) (the lines going on with it have their = under its =)
   unsigned char last[8] = {0}; // the number of the last step at each depth
   SEC = 0; GRP = 1;
+  mi_size_only = true; // (fast-steps) sizes only here: paint lays out what it draws
   y += add_math(head, strlen(head), X, y, W, 2, K_HEAD) + 16;
   if (steps_methods > 1 && *steps_method_name) { // (DeltaCE) the method, F4 the next: a chip under the problem
     const int w = ui_text_width(&ui_tb9, steps_method_name, -1) + ui_text_width(&ui_tb9, "F4", -1) + 20;
@@ -687,6 +792,7 @@ static __attribute__((noinline)) void lay_steps(const char * head, const std::ve
     finish(k0);
   }
   PH = y + 12;
+  mi_size_only = false;
 }
 
 // drawing: the math layouts of the last NCL items drawn are kept while the page is shown (a scroll

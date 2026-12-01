@@ -3,6 +3,9 @@
 // (giac syntax; A, B, C the parts, V the variable, dV and dA their differentials) filled only when
 // the step is shown. The methods share helpers: a rewritten integrand (via), a substitution (sub).
 #if defined FLOWCE_STEPS || defined HOSTGIAC
+#if defined TICE && !defined HOSTGIAC
+#include <time.h> // clock (before giac's first.h, which defines a clock macro)
+#endif
 #include "steps.h"
 #ifdef TICE
 extern "C" volatile unsigned char focus_phase; // focus.cc: timing probe (tools/emu/phases.py)
@@ -48,6 +51,22 @@ enum {
   R_GFORM, R_GAR, R_GSUM, R_GDIV,
   R_KREPL, R_KSIMP, R_KINT2, R_KWOUT, R_KWADD, R_KWP, R_KFOR, R_LRATU, R_SDIV2, R_SCTR, R_SCTR2,
   R_ABSU, R_ICON, R_IPOW, R_SUBV, R_KPMUL, R_LSER, R_LSERL, R_LPOWB, R_LLAWS, R_KWD1, R_KWD2, R_KWLN, R_KWAT, R_KDTERM, R_LGEOI, R_TLET, R_LCMP0, R_LCMPI, R_RDEF, R_QISO, R_QROOT, R_QSQN, R_PCOMB, R_LE1, R_RPAIR, R_TCOEF, R_TADD, R_SWX, R_KSHIFT, R_KCZERO, R_KVALX, R_KVALS, R_GSPLIT, R_GADD, R_SIMPT, R_LALT, R_LALT0, R_LALTN, R_PSUMF, R_ZETA, R_KVALD, R_KCZERO2, R_LNSPLIT, R_SEQT, R_SEQL, R_QCPX,
+  // complex zeros (complex-zeros): csolve, cfactor
+  R_CZNEG, R_CZSQ, R_CZEACH, R_CZ2, R_CZ3, R_CZK, R_CZCNT,
+  // poly-from-zeros
+  R_PZFAC, R_PZPAIR, R_PZMUL, R_PZSTR, R_PZLIST,
+  // synthetic-division
+  R_SYFAC,
+  // completing the square for a quadratic equation (complete-square)
+  R_CSROOT,
+  R_VTA, R_VTSTR, R_VTCMP, R_VTUP, R_VTREF, R_VTL, R_VTR, R_VTU, R_VTD, R_VTSTD, R_VTDEG, // vertex-transform: canonical_form's a and transformations, degree's two steps (VT_* order)
+  R_WDSQ, R_WSUMC, R_WDIFC, R_WPSQ, R_WTWO, R_WSPLIT, R_WGROUP, R_WGCF, // (method-choice: in the order of R_FDSQ..R_FGROUP)
+  // arithmetic with i (complex-arith)
+  R_CXSUB, R_CXGRP, R_CXFOIL, R_CXI2, R_CXCJP, R_CXRAT, R_CXDIV, R_CXPOWI, R_CXSQ, R_CXCONJ, R_CXABS,
+  // review-fixes
+  R_RFSQ, R_RFREF, R_RFSTR, R_RFSIGN,
+  // restore: pcoeff's conjugate theorems
+  R_PZCJ, R_PZIR, R_PZNOT,
 #if defined FLOWCE_VECTORS || defined HOSTGIAC
   R_VGIVEN, R_VL, R_VDOT, R_VCROSS, R_VMAG, R_VTRIG, R_VADD, R_VSMUL, R_VPROJ, R_VSCAL, R_VANG, R_VORTH, R_VPAR, R_VALL, R_VPN, R_VCHK,
   R_VANGD, R_VUNDEF, R_VANS,
@@ -473,6 +492,67 @@ static const rule_t RULES[]={
   {ST("Each term from the one before"),0,T_A},
   {ST("The terms approach L: L = the recurrence at L"),0,T_A},
   {ST("Complex solutions"),ST("sqrt(-1)=i"),T_A},
+  // complex zeros (complex-zeros): csolve, cfactor; A a line written as text
+  {ST("Square root of a negative: sqrt(-1) = i"),ST("sqrt(-k)=i*sqrt(k)"),T_A},
+  {ST("Isolate the square, take square roots"),ST("sqrt(-k)=i*sqrt(k)"),T_A},
+  {ST("Solve the quadratic factor"),0,T_A_is_0},
+  {ST("A double root: it counts twice"),0,T_A},
+  {ST("A triple root: it counts three times"),0,T_A},
+  {ST("A repeated root: once for each factor"),0,T_A},
+  {ST("Fundamental Theorem: degree n, n zeros"),0,T_A}, // (the title shows the degree: steps_title)
+  // poly-from-zeros
+  {ST("Write a factor for each zero"),0,T_A},
+  {ST("Conjugates come in pairs: multiply first"),0,T_A},
+  {ST("Multiply two factors"),0,T_A},
+  {ST("Stretch factor"),0,T_A},
+  {ST("Coefficients, highest power first"),0,T_A},
+  // synthetic-division
+  {ST("The remainder is 0: the divisor is a factor"),0,T_A},
+  // completing the square for a quadratic equation (complete-square)
+  {ST("Take the square root of both sides"),0,T_A},
+  // vertex-transform: canonical_form's a and transformations, degree's two steps (VT_* order)
+  {ST("The value of a"),0,T_A},
+  {ST("Vertical stretch"),0,T_A},
+  {ST("Vertical compression"),0,T_A},
+  {ST("Opens up"),0,T_A},
+  {ST("Reflect over the x-axis: opens down"),0,T_A},
+  {ST("Shift left"),0,T_A},
+  {ST("Shift right"),0,T_A},
+  {ST("Shift up"),0,T_A},
+  {ST("Shift down"),0,T_A},
+  {ST("Standard form"),0,T_A},
+  {ST("Highest power: the degree"),0,T_A},
+  // method-choice: why a factoring method is used (factor(...) only); A the terms (or the common factor)
+  {ST("2 terms: squares, subtracted"),0,T_A},
+  {ST("2 terms: cubes, added"),0,T_A},
+  {ST("2 terms: cubes, subtracted"),0,T_A},
+  {ST("3 terms: ends squares, middle 2ab"),0,T_A},
+  {ST("3 terms, a = 1: two numbers"),0,T_A},
+  {ST("3 terms, a not 1: ac method"),0,T_A},
+  {ST("4 terms: grouping"),0,T_A},
+  {ST("Common factor in every term"),0,T_A},
+  // arithmetic with i (complex-arith)
+  {ST("Distribute the minus sign"),0,T_A},
+  {ST("Add real parts and imaginary parts"),0,T_A},
+  {ST("Multiply term by term (FOIL)"),0,T_A},
+  {ST("Replace i^2 by -1"),ST("i^2=-1"),T_A},
+  {ST("Product of conjugates"),ST("(a+bi)(a-bi)=a^2+b^2"),T_A},
+  {ST("Top and bottom times the conjugate"),0,T_A},
+  {ST("Write as a+bi"),0,T_A},
+  {ST("Powers of i repeat every 4"),ST("i^4=1"),T_A},
+  {ST("Root of a negative number"),ST("sqrt(-a)=i*sqrt(a)"),T_A},
+  {ST("Conjugate: change the sign of bi"),ST("conj(a+bi)=a-bi"),T_A},
+  {ST("Absolute value"),ST("abs(a+bi)=sqrt(a^2+b^2)"),T_A},
+  // review-fixes: completing the square, (x+h)^2 = R < 0; poly-from-zeros' negative number in front; the factors
+  // written as the answer's (two names: the steps' main name is not giac's)
+  {ST("A square is never negative: no real solution"),0,T_A_0},
+  {ST("Reflection"),0,T_A},
+  {ST("Stretch factor and reflection"),0,T_A},
+  {ST("Write it with the answer's signs"),ST("a-b=-(b-a)"),T_A},
+  // restore: pcoeff's conjugate theorems
+  {ST("Complex Conjugate Root Theorem"),ST("a+b*i,a-b*i"),T_A},
+  {ST("Irrational Conjugate Theorem"),ST("a+sqrt(b),a-sqrt(b)"),T_A},
+  {ST("Not listed: only the given zeros are used"),0,T_A},
 #if defined FLOWCE_VECTORS || defined HOSTGIAC
   {SP("The vectors"),0,T_A},
   {SP(""),0,T_A},
@@ -555,7 +635,14 @@ static int rel_of(const gen & e){ for (int r=1;r<=4;++r) if (e.is_symb_of_sommet
 static int flip(int r){ return r?(r+1)%4+1:0; } // (< and >, <= and >=)
 static const char * const RELT[5]={"=","<","<=",">",">="};
 
-const char * steps_title(const step_t & s){ static char t[ST_MAX+1]; return st_unpack(RULES[s.rule].title,t); } // (till the next call: the steps page copies it)
+// (port30) the vertex-transform words are rules of their own (R_VTA..R_VTDEG, 16-bit rule numbers); the
+// Fundamental Theorem's title shows the degree, b (complex-zeros): its packed text unpacked, then the digits put in
+const char * steps_title(const step_t & s){
+  static char t[ST_MAX+1];
+  st_unpack(RULES[s.rule].title,t); // (till the next call: the steps page copies it)
+  if (s.rule==R_CZCNT && s.b.type==_INT_ && s.b.val>0 && s.b.val<10) t[28]=t[31]=char('0'+s.b.val); // ("Fundamental Theorem: degree n, n zeros")
+  return t;
+}
 int steps_method,steps_methods; // (DeltaCE, steps.h)
 const char * steps_method_name="";
 bool steps_answer(const std::vector<step_t> & v,gen & r){ // (DeltaCE)
@@ -730,10 +817,12 @@ gen steps_epow(const gen & g,GIAC_CONTEXT){
 static NOINL gen rn(const gen & g){ return bigp(g)?g:steps_epow(ratnormal(g,CTX),CTX); }
 // the radicands of g's fractional powers (normal over two of them, giac's algebraic extensions, took
 // 4.7 MB and 20 s on the PC for sqrt(sin x)/(sqrt(sin x)+sqrt(cos x)); ratnormal over one leaves
-// sqrt(3)^2 or x+2x: normal for it)
+// sqrt(3)^2 or x+2x: normal for it). A radicand under two roots counts twice: normal of x^(1/3)+x^(1/6)
+// or x^(1/2)+x^(1/4) is instant on the PC, minutes on the calculator, where its memory ran out and
+// the app quit (the steps of the integral of (x^4+1)/(x^6+1), u = x^6+1: (u-1)^(1/3) and (u-1)^(1/6))
 static NOINL int nrad(const gen & g){
   vecteur rs,ps=lop(g,at_pow);
-  for (const_iterateur it=ps.begin();it!=ps.end();++it){ const gen & a=it->_SYMBptr->feuille; if (a.type==_VECT && a[1].type==_FRAC && !equalposcomp(rs,a[0])) rs.push_back(a[0]); }
+  for (const_iterateur it=ps.begin();it!=ps.end();++it){ const gen & a=it->_SYMBptr->feuille; if (a.type==_VECT && a[1].type==_FRAC){ const gen k=makevecteur(a[0],a[1]._FRACptr->den); if (!equalposcomp(rs,k)) rs.push_back(k); } }
   return rs.size();
 }
 // ratnormal, then normal if shorter over one radicand: 3/(8x^2 sqrt(x)), not (x+2x)/(8x^2 sqrt(x) x)
@@ -4457,6 +4546,15 @@ gen steps_app(const gen & g,const char ** msg,GIAC_CONTEXT){
 
 static NOINL gen el_norm(const gen & g);
 static NOINL bool poly_quo(const gen & e,gen & n,gen & d); // (DeltaCE, below: a division typed)
+static NOINL gen cc(const gen & g); // (complex-arith, below: the problem as its lines write it)
+static NOINL gen cfx(const gen & g);
+// (device-qa) i, or the square root of a negative number, in g: arithmetic with i, its problem as typed (giac
+// evaluates (3+2i)/(1-4i) at once: the page's heading was its value)
+static NOINL bool cxin(const gen & g){
+  const vecteur v=lop(g,at_sqrt);
+  EACH(it,v) if (spos(-arg(*it))) return true;
+  return has_i(g);
+}
 // the problem as typed (mergek without its rewrites: one denominator, 1/(n(n+2)), not 1/n/(n+2))
 static NOINL bool dsubst(const gen & g,gen & F,gen & x,gen & n,gen & a); // (below)
 #if defined FLOWCE_VECTORS || defined HOSTGIAC
@@ -4480,15 +4578,24 @@ gen steps_problem(const gen & input0,GIAC_CONTEXT){
     const gen & e=input.is_symb_of_sommet(at_propfrac)?(arg(input).type==_VECT?arg(input,0):arg(input)):input;
     if (poly_quo(e,n,d)) return SYM2(at_prod,n,SYM(at_inv,d));
   }
-  if (input.is_symb_of_sommet(at_factor) || input.is_symb_of_sommet(at_canonical_form) || input.is_symb_of_sommet(at_propfrac) || input.is_symb_of_sommet(at_partfrac)){ ctx_=contextptr; return ev(arg(input).type==_VECT?arg(input,0):arg(input)); } // (the polynomial; F4's forms: the expression)
-  if (input.is_symb_of_sommet(at_solve) && lop(input,at_derive).empty() && lop(input,at_integrate).empty() && lop(input,at_limit).empty() && lop(input,at_sum).empty()){ // the equation, its sides as giac writes them
+  if (input.is_symb_of_sommet(at_factor) || input.is_symb_of_sommet(at_cfactor) || input.is_symb_of_sommet(at_canonical_form) || input.is_symb_of_sommet(at_propfrac) || input.is_symb_of_sommet(at_partfrac)){ ctx_=contextptr; return ev(arg(input).type==_VECT?arg(input,0):arg(input)); } // (the polynomial; F4's forms: the expression)
+  if ((input.is_symb_of_sommet(at_solve) || input.is_symb_of_sommet(at_csolve)) && lop(input,at_derive).empty() && lop(input,at_integrate).empty() && lop(input,at_limit).empty() && lop(input,at_sum).empty()){ // the equation, its sides as giac writes them
     ctx_=contextptr;
     gen e=arg(input).type==_VECT?arg(input,0):arg(input);
     if (!lop(e,at_log10).empty() || !lop(e,at_logb).empty()) return el_norm(e); // (DeltaCE: log(x) as typed, not ln(x)/ln(10))
     return e.is_symb_of_sommet(at_equal) || rel_of(e)?symbolic(e._SYMBptr->sommet,makesequence(ev(arg(e,0)),ev(arg(e,1)))):ev(e); // (DeltaCE: 3x-5 < 7, not 7 > 3x-5)
   }
   if (input.is_symb_of_sommet(at_equal) || rel_of(input)){ ctx_=contextptr; if (!lop(input,at_logb).empty()) return el_norm(input); return symbolic(input._SYMBptr->sommet,makesequence(ev(arg(input,0)),ev(arg(input,1)))); } // (DeltaCE: typed alone; a log with its base as typed, log_2(x+1) = 3, not ln(x+1)/ln(2) = 3)
-  ctx_=contextptr; raw_=true;
+  if (input.is_symb_of_sommet(at_pcoeff)){ // (poly-from-zeros: the list of zeros as typed; restore: 2-3i, not 2-(3i))
+    ctx_=contextptr;
+    if (arg(input).type!=_VECT) return input;
+    vecteur v=*arg(input)._VECTptr;
+    EACHW(it,v) *it=cxin(*it)?cfx(cc(*it)):ev(*it); // (1-sqrt(2), not 1-(sqrt(2)))
+    return SYM(at_pcoeff,gen(v,arg(input).subtype));
+  }
+  ctx_=contextptr;
+  if (lidnt(input).empty() && cxin(input)) return cfx(cc(input)); // (device-qa: arithmetic with i)
+  raw_=true;
   gen in=input;
   if (is(in,at_of) && arg(in).type==_VECT && arg(in)._VECTptr->size()==2 && arg(in,1).type==_VECT){ // area(x-x^2,...): the arguments too
     vecteur w=*arg(in,1)._VECTptr;
@@ -4600,6 +4707,10 @@ static NOINL void PL(int r,const char * f,const gen & a,const gen & b=zero,const
 }
 static NOINL bool negp(const gen & g){ return pr(g)[0]=='-'; } // (printed with a minus sign: -2, -x+1)
 static NOINL void qline(const gen & q,const gen & a,const gen & b){ PL(R_ALINE,"%0=(%1)*(%2)",q,a,b); } // (x^2-1=(x-1)*(x+1))
+static unsigned char cplx_; // (complex-zeros) 1 csolve, 2 cfactor: the complex roots of a quadratic, below
+static NOINL bool cz_form(const gen & a,const gen & b,const gen & d);
+static bool cs_top_; // the equation is typed alone (not a step of another): eq_quadratic offers completing the square
+static NOINL bool cs_solve(const gen & p);
 // x = (n +- sqrt(d))/e with d < 0: no real solution, the complex ones (the console's answer): sqrt(d) as
 // i sqrt(-d), the real and the imaginary parts apart, the two solutions (x^2 = -9: x = +-sqrt(-9) = +-3i;
 // x^2+2x+5 = 0: x = (-2 +- sqrt(-16))/2 = (-2 +- 4i)/2 = -1 +- 2i)
@@ -4615,7 +4726,7 @@ static NOINL void q_complex(const gen & n,const gen & e,const gen & d){
 static NOINL bool eq_quadratic(const gen & L,const gen & R){
   gen p=ev(expand(ev(L-R),CTX));
   if (is_strictly_positive(-co(p,2),CTX)) p=ev(expand(ev(R-L),CTX)); // (to the side where x^2 is positive: x^2-3x-2 = 0)
-  if (is_zero(co(p,1))){ // x^2 = q: the square root of both sides (1+x^2 = 1.25: x^2 = 0.25, x = +-0.5), not the formula
+  if (is_zero(co(p,1)) && !cplx_){ // x^2 = q: the square root of both sides (1+x^2 = 1.25: x^2 = 0.25, x = +-0.5), not the formula (port30: csolve, cfactor keep our chain, cz_form)
     const gen q=ev(-co(p,0)/co(p,2));
     if (!(R==q && L==SYM2(at_pow,X,2))) PL(R_QISO,"%0^2=%1",X,q); // (not as typed: sin(x)^2 = 1/4)
     if (is_strictly_positive(-q,CTX)){ PL(R_QSQN,"%0^2=%1<0",X,q); q_complex(0,1,q); return true; }
@@ -4633,12 +4744,20 @@ static NOINL bool eq_quadratic(const gen & L,const gen & R){
     p=evxm(k,p);
     S(R_ACONT,p);
   }
+  if (cs_top_){ // (typed alone, with an x term: F4's other method)
+    cs_top_=false;
+    if (!is_zero(co(p,1))){
+      steps_methods=2;
+      steps_method_name=steps_method%2?"completing the square":"quadratic formula";
+      if (steps_method%2) return cs_solve(p);
+    }
+  }
   const gen a=co(p,2),b=co(p,1),c=co(p,0),d=ev(b*b-4*a*c);
   S(R_QABC,a,b,c);
   // x = (-(b) +- sqrt(b^2-4ac))/(2a), the values as they are
   PL(R_QFORM,is_zero(b)?"%0=(~sqrt(0^2-4*#1*#2))/(2*#1)":"%0=(-#3~sqrt(#3^2-4*#1*#2))/(2*#1)",X,a,c,b);
   PL(R_QDISC,"#0^2-4*#1*#2=%3",b,a,c,d);
-  if (spos(-d)){ S(R_QNONE,d); q_complex(evn(b),evm(2,a),d); return true; }
+  if (spos(-d)){ if (cplx_) return cz_form(a,b,d); S(R_QNONE,d); q_complex(evn(b),evm(2,a),d); return true; } // (port30: csolve, cfactor: our chain to the complex zeros; solve: 3.0's)
   const gen n=evn(b),e=evm(2,a),r=ev(SYM(at_sqrt,d)); // r: sqrt(12) is 2 sqrt(3)
   const bool z=is_zero(n); // (b = 0: +-, not 0 +-)
   PL(R_QSIMP,z?"%0=(~sqrt(%1))/#2":"%0=(%3~sqrt(%1))/#2",X,d,e,n);
@@ -4699,6 +4818,7 @@ static NOINL bool others(const gen & g){
   return false;
 }
 static NOINL vecteur coeffs(const gen & q){ gen c=_coeff(makesequence(q,X),CTX); return c.type==_VECT?*c._VECTptr:vecteur(); }
+static NOINL bool nodisc(const vecteur & c){ return c.size()==3 && spos(ev(4*c[0]*c[2]-c[1]*c[1])); } // a quadratic (its coefficients) with no real zero
 static NOINL bool root_of(const gen & c,int k,gen & r){ // c = r^k: a whole number or fraction, or a monomial (4x^2y^2: 2xy) (k = 3: signed)
   if (c.type==_FRAC){
     gen a,b;
@@ -4839,6 +4959,7 @@ static NOINL bool trinomial(const gen & q,const vecteur & c,vecteur & rep){
   const gen d=ev(B*B-4*A*C); // no whole numbers: the roots, if real (x^2+9: prime)
   if (!spos(d)) return false;
   const gen r=ev(SYM(at_sqrt,d)),e=evm(2,A),n0=evn(B),P=ratq(n0,e),Q=nrm(ev(ab(r/e)));
+  if (!withsqrt(CTX) && r.type!=_INT_ && r.type!=_FRAC) return false; // (factor(p) over the integers, as in class: 2x^2-3 stays)
   PL(R_FQUAD,is_zero(n0)?"%0=(~sqrt(%2))/#3":"%0=(%1~sqrt(%2))/#3",X,n0,d,e);
   if (is_zero(P)){ // +- q: (x+q)(x-q)
     PL(R_ALINE,"%0=-%1,%0=%1",X,Q);
@@ -4900,18 +5021,39 @@ static NOINL bool rational_root(const gen & q,vecteur & rep){
 }
 // the factor at i in F_ factored further; returns how many factors it became
 static int ffac(unsigned i,int depth);
+static NOINL bool cf_split(const gen & f,vecteur & rep);
+// ---- method-choice: why the method that was just written is used (factor(...) itself only). The terms are
+// counted in the line, the title says what they are: the step goes before the method's first line.
+static NOINL void why(const vecteur & tm,size_t i){
+  while (i<out_->size() && (*out_)[i].rule==R_FQFORM) ++i; // (the substitution u first)
+  if (!alg2_ || i>=out_->size()) return;
+  step_t s=(*out_)[i];
+  int r=s.rule;
+  if (r==R_FREORD) r=R_FGROUP; // (the terms rearranged for grouping)
+  if (r<R_FDSQ || r>R_FGROUP || tm.size()!=(r<R_FPSQ?2u:r<R_FGROUP?3u:4u)) return; // (the formula, a rational root: their titles say why; -x^2+9 by the ac method: not 3 terms)
+  std::string t;
+  for (unsigned j=0;j<tm.size();++j){ if (j) t+=","; t+=pr(tm[j]); }
+  s.rule=R_WDSQ+r-R_FDSQ; s.a=txt(t); s.b=zero; s.c=zero;
+  out_->insert(out_->begin()+i,&s,&s+1);
+}
 static int ffac1(unsigned i,int depth){
   const gen q=(*F_)[i];
   if (depth>6 || ctrl_c || interrupted) return 1;
   vecteur tm,rep; // (the terms of the expanded polynomial: counted here, once)
-  flat(at_plus,ev(nrm(q)),tm); // (normal: the sum of its monomials; expand leaves 2x+(3+x)y+6)
   const vecteur c=coeffs(q);
-  const int n=c.size()-1,terms=tm.size();
   const bool multi=others(q); // (a name in the coefficients: no rational root; x only there, or in one term: grouping alone)
+  if (c.size()==2 && !multi && isnum(c[0])) return 1; // (fast-steps) a x + b, a a number: x in one term, no method below (grouping needs it in two); normal of x+1-i*sqrt(3) took 2 s on the calculator
+  flat(at_plus,ev(nrm(q)),tm); // (normal: the sum of its monomials; expand leaves 2x+(3+x)y+6)
+  const int n=c.size()-1,terms=tm.size();
+  const size_t m0=out_->size();
   if (!((n>=2 && terms==2 && two_terms(q,c,rep))
       || (n>=2 && n%2==0 && !is_zero(c[n]) && ((terms==3 && !is_zero(c[n/2])) || (terms==2 && n==2 && !multi)) && trinomial(q,c,rep))
       || (terms==4 && grouping(q,tm,rep))
-      || (!multi && n>=2 && rational_root(q,rep)))) return 1;
+      || (!multi && n>=2 && !nodisc(c) && rational_root(q,rep)) // (fast-steps: no real zero, no rational root: without giac's factor, 1 s on the calculator)
+      || (cplx_==2 && n==2 && cf_split(q,rep)))) return 1; // (complex-zeros: cfactor)
+  if (terms==4 && T0_ && T0_->size()==4 && F_->size()==1 && q==*P0_) tm=*T0_; // (as the grouping lines show them)
+  if (multi && terms==3 && spos(degx(tm[2])-degx(tm[0]))){ const gen t=tm[0]; tm[0]=tm[2]; tm[2]=t; } // (descending powers of the main name, as the reason lists them)
+  why(tm,m0);
   const bool rest=F_->size()>1; // (the polynomial itself: its line was the whole)
   for (unsigned j=F_->size();j-->i+1;) // its copies ((x^2-1)^2) factored alike
     if ((*F_)[j]==q){ F_->erase(F_->begin()+j); F_->insert(F_->begin()+j,rep.begin(),rep.end()); }
@@ -4949,6 +5091,57 @@ static NOINL int nfactors(const gen & g){
   }
   return n;
 }
+// ---------------------------------------------------------------- fast-steps
+// The console worked out the answer before its steps were asked for (csolve(x^6-64=0): 23 s on the
+// calculator, and the steps did it again). csolve, cfactor and factor take it from the text the
+// console shows (steps_ans), parsed, and check their chain against it as they checked it against
+// giac's: csolve's zeros each equal to one of the steps' (exactly), as many as the degree; cfactor's
+// factors the steps' (each exactly); factor's answer equal to the polynomial, as many factors as the
+// steps'. A text that does not pass (none, a decimal, another form): giac's answer, as before.
+const char * steps_ans;
+static NOINL gen ans_of(){ // the console's answer; undef: none (a decimal one passes no exact check)
+  return steps_ans?ev(gen(steps_ans,CTX)):gen(undef);
+}
+static NOINL bool ans_zeros(vecteur & G){ // csolve's: x=2, x=i*sqrt(3)-1 (its order)
+  gen a=ans_of();
+  if (a.type!=_VECT) a=gen(vecteur(1,a),0);
+  EACH(it,*a._VECTptr){
+    if (!is(*it,at_equal) || arg(*it,0)!=X) return false;
+    G.push_back(arg(*it,1));
+  }
+  return !G.empty();
+}
+// factor(p)'s answer, for the count of its factors: factor(...) itself, the console's when it is p with as many
+// factors as fs; an equation's (csolve(x^4-81=0): giac's factor took 10 s on the calculator), fs when each is
+// irreducible over the reals (a x + b, a quadratic with no real zero: giac's factor splits no more); else giac's
+static bool fga_; // (port30) fac_ref took the console's answer (steps_ans): the answer box's text is that answer
+// (port30) the console's text as the box shows it: -(7y-6x^3)(7y+6x^3) parsed, each factor worked out alone and a
+// minus sign in front of the product (its value would fold the sign into a factor: (6x^3-7y)(6x^3+7y))
+static NOINL gen shown_of(const gen & g){
+  if (is(g,at_neg)){ const gen u=shown_of(arg(g)); return is(u,at_neg)?arg(u):SYM(at_neg,u); }
+  if (g.is_symb_of_sommet(at_prod) && arg(g).type==_VECT){
+    vecteur v=*arg(g)._VECTptr;
+    bool n=false;
+    EACHW(it,v){ *it=shown_of(*it); if (is(*it,at_neg)){ n=!n; *it=arg(*it); } }
+    const gen r=symbolic(at_prod,gen(v,_SEQ__VECT));
+    return n?SYM(at_neg,r):r;
+  }
+  if (g.is_pow()) return symb_pow(shown_of(arg(g,0)),ev(arg(g,1)));
+  return ev(g);
+}
+static NOINL gen fac_ref(const gen & p,const vecteur & fs){
+  fga_=false;
+  if (alg2_){
+    const gen a=ans_of();
+    if (zr(a-p) && nfactors(a)==nfactors(prodof(fs))){ fga_=true; return a; } // (undef: not 0)
+  }
+  else {
+    bool irr=true;
+    EACH(it,fs){ const vecteur c=coeffs(*it); irr=irr && (c.size()<3 || nodisc(c)); }
+    if (irr) return prodof(fs);
+  }
+  return _factor(p,CTX);
+}
 // p factored with steps (F_: its factors); false if they do not end where giac's factor does. The
 // greatest common factor: the number (the gcd of the numerators over the lcm of the denominators,
 // negative when the leading coefficient is: with several names that coefficient in X is a polynomial
@@ -4958,6 +5151,9 @@ static NOINL int nfactors(const gen & g){
 // (nothing shown) when a coefficient in X is not a number: the steps then fail the check below.
 // Already factored: x+1, 7x (one name), x+y+1, x^2+y^2 (several: nothing to take out, as one name's
 // x^2+1): one line, the prime's.
+static NOINL gen cf_ref(const gen & p); // (restore: giac's cfactor, kept for the last line)
+static gen * fg_; // (answer-signs) giac's factor of the last polynomial fac_steps checked against: the answer's factors
+static NOINL gen fac_ref(const gen & p,const vecteur & fs); // (fast-steps)
 static NOINL bool fac_steps(const gen & p,bool typed=false){
   static vecteur * f;
   static gen * p0;
@@ -4995,13 +5191,38 @@ static NOINL bool fac_steps(const gen & p,bool typed=false){
   const gen r=f->empty()?p:multi?ev(nrm(ratn(p/prodof(*f)))):evx(ratn(p/prodof(*f))); // (as the lines show it)
   if (multi && is_one(r)) return false; // (3xy: a monomial)
   f->push_back(r);
-  if (f->size()>1) S(R_FGCF,SYM2(at_equal,p,prodq(*f)));
+  if (f->size()>1){
+    if (alg2_) PL(R_WGCF,"%0",prodq(vecteur(f->begin(),f->end()-1))); // (method-choice: the common factor, named)
+    S(R_FGCF,SYM2(at_equal,p,prodq(*f)));
+  }
   const size_t m=out_->size();
   ffac(f->size()-1,0);
-  const gen gf=_factor(p,CTX);
+  if (cplx_==2 && out_->size()==m && f->size()==1) return false; // (device-qa: cfactor(x^4+1), nothing explained: no steps, without giac's cfactor, 12 s on the calculator)
+  const gen gf=cplx_==2?cf_ref(p):fac_ref(p,*f); // (complex-zeros: cfactor's)
+  if (!fg_) fg_=new gen;
+  *fg_=gf; // (answer-signs: kept, not computed again)
   if (out_->size()==m && f->size()==1) // prime: x^2+9 (no real roots), x^3+x+1 (the count below says if giac's factor is not p)
-    S(!multi && c.size()==3 && spos(ev(4*c[0]*c[2]-c[1]*c[1]))?R_FPRIME:R_FPRIME2,p);
+    S(!multi && nodisc(c)?R_FPRIME:R_FPRIME2,p);
   return !ctrl_c && !interrupted && nfactors(prodof(*f))==nfactors(gf) && zn(prodof(*f)-p); // (normal: sqrt(2)^2 is 2)
+}
+// ---------------------------------------------------------------- review-fixes
+// the steps' factors may be the answer's negated ((y-x)(y-2x), the answer (x-y)(2x-y); answer-signs: any
+// factor(p), the answer box's G being giac's factor through positive_first as answer.cc prints it:
+// -(xy-2)(xy+2) is (2-xy)(xy+2)); then a last line writes them as the answer does, and the check multiplies
+// those. Each factor that is a sum must equal one of the answer's (or the base of its power); the others
+// follow, the products being equal
+gen positive_first(const gen & g);
+static NOINL void fsign(const gen & G){
+  vecteur b;
+  gen h=is(G,at_neg)?arg(G):G;
+  if (is(h,at_division)) h=arg(h,0); // (answer-signs: (4x^2-4x-1)/4, its denominator a number)
+  flat(at_prod,is(h,at_neg)?arg(h):h,b);
+  EACH(it,*F_){
+    if (!is(*it,at_plus)) continue;
+    bool f=false;
+    EACH(j,b) f|=zn(*it-(j->is_pow()?arg(*j,0):*j));
+    if (!f){ PL(R_RFSIGN,"%0=%1",prodq(*F_),G); F_->assign(1,G); return; }
+  }
 }
 static NOINL bool factor_steps(const gen & input){
   gen e=ev(arg(input).type==_VECT?arg(input,0):arg(input));
@@ -5014,6 +5235,13 @@ static NOINL bool factor_steps(const gen & input){
   if (!fvars(dnm(d)).empty() || !polyf(nmr(d))) return false; // (x^2/2-2: a polynomial too)
   vecteur nt,tt,typed; // (the terms of the polynomial, of the problem, and the problem's when each is a monomial)
   flat(at_plus,ev(nrm(e)),nt);
+  if (ids.size()==2 && nt.size()==3){ // (a homogeneous trinomial in two names: the name with leading coefficient 1 is the main one, as the
+    X=ids[1]; // class takes it (12y^2+x^2+7xy: x, two numbers); else the first name as typed)
+    const vecteur c1=coeffs(e);
+    X=ids[0];
+    const vecteur c0=coeffs(e);
+    if (c0.size()==c1.size() && !is_one(c0[0]) && is_one(c1[0])) X=ids[1];
+  }
   if (nt.size()<2 && coeffs(e).size()>2) return false; // (6x^2: nothing to explain; 7x is "does not factor further")
   flat(at_plus,e0,tt);
   EACH(it,tt){
@@ -5027,16 +5255,25 @@ static NOINL bool factor_steps(const gen & input){
   if (multi) shown=typed.size()==nt.size()?SYMV(at_plus,typed):ev(nrm(e));
   T0_=typed.empty()?0:&typed;
   const size_t m=out_->size();
+  const bool ws=withsqrt(CTX),whole=arg(input).type!=_VECT; // (factor(p): over the integers, as the console answers it; factor(p,sqrt(2)): giac's)
+  if (whole) withsqrt(false,CTX);
   alg2_=true;
   bool ok=fac_steps(shown,multi);
   if (!ok && multi && T0_){ cut(m); ok=fac_steps(shown); } // (the typed first term's sign did not lead to giac's answer)
+  if (ok && !cplx_ && fg_) fsign(fga_?shown_of(gen(steps_ans,CTX)):positive_first(*fg_)); // (review-fixes; answer-signs: every factor(p), giac's factor that fac_steps checked, as the answer box prints it; port30: the console's text as shown when fast-steps took it, -(7y-6x^3)(7y+6x^3): its value would fold the sign in)
   alg2_=false;
+  withsqrt(ws,CTX);
   T0_=0;
   if (ok && out_->size()>m && (*out_)[m].rule!=R_FPRIME && (*out_)[m].rule!=R_FPRIME2) S(R_FCHECK,SYM2(at_equal,prodq(*F_),*P0_)); // (the factors multiplied back)
   return ok && !out_->empty();
 }
 // degree 3 and more: one side, factored, each factor 0, each solved (a quadratic factor left has
 // no real root: the factoring goes as far as the real roots)
+static NOINL vecteur roots_of(const gen & L,const gen & R);
+static NOINL bool cz_seen(unsigned i);
+static NOINL bool cz_fac(const gen & f,vecteur * rts);
+static NOINL bool cz_eq(const gen & a,const gen & b); // (port30: eq_factor, below)
+static NOINL gen cz_list(const vecteur & v);
 static NOINL bool eq_factor(const gen & L,const gen & R){
   gen p=evx(evs(L,R));
   if (!is_zero(R) || !written(p,L)) S(R_QSTD,p);
@@ -5045,7 +5282,7 @@ static NOINL bool eq_factor(const gen & L,const gen & R){
   vecteur none;
   for (unsigned i=0;i<F_->size();++i){
     gen f=(*F_)[i];
-    if (!dep(f) || (i && f==(*F_)[i-1])) continue;
+    if (!dep(f) || (i && (cplx_?cz_seen(i):f==(*F_)[i-1]))) continue; // (csolve: each factor once)
     if (f.is_symb_of_sommet(at_pow)) f=f._SYMBptr->feuille[0]; // (x^2 = 0: x = 0)
     vecteur cf=coeffs(f);
     if (!z.empty()) z+=",";
@@ -5054,11 +5291,30 @@ static NOINL bool eq_factor(const gen & L,const gen & R){
       if (!v.empty()) v+=",";
       v+=pr(X); v+="="; v+=pr(nrm(ratn(-cf[1]/cf[0])));
     }
-    else none.push_back(f);
+    else if (cplx_ || roots_of(f,0).empty()) none.push_back(f); // (csolve: cz_fac solves or refuses every factor left)
+    else return false; // (x^3+6 = 0, x^4-5x^2+2 = 0: real roots that no line here finds: no steps, not "no real solution")
   }
   S(R_FZERO,txt(z));
   if (!v.empty()) S(R_FSOLVE,txt(v));
-  EACH(it,none) S(R_FNOREAL,*it);
+  EACH(it,none){ if (!cplx_) S(R_FNOREAL,*it); else if (!cz_fac(*it,0)) return false; } // (csolve: its complex roots)
+  if (!cplx_ && v.empty() && !none.empty()){ // (port30) solve, no real solution at all: the console answers the complex ones
+    vecteur r,u; // (3.0, answer.cc complex_solutions): each quadratic factor solved as csolve does, then they in the console's order
+    cplx_=1;
+    bool ok=true;
+    EACH(it,none) if (!cz_fac(*it,&r)){ ok=false; break; }
+    cplx_=0;
+    if (!ok) return false; // (x^4+1 = 0: a factor no line here solves: no steps)
+    const gen G=ev(SYM2(at_csolve,SYM2(at_equal,p,zero),X));
+    if (G.type!=_VECT) return false;
+    EACH(g,*G._VECTptr){
+      unsigned k=0;
+      while (k<r.size() && !cz_eq(r[k],*g)) ++k;
+      if (k==r.size()) return false;
+      u.push_back(r[k]);
+    }
+    if (u.size()>6) return false; // (answer.cc complex_solutions: more than six values is "no solution")
+    S(R_BSOL,cz_list(u));
+  }
   return true;
 }
 // a polynomial equation L = R in x (numeric coefficients): its steps by its degree
@@ -6051,7 +6307,10 @@ static NOINL bool eq_steps(const gen & input){
   if (!dep(L) && !dep(R)) return false;
   if (nroots(L)+nroots(R)) return eq_radical(L,R,L,R,0); // (sqrt(x+3) = x-3)
   if (dep(dnm(ratn(L))) || dep(dnm(ratn(R)))) return eq_rational(L,R); // (x/(x-2) = 3)
-  return eq_poly(L,R);
+  cs_top_=true;
+  const bool ok=eq_poly(L,R);
+  cs_top_=false;
+  return ok;
 }
 
 // ---------------------------------------------------------------- F4's forms (DeltaCE)
@@ -6096,7 +6355,7 @@ static NOINL gen cs_quad(const gen & a,const gen & b,const gen & c,bool top){
   const gen s=symb_pow(X+h,plus_two),u=one?s:is_minus_one(a)?symb_neg(s):symb_prod(a,s);
   const gen r=is_zero(k)?u:spos(-a) && spos(k)?SYM2(at_plus,k,u):SYM2(at_plus,u,k);
   if (pr(r)!=pr(txt(t))) S(R_CSCOMB,r);
-  if (top) PL(R_CSVERT,"(%0,%1)",ratn(-h),k); // (inside sqrt(4x-x^2): no vertex)
+  if (top) PL(R_CSVERT,"((%0,%1))",ratn(-h),k); // (inside sqrt(4x-x^2): no vertex; restore: in two parentheses, the page drops one, a point keeps the other)
   return r;
 }
 // every quadratic of g with an x term (sums only below the top, as F4: n(n+2) stays): completed,
@@ -6113,6 +6372,31 @@ static NOINL gen cs_in(const gen & g,bool top){
   EACHW(it,v) *it=cs_in(*it,false);
   return symbolic(g._SYMBptr->sommet,gen(v,arg(g).subtype));
 }
+// ---------------------------------------------------------------- vertex-transform
+// canonical_form(a x^2+b x+c) itself: the value of a, then what turns y=x^2 into a(x-h)^2+k, each
+// only when it applies: stretch or compression by |a|, a<0 reflects (opens down), a>0 opens up, left
+// or right by |h|, up or down by |k|. The words are the rule titles, the amounts the lines.
+enum { VT_A, VT_STR, VT_CMP, VT_UP, VT_REF, VT_L, VT_R, VT_U, VT_D, VT_STD, VT_DEG }; // (R_VTA + these)
+static NOINL void VT(int k,const gen & line){ S(R_VTA+k,line); }
+static NOINL void cs_xform(const gen & e){
+  gen a,b,c;
+  if (!quad(e,a,b,c)) return;
+  const gen h=ratn(-b/(a*plus_two)),k=ratn(c-a*h*h),m=ab(a);
+  VT(VT_A,SYM2(at_equal,txt("a"),a));
+  if (!is_one(m)) VT(spos(m-plus_one)?VT_STR:VT_CMP,m);
+  const bool n=spos(-a);
+  VT(n?VT_REF:VT_UP,txt(n?"a<0":"a>0"));
+  if (!is_zero(h)) VT(spos(h)?VT_R:VT_L,ab(h));
+  if (!is_zero(k)) VT(spos(k)?VT_U:VT_D,ab(k));
+}
+// degree(p), p a polynomial in one variable: p in standard form, then its highest power
+static NOINL bool deg_steps(const gen & input){
+  const gen e=ev(arg(input)); // (degree(p,x): a list, not a polynomial: no steps)
+  if (!one_var(e) || !polyf(e) || is_zero(ev(input))) return false; // (device-qa: giac's degree is in x, degree(3y^4-y+2) is 0: the steps said 4)
+  VT(VT_STD,evx(e));
+  VT(VT_DEG,SYM2(at_equal,txt("n"),degx(e))); // (restore: n=5, not 5: the page drops a last line equal to the answer, and the step had none)
+  return true;
+}
 static NOINL bool cs_steps(const gen & input){
   const gen e=ev(arg(input).type==_VECT?arg(input,0):arg(input));
   if (!one_var(e)) return false;
@@ -6120,6 +6404,47 @@ static NOINL bool cs_steps(const gen & input){
   const gen r=cs_in(e,true);
   if (mark()==m) return false;
   if (out_->front().rule==R_CSIN) S(R_CSBACK,r); // (inside: the whole again)
+  else cs_xform(e);
+  return true;
+}
+// ---------------------------------------------------------------- completing the square: a quadratic equation (complete-square)
+// p = a x^2 + b x + c with integer coefficients, b != 0: the constant to the right, both sides divided
+// by a, half the x coefficient squared added to both, the perfect square, the square root of both
+// sides (+-), x alone; a negative right side ends as the formula's negative discriminant does
+static NOINL bool cs_solve(const gen & p){
+  const gen a=co(p,2),b=co(p,1),c=co(p,0),B=ratq(b,a),h=ratq(B,plus_two),q=ratn(h*h);
+  gen L=p,R=zero;
+  if (!is_zero(c)){
+    if (npos(c)) both(R_ASUB,L,R,c,-1); else both(R_AADD,L,R,evn(c),1);
+    L=evs(L,c); R=evn(c);
+    S(R_ACONT,L,R);
+  }
+  if (!is_one(a)){
+    S(R_ADIV,L,R,a);
+    L=ev(symb_pow(X,plus_two)+evm(B,X)); R=ratq(R,a);
+    S(R_ACONT,L,R);
+  }
+  PL(R_CSHALF,B.type==_FRAC?"(#0/2)^2=%1":"(%0/2)^2=%1",B,q);
+  both(R_AADD,L,R,q,1);
+  R=ratn(R+q);
+  const gen s=X+h;
+  PL(R_CSSQ,"(%0)^2=%1",s,R);
+  const bool cx=spos(-R); // (port30: (x+h)^2 = R < 0: no real solution, then the complex ones, as 3.0's formula goes on to them)
+  if (cx) S(R_RFSQ,R);
+  const bool z=is_zero(R);
+  const gen r=cx?nrm(ev(cst_i*SYM(at_sqrt,ev(-R)))):nrm(ev(SYM(at_sqrt,R))); // (sqrt(-4) as 2i)
+  PL(cx?R_QCPX:R_CSROOT,z?"%0=0":"%0=~sqrt(%1)",s,R);
+  if (!z && !written(r,SYM(at_sqrt,R))) PL(R_ALINE,"%0=~%1",s,r);
+  const gen P=ratn(-h);
+  if (!is_zero(h)){
+    const gen t=line(z?"0":"~%0",r,zero,zero,zero,zero,zero);
+    if (spos(h)) both(R_ASUB,s,t,h,-1); else both(R_AADD,s,t,P,1);
+  }
+  if (z) PL(R_ALINE,"%0=%1",X,P);
+  else {
+    PL(R_ALINE,is_zero(P)?"%0=~%2":"%0=%1~%2",X,P,r);
+    S(R_QTWO,cx?eva(P,r):evs(P,r),cx?evs(P,r):eva(P,r)); // (complex: + first, as the console lists them)
+  }
   return true;
 }
 // long division of a polynomial by one of lower or equal degree: the leading terms divided, the
@@ -6194,7 +6519,7 @@ static NOINL bool div_of(const gen & e0,bool plain){
   unsigned char m[3];
   int k=0;
   if (dd==1){
-    if (dn>=1){ m[k++]=0; m[k++]=1; }
+    if (dn>=1){ m[k++]=0; if (dn<12) m[k++]=1; } // (synthetic-division: synth_steps' limit, 12 coefficients)
     if (common) m[k++]=2;
   }
   else {
@@ -6270,9 +6595,29 @@ static NOINL bool synth_steps(const gen & n,const gen & d,bool plain){
     PL(R_SYDIVA,"(%0)/#1=%2",Q,a,Q2);
     Q=Q2;
   }
-  PL(R_DCHECK,"%0=(%1)*(%2)%3",n,d,Q,txt(sg(R)));
+  PL(is_zero(R)?R_SYFAC:R_DCHECK,"%0=(%1)*(%2)%3",n,d,Q,txt(sg(R))); // (synthetic-division: remainder 0, the factors)
   if (plain && !is_zero(R)) div_answer(Q,R,d);
   return true;
+}
+// (trinomial-audit) quo(p,d), rem(p,d), quorem(p,d[,x]) for polynomials in one variable (x, or the name given): the
+// division's steps, long division only (synthetic division is another task's); the console's answer is the box
+static NOINL bool qr_steps(const gen & input){
+  const gen & a=arg(input);
+  if (a.type!=_VECT || a._VECTptr->size()<2 || a._VECTptr->size()>3) return false;
+  const gen n0=ev(a[0]),d0=ev(a[1]);
+  if (!one_var(SYM2(at_plus,n0,d0)) || X!=(a._VECTptr->size()==3?a[2]:gen(identificateur("x")))) return false; // (quo(t^2,t-1): giac divides by x)
+  const gen n=evx(n0),d=evx(d0);
+  int dn,dd;
+  lead(n,dn); lead(d,dd);
+  if (!polyf(n,true) || !polyf(d,true) || dd<1 || dn<dd) return false;
+  vecteur cf=coeffs(n);
+  const vecteur cd=coeffs(d);
+  cf.insert(cf.end(),cd.begin(),cd.end());
+  EACH(it,cf) if (it->type!=_INT_) return false; // (whole numbers: what the gate reads; 0.5x and x/2 are not offered)
+  const bool sy=dd==1 && dn<12,s2=sy && steps_method%2; // (synthetic-division: by x - c, the second method)
+  steps_methods=sy?2:1;
+  steps_method_name=s2?"synthetic division":"long division";
+  return s2?synth_steps(n,d,false):long_steps(n,d,false);
 }
 // p factored, its factoring steps a part below (none when it does not factor: x-3)
 static NOINL gen fac_part(const gen & p){
@@ -6487,6 +6832,690 @@ static NOINL bool impl_steps(const gen & input){
   const gen r=negp(d)?SYM2(at_prod,nrm(-n),SYM(at_inv,nrm(-d))):r0; // (as implicitdiff: no -(...) below)
   if (!is_one(A)){ S(R_ADIV,l,mB,A); S(R_ACONT,Yp,r); }
   return true;
+}
+
+// ---------------------------------------------------------------- complex zeros (complex-zeros)
+// csolve(p = 0[, x]) for a polynomial in one name with whole or fraction coefficients, as Algebra 2
+// finds its zeros (Fundamental Theorem of Algebra): factored (eq_factor's lines), each factor 0, each
+// solved; a quadratic with no real root by square roots (x^2 = -9: x = +-3i) or by the formula carried
+// on past the negative discriminant (sqrt(-36) = 6i), its roots n +- bi or (n +- bi)/e reduced; then the
+// zeros counted against the degree, a repeated one named. cfactor(p): factor's lines, each quadratic
+// with no real root solved so and split by its roots (ffac1). Only when the zeros (the factors) are the
+// console's and nothing is left unexplained (a cubic factor with no rational root: no steps).
+static NOINL bool isint(const gen & g){ return g.type==_INT_ || g.type==_ZINT; }
+// sqrt(D) = k sqrt(m), D a positive whole number
+static NOINL void cz_sq(const gen & D,gen & k,gen & m){
+  vecteur f;
+  flat(at_prod,ev(SYM(at_sqrt,D)),f);
+  k=1; m=1;
+  EACH(it,f){ if (isnum(*it)) k=evm(k,*it); else if (it->is_pow()) m=arg(*it,0); } // (sqrt(3): 3^(1/2))
+}
+// k i sqrt(m) as written: 3*i, i*sqrt(3), 2*i*sqrt(3)
+static NOINL gen cz_ib(const gen & k,const gen & m){
+  vecteur f;
+  if (!is_one(k)) f.push_back(k);
+  f.push_back(cst_i);
+  if (!is_one(m)) f.push_back(ev(SYM(at_sqrt,m)));
+  return prodof(f);
+}
+static NOINL gen cz_neg(const gen & B){ return B==cst_i?evn(B):SYM(at_neg,B); } // (-i: -(i) as a negation)
+// the roots of a x^2 + b x + c (whole numbers, a > 0, d = b^2-4ac < 0), (-b +- sqrt(d))/(2a) with
+// sqrt(d) = k i sqrt(m), reduced by the common factor of -b, k and 2a: n +- B, or (n +- B)/e; show (b
+// not 0): their lines
+static NOINL void cz_r(const gen & a,const gen & b,const gen & d,bool show,gen & r1,gen & r2){
+  gen k,m;
+  cz_sq(evn(d),k,m);
+  gen n=evn(b),e=evm(2,a);
+  const gen g=gcd(gcd(n,k),e),B0=cz_ib(k,m);
+  if (show){ PL(R_CZNEG,"sqrt(%0)=%1",d,B0); PL(R_ALINE,"%0=(%1~%2)/%3",X,n,B0,e); }
+  n=evq(n,g); e=evq(e,g);
+  const gen B=cz_ib(evq(k,g),m),ie=SYM(at_inv,e);
+  if (show && !is_one(g)) PL(R_ALINE,is_one(e)?"%0=%1~%2":"%0=(%1~%2)/%3",X,n,B,e);
+  r1=is_zero(n)?B:SYM2(at_plus,n,B); r2=SYM2(at_plus,n,cz_neg(B));
+  if (!is_one(e)){ r1=SYM2(at_prod,r1,ie); r2=SYM2(at_prod,r2,ie); }
+  if (is_zero(n)) r2=cz_neg(r1); // (-i*sqrt(3)/2)
+}
+static NOINL bool cz_form(const gen & a,const gen & b,const gen & d){ gen r1,r2; cz_r(a,b,d,true,r1,r2); return true; }
+// a quadratic f with no real root solved (show: its lines), its two roots pushed on rts; with real
+// roots (not shown: for the count) those, as giac writes them
+static NOINL bool cz_quad(const gen & f,bool show,vecteur & rts){
+  gen a=co(f,2),b=co(f,1),c=co(f,0),r1,r2;
+  const gen k=lcd(a,b,c,0);
+  a=evm(a,k); b=evm(b,k); c=evm(c,k);
+  if (!npos(a)){ a=evn(a); b=evn(b); c=evn(c); }
+  if (!isint(a) || !isint(b) || !isint(c)) return false;
+  const gen d=ev(b*b-4*a*c);
+  if (npos(d)){
+    if (show) return false;
+    const gen r=ev(SYM(at_sqrt,d)),e=evm(2,a),n=evn(b);
+    rts.push_back(nrm(ratq(evs(n,r),e))); rts.push_back(nrm(ratq(eva(n,r),e)));
+    return true;
+  }
+  cz_r(a,b,d,false,r1,r2);
+  rts.push_back(r1); rts.push_back(r2);
+  if (!show) return true;
+  if (!is_zero(b)) return eq_quadratic(f,zero);
+  const gen x2=up(2),K=evq(evn(c),a); // a x^2 = -c, x^2 = K, x = +-sqrt(K)
+  if (is_one(a)) PL(R_CZSQ,"%0=%1",x2,K);
+  else { PL(R_CZSQ,"%0*%1=%2",a,x2,evn(c)); PL(R_ALINE,"%0=%1",x2,K); }
+  PL(R_ALINE,"%0=~sqrt(%1)",X,K);
+  PL(R_ALINE,"%0=~%1",X,r1);
+  return true;
+}
+// a factor that is not linear (eq_factor in csolve, ffac1 in cfactor) solved: a quadratic (else no steps)
+static NOINL bool cz_seen(unsigned i){ for (unsigned j=0;j<i;++j) if ((*F_)[j]==(*F_)[i]) return true; return false; }
+static NOINL bool cz_fac(const gen & f,vecteur * rts){
+  vecteur r;
+  if (coeffs(f).size()!=3) return false;
+  if (cplx_==2 || !is_zero(co(f,1))) S(R_CZEACH,f); // (csolve, x^2+9: its line x^2+9=0 is the zero product's)
+  return cz_quad(f,true,rts?*rts:r);
+}
+// (restore) the terms of -r (neg: of r) over e, as written: r a root as cz_r writes it, n+B, (n+B)/e, -B
+static NOINL void cf_terms(const gen & r,bool neg,const gen & e,vecteur & w){
+  if (is(r,at_neg)){ cf_terms(arg(r),!neg,e,w); return; }
+  if (is(r,at_plus)){ EACH(it,*arg(r)._VECTptr) cf_terms(*it,neg,e,w); return; }
+  if (is(r,at_prod) && arg(r).type==_VECT && arg(r)._VECTptr->size()==2 && is(arg(r,1),at_inv)){ cf_terms(arg(r,0),neg,arg(arg(r,1)),w); return; }
+  gen u=r;
+  if (isnum(u)){ if (!neg) u=evn(u); u=evq(u,e); }
+  else{
+    if (!is_one(e)){ // k i sqrt(m)/e with k/e reduced: i, i sqrt(3)/2
+      vecteur f,g;
+      flat(at_prod,u,f);
+      gen k=1;
+      EACH(it,f) if (isnum(*it)) k=evm(k,*it); else g.push_back(*it);
+      k=evq(k,e);
+      if (!is_one(nmr(k))) g.insert(g.begin(),nmr(k));
+      u=prodof(g);
+      if (!is_one(dnm(k))) u=SYM2(at_prod,u,SYM(at_inv,dnm(k)));
+    }
+    if (!neg) u=isnum(u)?evn(u):SYM(at_neg,u);
+  }
+  w.push_back(u);
+}
+// (restore) x - r with its signs simplified: x+1-2i, x-3/2-3i*sqrt(3)/2
+static NOINL gen cf_lin(const gen & r){ vecteur w(1,X); cf_terms(r,false,1,w); return SYMV(at_plus,w); }
+// cfactor: such a quadratic a x^2 + b x + c is a (x - r1)(x - r2) (b = 0: (x - r1)(x + r1))
+static NOINL bool cf_split(const gen & f,vecteur & rep){
+  vecteur r;
+  if (!cz_fac(f,&r)) return false;
+  const bool b0=is_zero(co(f,1));
+  const gen a=co(f,2),f1=SYM2(at_plus,X,b0?cz_neg(r[0]):SYM(at_neg,r[0])),f2=SYM2(at_plus,X,b0?r[0]:SYM(at_neg,r[1]));
+  const char * t=is_one(a)?"%0=(%2)*(%3)":"%0=%1*(%2)*(%3)";
+  PL(R_NFAC,t,f,a,f1,f2);
+  const gen g1=cf_lin(r[0]),g2=cf_lin(r[1]); // (restore: the signs simplified, x+1-2i)
+  if (pr(g1)!=pr(f1) || pr(g2)!=pr(f2)) PL(R_ALINE,t,f,a,g1,g2);
+  if (!is_one(a)) rep.push_back(a);
+  rep.push_back(g1); rep.push_back(g2);
+  return true;
+}
+static NOINL gen cz_list(const vecteur & v){ // x=a,x=b
+  std::string s;
+  EACH(it,v){ if (!s.empty()) s+=","; s+=pr(X); s+="="; s+=pr(*it); }
+  return txt(s);
+}
+// zeros a = b: told apart by their decimal values, else their difference 0 with the root a name (ratnormal),
+// else normal (device-qa: normal's algebraic extensions of i and a root took seconds a pair on the
+// calculator, csolve(x^6-64=0) over 2 minutes, for 20 ms on the PC)
+static NOINL bool cz_eq(const gen & a,const gen & b){
+  const gen d=evs(a,b);
+  return !(num(ab(evf(sub(d,X,cst_pi))))>1e-6) && (zr(d) || zn(d)); // (fast-steps: factors x+2, x+1+i sqrt(3) told apart by their values at x = pi, no polynomial's zero)
+}
+gen poly_all(const gen & g,gen e,gen x,bool cz); // answer.cc (csolve-missing-roots): giac's csolve, cfactor right
+static NOINL bool cz_match(const vecteur & z,const vecteur & G,const gen & n);
+// the zeros of p (fs: its factors, repeats included) counted against its degree, a repeated one named,
+// in the console's order (giac's csolve); false unless they are the console's zeros
+static NOINL bool cz_count(const gen & p,const vecteur & fs){
+  vecteur z,G;
+  EACH(it,fs){
+    gen f=*it;
+    int m=1;
+    if (!dep(f)) continue;
+    if (f.is_pow()){ if (arg(f,1).type!=_INT_) return false; m=arg(f,1).val; f=arg(f,0); }
+    const vecteur c=coeffs(f);
+    vecteur r;
+    if (c.size()==2) r.push_back(nrm(ratn(-c[1]/c[0])));
+    else if (c.size()!=3 || !cz_quad(f,false,r)) return false;
+    while (m-->0) z.insert(z.end(),r.begin(),r.end());
+  }
+  const gen n=degx(p);
+  if (n.type!=_INT_ || n.val!=(int)z.size()) return false;
+  const size_t m=mark();
+  if (ans_zeros(G) && cz_match(z,G,n)) return true; // (fast-steps: the console's zeros)
+  cut(m);
+  const gen g=poly_all(ev(SYM2(at_csolve,SYM2(at_equal,p,zero),X)),p,X,true); // (csolve-missing-roots: all of them)
+  return g.type==_VECT && cz_match(z,*g._VECTptr,n);
+}
+// (fast-steps) cz_count's check of the zeros z against G (the console's zeros or giac's csolve): each of G one
+// of z (the decimal values of z worked out once, then the exact check on a match), every one of z among them
+static NOINL bool cz_match(const vecteur & z,const vecteur & G,const gen & n){
+  vecteur u,all;
+  const gen zf=evf(gen(z,0));
+  EACH(g,G){
+    int k=0;
+    const gen gf=evf(*g);
+    for (unsigned i=0;i<z.size();++i) if (!(num(ab(evs(zf[i],gf)))>1e-6) && cz_eq(z[i],*g)){ if (!k) u.push_back(z[i]); ++k; }
+    if (!k) return false;
+    for (int j=0;j<k;++j) all.push_back(u.back());
+    if (k>1) S(k==2?R_CZ2:k==3?R_CZ3:R_CZK,cz_list(vecteur(1,u.back())));
+  }
+  if (all.size()!=z.size()) return false; // (giac's zeros are every zero: x^5-x's are not)
+  S(R_CZCNT,cz_list(all),n);
+  if (u.size()<all.size()) S(R_BSOL,cz_list(u));
+  return true;
+}
+static NOINL bool cz_steps(const gen & input){
+  const gen & a=arg(input);
+  gen e=a,v;
+  if (a.type==_VECT){ if (a._VECTptr->size()!=2 || a[1].type!=_IDNT) return false; e=a[0]; v=a[1]; }
+  const bool eq=is(e,at_equal);
+  const gen L=ev(eq?arg(e,0):e),R=ev(eq?arg(e,1):zero),p=evx(evs(L,R));
+  const vecteur ids=fvars(p);
+  if (ids.size()!=1 || (v.type==_IDNT && ids[0]!=v)) return false; // (csolve-missing-roots: csolve(t^2+4=0) is solved for t, answer.cc)
+  X=ids[0];
+  const gen n=degx(p);
+  if (dep(dnm(ratn(L))) || dep(dnm(ratn(R))) || !polyf(p,true) || n.type!=_INT_ || n.val<1) return false;
+  vecteur fs(1,p),r;
+  bool ok;
+  cplx_=1;
+  if (n.val==1) ok=eq_linear(L,R);
+  else if (n.val==2 && is_zero(co(p,1)) && spos(ratq(co(p,0),co(p,2)))){ // a x^2 + c = 0: square roots
+    if (!is_zero(R) || !written(p,L)) S(R_QSTD,p);
+    ok=cz_quad(p,true,r);
+  }
+  else if (n.val==2) ok=eq_quadratic(L,R);
+  else { ok=eq_factor(L,R); if (ok) fs=*F_; }
+  cplx_=0;
+  return ok && (n.val==1 || cz_count(p,fs));
+}
+static gen * cfg_; // (restore) giac's cfactor of the polynomial: the console's factors
+gen positive_first(const gen & g);
+static NOINL bool cf_same(const gen & a,const gen & b);
+static bool cfa_; // (fast-steps) cfg_ is the console's, the same factors as the steps'
+static NOINL gen cf_ref(const gen & p){
+  if (!cfg_) cfg_=new gen;
+  const gen a=ans_of(); // (fast-steps) the console's factors when they are the steps' (giac's cfactor of x^6-64: 19 s)
+  if ((cfa_=cf_same(a,prodq(*F_)))) return *cfg_=a; // (undef: no factor equal)
+  gen g=positive_first(poly_all(ev(SYM(at_cfactor,p)),p,X,false)); // (csolve-missing-roots: the console's, right)
+  vecteur f;
+  flat(at_prod,g,f);
+  if (f.size()>1 && f[0].type==_FRAC && is_one(f[0]._FRACptr->num)) g=SYM2(at_prod,prodof(vecteur(f.begin()+1,f.end())),SYM(at_inv,f[0]._FRACptr->den)); // (1/4*(...): (...)/4, as printed)
+  return *cfg_=g;
+} // (the console's form, answer.cc: (2x+i sqrt(3)+1)(2x-i sqrt(3)+1)/4)
+static NOINL bool cf_same(const gen & a,const gen & b){ // (restore) the same factors in any order (x-2i sqrt(3) is giac's x+2(-i)sqrt(3))
+  vecteur f,g;
+  flat(at_prod,a,f); flat(at_prod,b,g);
+  if (f.size()!=g.size()) return false;
+  EACH(it,f){
+    unsigned k=0;
+    while (k<g.size() && !cz_eq(g[k],*it)) ++k;
+    if (k==g.size()) return false;
+    g.erase(g.begin()+k);
+  }
+  return true;
+}
+// cfactor(p): factor(p)'s steps with the square roots (factor(p,x) keeps them), the quadratics with
+// no real root split too (ffac1), up to giac's cfactor
+static NOINL bool cf_steps(const gen & input){
+  gen a=arg(input),v;
+  if (a.type==_VECT){ if (a._VECTptr->size()!=2) return false; v=a[1]; a=a[0]; } // (review-fixes: cfactor(p,x) as csolve(p,x))
+  const vecteur ids=fvars(ev(a));
+  if (ids.size()!=1 || (!is_zero(v) && ids[0]!=v)) return false;
+  const size_t m=mark();
+  cplx_=2;
+  const bool ok=factor_steps(SYM(at_factor,makesequence(a,zero)));
+  cplx_=0;
+  if (!ok || out_->size()<=m || (*out_)[m].rule==R_FPRIME2) return false; // (x^3+x+1: no steps)
+  // (restore) the factors as the console writes them ((2x-3i)(2x+3i), its number distributed), the last
+  // line before the check, which multiplies them
+  step_t & k=out_->back();
+  if (k.rule==R_FCHECK && !cfa_ && !cf_same(*cfg_,arg(k.a,0))){
+    const gen P=arg(k.a,1);
+    k.a=SYM2(at_equal,*cfg_,P);
+    S(R_ALINE,SYM2(at_equal,P,*cfg_));
+    const size_t n=out_->size()-1;
+    const step_t t=(*out_)[n]; (*out_)[n]=(*out_)[n-1]; (*out_)[n-1]=t;
+  }
+  return true;
+}
+
+// ---------------------------------------------------------------- poly-from-zeros
+// A polynomial in standard form from its zeros, as the class does it: a factor for each zero, a
+// conjugate pair multiplied first ((x-(2+3i))(x-(2-3i)) = (x-2)^2+9), the other factors one at a
+// time, the stretch factor last. expand(factors, a number in front, powers of a factor) and
+// pcoeff([zeros]); the chain ends where giac's answer does, or there are no steps.
+static NOINL bool pzq(const gen & g){ return g.type==_INT_ || g.type==_ZINT || (g.type==_FRAC && pzq(g._FRACptr->num)); } // (a rational number, not (1+2i)/2)
+static NOINL bool pz_split(const gen & g,vecteur & fs,gen & c){ // the polynomial factors of a product, the numbers multiplied in c
+  if (is(g,at_prod) && arg(g).type==_VECT){ EACH(it,*arg(g)._VECTptr) if (!pz_split(*it,fs,c)) return false; return true; }
+  if (g.is_neg()){ c=-c; return pz_split(arg(g),fs,c); }
+  if (!dep(g)){ const gen e=ev(g); c=c*e; return pzq(e); }
+  if (is(g,at_pow) && arg(g,1).type==_INT_ && arg(g,1).val>1 && arg(g,1).val<9){ for (int k=arg(g,1).val;k>0;--k) if (!pz_split(arg(g,0),fs,c)) return false; return true; }
+  fs.push_back(g);
+  return true;
+}
+static NOINL gen pz_r(const gen & r0){ // the zero r as written: a rational part, then the radical
+  gen r=r0;
+  if (nrad(r)==1){ const gen s=sub(r,lop(r,at_pow)[0],zero); if (!is_zero(s)) r=SYM2(at_plus,s,nrm(r-s)); }
+  return r;
+}
+static NOINL gen pz_fac(const gen & r0){ // the factor of the zero r: x-3, x+3, x-(2+3i), x-(1-sqrt(2))
+  const gen r=pz_r(r0);
+  return pr(r).find_first_of("+-",1)==std::string::npos?evx(X-r):SYM2(at_plus,X,SYM(at_neg,r));
+}
+static NOINL bool pz_s(const gen & a){ return is(a,at_neg) && is(arg(a),at_plus); } // (restore) -(1+sqrt(3)), a zero's term
+// (restore) a term times a term as a teacher writes it: x*x = x^2, x*(-(1+sqrt(3))) = -(1+sqrt(3))*x, -2*(-(1+sqrt(3))) = 2*(1+sqrt(3))
+static NOINL gen pz_t(const gen & a,const gen & b){
+  if (pz_s(b) && !pz_s(a)) return pz_t(b,a);
+  if (!pz_s(a)) return evxm(a,b);
+  if (pz_s(b)) return SYM2(at_prod,arg(a),arg(b));
+  vecteur f,g; // b = k m: -(S) k m = (-k) S m, the number first (4(1+sqrt(2))x, -13(1+sqrt(2)))
+  flat(at_prod,b,f);
+  gen k=-1;
+  EACH(it,f) if (isnum(*it)) k=evm(k,*it); else g.push_back(*it);
+  const bool n=spos(-k);
+  if (n) k=evn(k);
+  g.insert(g.begin(),arg(a));
+  if (!is_one(k)) g.insert(g.begin(),k);
+  const gen r=prodof(g);
+  return n?SYM(at_neg,r):r;
+}
+static NOINL void pz_mul(const gen & a,const gen & b,const gen & p){ // a*b = p (the terms times the terms in between, when they are few)
+  vecteur ta,tb,w;
+  flat(at_plus,a,ta); flat(at_plus,b,tb); // (restore: as written, x-(1+sqrt(3)) is two terms, x and -(1+sqrt(3)))
+  EACH(i,ta) EACH(j,tb) w.push_back(pz_t(*i,*j));
+  const gen t=SYMV(at_plus,w);
+  PL(R_PZMUL,w.size()>3 && w.size()<9 && pr(t)!=pr(p)?"#0*#1=%2=%3":"#0*#1=%3",a,b,t,p);
+}
+// the pair (a x+b0)(a x+b1), b0+b1 and b0 b1 rational: with A = a x+(b0+b1)/2 and t = (b0-b1)/2 it is (A+t)(A-t) = A^2-t^2
+static NOINL gen pz_pair(const gen & f,const gen & g,const vecteur & u,const vecteur & v){
+  const gen p=nrm((u[1]+v[1])/2),t=nrm((u[1]-v[1])/2),A=evx(u[0]*X+p),P=evx(f*g),q=negp(t)?evn(t):t;
+  if (is_zero(p)) PL(R_PZPAIR,"#0*#1=$2^2-(%3)^2=%4",f,g,A,q,P);
+  else{
+    PL(R_PZPAIR,"#0*#1=((%2)%3)*((%2)%4)",f,g,A,txt(sg(t)),txt(sg(evn(t))));
+    PL(R_ALINE,"$0^2-(%1)^2=$0^2%2=%3",A,q,txt(sg(evn(nrm(t*t)))),P);
+  }
+  return P;
+}
+// (restore) the zero a+bi (b not 0) or a+sqrt(b) of the list, its conjugate a-bi, a-sqrt(b) not in it (nor
+// before it): the theorem that names the conjugate (real, rational coefficients would have it), then the
+// zeros given, as typed, are used
+static NOINL void pz_cj(const vecteur & zs,unsigned i){
+  const gen r=ev(zs[i]);
+  gen c;
+  const bool cx=has_i(r);
+  if (cx) c=ev(SYM(at_conj,r));
+  else{
+    const vecteur p=lop(r,at_pow);
+    if (p.size()!=1 || arg(p[0],1)!=plus_one_half) return;
+    c=ev(2*sub(r,p[0],zero)-r);
+  }
+  if (zn(c-r)) return;
+  for (unsigned j=0;j<zs.size();++j){ const gen z=ev(zs[j]); if (zn(z-c) || (j<i && zn(z-r))) return; }
+  PL(cx?R_PZCJ:R_PZIR,"%0=%1,%0=%2",X,pz_r(r),pz_r(c));
+  PL(R_PZNOT,"%0=%1",X,pz_r(c));
+}
+static NOINL bool pz_steps(const gen & input){
+  const bool pc=is(input,at_pcoeff);
+  const gen & a=arg(input);
+  vecteur fs,zs,ex,cf,dis;
+  gen c=1;
+  if (pc){ // a factor for each zero (x-3, x+3, x, x-(2+3i))
+    if (a.type!=_VECT) return false;
+    zs=*a._VECTptr;
+    EACH(it,zs){
+      const gen r=ev(*it);
+      if (r.type==_VECT || !fvars(r).empty()) return false;
+      fs.push_back(X-r);
+    }
+  }
+  else{
+    const vecteur ids=fvars(a);
+    if (a.type==_VECT || ids.size()!=1) return false;
+    X=ids[0];
+    if (!pz_split(a,fs,c)) return false;
+  }
+  const unsigned n=fs.size();
+  if (n<1 || n>8) return false;
+  bool sums=false; // (some factor has two terms or more: something to multiply out)
+  EACH(it,fs){
+    if (fvars(*it).size()!=1) return false;
+    ex.push_back(evx(*it));
+    cf.push_back(coeffs(ex.back()));
+    const vecteur & q=*cf.back()._VECTptr;
+    if (q.size()<2) return false;
+    gen h=0;
+    EACH(j,q){ if (dep(*j)) return false; h=h*X+*j; }
+    if (!zn(h-ex.back())) return false; // (a polynomial: its coefficients put back give it)
+    fs[it-fs.begin()]=q.size()==2 && is_one(q[0])?pz_fac(-q[1]):ex.back(); // (x-3, x-(2+3i), x-(1-sqrt(2)): as the zeros' factors; the others as evaluated)
+    int nz=0;
+    EACH(j,q) nz+=!is_zero(*j);
+    sums|=nz>1;
+  }
+  if (!sums) return false;
+  signed char mate[8]; // the conjugate's place: > 0 the first of a pair, -2 the second
+  for (unsigned i=0;i<n;++i) mate[i]=-1;
+  for (unsigned i=0;i<n;++i){
+    const vecteur & u=*cf[i]._VECTptr;
+    if (mate[i]!=-1 || u.size()!=2 || !pzq(u[0]) || pzq(u[1])) continue;
+    for (unsigned j=i+1;j<n;++j){
+      const vecteur & v=*cf[j]._VECTptr;
+      if (mate[j]==-1 && v.size()==2 && v[0]==u[0] && pzq(nrm(u[1]+v[1])) && pzq(nrm(u[1]*v[1]))){ mate[i]=j; mate[j]=-2; break; }
+    }
+  }
+  if (pc){
+    for (unsigned i=0;i<n;++i) pz_cj(zs,i);
+    S(R_PZFAC,SYMV(at_prod,fs));
+  }
+  for (unsigned i=0;i<n;++i){
+    if (mate[i]>0)dis.push_back(pz_pair(fs[i],fs[mate[i]],*cf[i]._VECTptr,*cf[mate[i]]._VECTptr));
+  }
+  for (unsigned i=0;i<n;++i) if (mate[i]==-1) dis.push_back(fs[i]);
+  gen p=dis[0];
+  for (unsigned i=1;i<dis.size();++i){ const gen q=evx(p*dis[i]); pz_mul(p,dis[i],q); p=q; }
+  if (!is_one(c)){ const gen q=evx(c*p); PL(is_minus_one(c)?R_RFREF:spos(c)?R_PZSTR:R_RFSTR,"#0*#1=%2",c,p,q); p=q; } // (review-fixes: c < 0 reflects)
+  gen w=ans_of(); // (fast-steps) expand's: the console's answer when it is p (giac's expand of 5 factors: 1.4 s on the calculator)
+  if (pc || !zn(p-w)) w=ev(input);
+  if (pc){ // the list the console answers: the polynomial with those coefficients
+    if (w.type!=_VECT) return false;
+    gen h=0;
+    EACH(it,*w._VECTptr) h=h*X+*it;
+    w=h;
+    const vecteur r=coeffs(p);
+    std::string l="[";
+    EACH(it,r) l+=pr(*it)+",";
+    l[l.size()-1]=']';
+    S(R_PZLIST,txt(l));
+    S(R_DANS,n>1?p:evx(p)); // (restore: the answer box, the polynomial in standard form; the console's poly1[...] is its list)
+  }
+  return zn(p-w);
+}
+static NOINL bool poly_zeros(const gen & input){
+  const size_t m=mark();
+  if (!pz_steps(input) || out_->size()==m){ cut(m); return false; }
+  return true;
+}
+// ---------------------------------------------------------------- arithmetic with i (complex-arith)
+// Numbers only, i typed: a value is a pair (re, im). A line is an equation written, not evaluated: its terms are
+// built as symbolic products and sums, which giac prints as written (a negative factor in parentheses: cw).
+// cL_ the left side of the lines being written, cP_ the right side written last (a line that says what the one
+// before did is dropped), cT_ the title a first continuation line takes.
+// A part that is not a+bi yet is worked out first (R_PART, a step deeper).
+struct cz { gen r,m; };
+static gen * cL_,* cP_;
+static NOINL gen cfx(const gen & g){ // g as text, -1*i written -i
+  const std::string s=pr(g);
+  std::string t;
+  for (size_t k=0;k<s.size();++k){ t+=s[k]; if (!strncmp(s.c_str()+k,"-1*i",4)) k+=2; }
+  return txt(t);
+}
+static NOINL void CP(int r,const char * f,const gen & a,const gen & b=zero,const gen & c=zero,const gen & d=zero,const gen & e=zero,const gen & g=zero){ // PL, with -1*i written -i
+  S(r,cfx(line(f,a,b,c,d,e,g)));
+}
+static unsigned short cT_;
+static NOINL bool cq(const gen & g){ return g.type==_INT_ || g.type==_ZINT || (g.type==_FRAC && g._FRACptr->num.type<_CPLX); } // (a fraction of whole numbers, not (1+i)/2)
+static NOINL bool chas(const gen & g);
+static NOINL bool cnum(const gen & g,gen & v){ // a number: 3, 1/2
+  v=is(g,at_division) && !chas(g)?ev(g):g; // (a quotient of numbers is one; review-fixes: not 3i/(4i), worked out)
+  return cq(v);
+}
+static NOINL bool cterm(const gen & g,cz & z){ // a number, i, k*i, or their negatives
+  if (cnum(g,z.r)){ z.m=zero; return true; }
+  if (g==cst_i){ z.r=zero; z.m=plus_one; return true; }
+  if (is(g,at_neg) && cterm(arg(g),z)){ z.r=evn(z.r); z.m=evn(z.m); return true; }
+  if (is(g,at_prod) && arg(g).type==_VECT && arg(g)._VECTptr->size()==2){
+    const gen a=arg(g,0),b=arg(g,1);
+    if (cnum(a,z.m) && b==cst_i){ z.r=zero; return true; }
+    if (cnum(b,z.m) && a==cst_i){ z.r=zero; return true; }
+  }
+  return false;
+}
+static NOINL bool csimple(const gen & g,cz & z){ // already a+bi: a real term and an imaginary one
+  if (cterm(g,z)) return true;
+  const bool m=is(g,at_binary_minus);
+  cz p,q;
+  if (!(m || is(g,at_plus)) || arg(g).type!=_VECT || arg(g)._VECTptr->size()!=2 || !cterm(arg(g,0),p) || !cterm(arg(g,1),q)) return false;
+  if (!((is_zero(p.m) && is_zero(q.r)) || (is_zero(p.r) && is_zero(q.m)))) return false;
+  z.r=eva(p.r,m?evn(q.r):q.r); z.m=eva(p.m,m?evn(q.m):q.m);
+  return true;
+}
+static NOINL gen cpl(const vecteur & v){ return v.empty()?zero:v.size()>1?SYMV(at_plus,v):v[0]; } // the sum as written
+static NOINL gen cm(const gen & c,int k){ // c*i^k as written
+  if (!k) return c;
+  const gen t=k>1?txt("i^2"):cst_i;
+  if (k==1 && !isnum(c)){ // (restore) a number, i, then the root, as the console: 4*i*sqrt(3), -5*i*sqrt(2) (not 4*sqrt(3)*i, (-5*sqrt(2))*i)
+    vecteur f,g;
+    flat(at_prod,c,f);
+    gen n=1;
+    EACH(it,f) if (isnum(*it)) n=evm(n,*it); else g.push_back(*it);
+    const bool m=spos(-n);
+    if (m) n=evn(n);
+    g.insert(g.begin(),t);
+    if (!is_one(n)) g.insert(g.begin(),n);
+    const gen r=prodof(g);
+    return m?SYM(at_neg,r):r;
+  }
+  return is_one(c)?t:SYM2(at_prod,c,t);
+}
+static NOINL gen cg(const cz & z){ // a+bi as written
+  vecteur v;
+  if (!is_zero(z.r) || is_zero(z.m)) v.push_back(z.r);
+  if (!is_zero(z.m)) v.push_back(cm(z.m,1));
+  return cpl(v);
+}
+static NOINL gen cpa(const gen & g,const char * t){ std::string s("("); s+=pr(g); s+=')'; s+=t; return txt(s); } // (g)t as a name
+static NOINL gen cw(const gen & g){ return negp(g)?cpa(g,""):g; } // a factor: (-4*i)
+static NOINL gen cc(const gen & g){ // g as the lines write it: a-b as a+(-b), i^n
+  cz z;
+  if (csimple(g,z)) return cg(z);
+  if (g.type!=_SYMB) return g;
+  if (is(g,at_pow) && arg(g,0)==cst_i) return txt("i^"+pr(arg(g,1)));
+  if (arg(g).type!=_VECT) return symbolic(g._SYMBptr->sommet,cc(arg(g)));
+  vecteur v;
+  const vecteur & w=*arg(g)._VECTptr;
+  const bool s=is(g,at_plus) || is(g,at_binary_minus);
+  unsigned k=0; // (restore) the operands a+bi of a sum in parentheses: (2+3i)+(4-5i), not 2+3i+4-5i; the
+  EACH(it,w){   // parser took the first group's into the sum (2, 3i, (4-5i)): a number and an i term before
+    gen c=cc(*it); // groups only are put back in one
+    if (s && csimple(*it,z) && !is_zero(z.r) && !is_zero(z.m)){ c=cpa(c,""); ++k; }
+    v.push_back(c);
+  }
+  cz p,q;
+  if (k && k+2==w.size() && is(g,at_plus) && cterm(w[0],p) && cterm(w[1],q) && is_zero(p.m) && is_zero(q.r) && !is_zero(q.m)){
+    v[1]=cpa(SYM2(at_plus,v[0],v[1]),"");
+    v.erase(v.begin());
+  }
+  return is(g,at_binary_minus)?SYM2(at_plus,v[0],SYM(at_neg,v[1])):symbolic(g._SYMBptr->sommet,gen(v,_SEQ__VECT));
+}
+static NOINL void cset(const gen & L,int r0){ *cL_=L; *cP_=L; cT_=r0; } // the left side; r0 the title of a continuation as first line
+static NOINL void cl(const gen & R,int r){ // L=R, unless it says what the line before did
+  if (R==*cP_) return;
+  CP(cT_ && r==R_ALINE?cT_:r,"%0=%1",*cL_,R);
+  cT_=0; *cP_=R;
+}
+static NOINL bool cx(const gen & g,cz & z);
+static NOINL bool cpart(const gen & x,cz & z){ // x as a+bi: its own steps first
+  if (csimple(x,z)) return true;
+  if (depth_>3) return false;
+  CP(R_PART,"%0",cc(x));
+  ++depth_; const bool ok=cx(x,z); --depth_;
+  return ok;
+}
+static NOINL gen cdt(const gen & a,const gen & b,const gen & c,const gen & d,bool m){ return nrm(m?a*b-c*d:a*b+c*d); } // ab-cd, ab+cd
+struct ct { gen c; bool im; };
+static NOINL int cts(const cz & a,ct * t){ // the terms of a+bi: 1 or 2
+  int n=0;
+  if (!is_zero(a.r) || is_zero(a.m)){ t[n].c=a.r; t[n].im=false; ++n; }
+  if (!is_zero(a.m)){ t[n].c=a.m; t[n].im=true; ++n; }
+  return n;
+}
+// a times b: every term by every term, i^2 = -1, like terms; conjugates: a^2+b^2
+static NOINL cz cmul(const cz & a,const cz & b){
+  cz r;
+  r.r=cdt(a.r,b.r,a.m,b.m,true); r.m=cdt(a.r,b.m,a.m,b.r,false);
+  const gen L=SYM2(at_prod,cg(a),cw(cg(b)));
+  if (!is_zero(a.r) && !is_zero(a.m) && zn(a.r-b.r) && zn(a.m+b.m)){
+    CP(R_CXCJP,"%0=$1^2+$2^2=%3+%4=%5",L,a.r,a.m,cdt(a.r,a.r,zero,zero,false),cdt(a.m,a.m,zero,zero,false),cg(r));
+    return r;
+  }
+  cset(L,R_CXFOIL);
+  ct x[2],y[2];
+  const int nx=cts(a,x),ny=cts(b,y);
+  for (int pass=0;pass<3;++pass){
+    vecteur v;
+    for (int i=0;i<nx;++i) for (int j=0;j<ny;++j){
+      const int k=x[i].im+y[j].im;
+      const gen c=cdt(x[i].c,y[j].c,zero,zero,false);
+      v.push_back(!pass?SYM2(at_prod,cm(x[i].c,x[i].im),cw(cm(y[j].c,y[j].im))):pass>1 && k>1?SYM2(at_prod,c,txt("(-1)")):cm(c,k));
+    }
+    cl(cpl(v),pass?pass>1?R_CXI2:R_ALINE:R_CXFOIL);
+  }
+  cl(cg(r),R_ALINE);
+  return r;
+}
+static NOINL void cfl(const gen & g,vecteur & v){ // the factors of a product (3*i stays one)
+  cz t;
+  if (is(g,at_prod) && arg(g).type==_VECT && !cterm(g,t)){ EACH(it,*arg(g)._VECTptr) cfl(*it,v); }
+  else v.push_back(g);
+}
+static NOINL bool cprod(const gen & g,cz & z){
+  vecteur e,vr,vm;
+  cfl(g,e);
+  for (unsigned k=0;k<e.size();++k){ if (!cpart(e[k],z)) return false; vr.push_back(z.r); vm.push_back(z.m); }
+  const size_t m=out_->size();
+  z.r=vr[0]; z.m=vm[0];
+  for (unsigned k=1;k<e.size();++k){ cz t; t.r=vr[k]; t.m=vm[k]; z=cmul(z,t); }
+  if (out_->size()==m) CP(R_CXFOIL,"%0=%1",cc(g),cg(z)); // (a part's value only: 3*i^5)
+  return true;
+}
+// multiply top and bottom by the conjugate of the bottom (a real bottom: each part divided)
+static NOINL bool cdiv(const gen & a,const gen & b,cz & z){
+  cz n,d;
+  if (!cpart(a,n) || !cpart(b,d) || (is_zero(d.r) && is_zero(d.m))) return false;
+  const gen L=SYM2(at_division,cg(n),cg(d));
+  if (is_zero(d.m)){
+    z.r=nrm(n.r/d.r); z.m=nrm(n.m/d.r);
+    CP(R_CXDIV,"%0=%1",L,cg(z));
+    return true;
+  }
+  cz c;
+  c.r=d.r; c.m=evn(d.m);
+  const gen NC=SYM2(at_prod,cg(n),cw(cg(c))),DC=SYM2(at_prod,cg(d),cw(cg(c)));
+  CP(R_CXRAT,"%0=%1/(%2)",L,NC,DC);
+  CP(R_PART,"%0",NC); ++depth_; const cz P=cmul(n,c); --depth_;
+  CP(R_PART,"%0",DC); ++depth_; const cz Q=cmul(d,c); --depth_;
+  if (!is_zero(Q.m) || is_zero(Q.r)) return false;
+  z.r=nrm(P.r/Q.r); z.m=nrm(P.m/Q.r);
+  CP(R_CXDIV,is_one(Q.r)?"%0=%2":"%0=(%1)/#3=%2",L,cg(P),cg(z),Q.r);
+  return true;
+}
+static NOINL bool csq(const gen & g,cz & z){ // sqrt of a negative whole number: sqrt(-1)*sqrt(n), the square taken out
+  const gen a=arg(g);
+  if (a.type!=_INT_ || a.val>=0) return false;
+  const long n=-(long)a.val;
+  long c=1;
+  for (long m=2;m*m<=n;++m) if (n%(m*m)==0) c=m;
+  const gen N((int)n),r((int)(n/(c*c))),C((int)(c*c));
+  z.r=zero; z.m=ev(SYM(at_sqrt,N));
+  if (n==1){ CP(R_CXSQ,"sqrt(-1)=i",zero); return true; }
+  const gen Z=cg(z);
+  CP(R_CXSQ,is_one(r)?"sqrt(%0)=sqrt(-1)*sqrt(%1)=i*%2=%3":"sqrt(%0)=sqrt(-1)*sqrt(%1)=i*sqrt(%1)",a,N,z.m,Z);
+  if (c>1 && !is_one(r)) CP(R_QSIMP,"i*sqrt(%0)=i*sqrt(%1*%2)=%3",N,C,r,Z);
+  return true;
+}
+static NOINL bool cpw(const gen & g,cz & z){
+  const gen b=arg(g,0),e=arg(g,1);
+  if (e.type!=_INT_) return false;
+  const int n=e.val;
+  if (b==cst_i){ // i^n: n = 4q+r
+    const int q=n>=0?n/4:-((3-n)/4),r=n-4*q;
+    z.r=r==0?1:r==2?-1:0; z.m=r==1?1:r==3?-1:0;
+    if (n>=0 && n<4) CP(R_CXPOWI,r==3?"i^%0=i^2*i=%1":"i^%0=%1",e,cg(z));
+    else CP(R_CXPOWI,"i^#0=i^(4*#1+%2)=(i^4)^#1*i^%2=1*i^%2=%3",e,q,r,cg(z));
+    return true;
+  }
+  if (n<2 || n>4) return false;
+  vecteur v(n,b); // (a product of n equal factors)
+  return cprod(SYMV(at_prod,v),z);
+}
+static NOINL bool cca(const gen & g,cz & z){ // conj(a+bi), abs(a+bi)
+  cz a;
+  if (!cpart(arg(g),a)) return false;
+  const gen A=cg(a);
+  z.m=zero;
+  if (is(g,at_conj)){ z.r=a.r; z.m=evn(a.m); CP(R_CXCONJ,"conj(%0)=%1",A,cg(z)); return true; }
+  const gen s=cdt(a.r,a.r,a.m,a.m,false),w=SYM(at_sqrt,s);
+  z.r=ev(w);
+  CP(R_CXABS,pr(z.r)==pr(w)?"abs(%0)=sqrt($1^2+$2^2)=sqrt(%3)":"abs(%0)=sqrt($1^2+$2^2)=sqrt(%3)=%4",A,a.r,a.m,s,z.r);
+  return true;
+}
+static NOINL void cfs(const gen & g,vecteur & e,std::string & sg){ // the terms of a sum; sg: which are subtracted
+  if (is(g,at_plus) && arg(g).type==_VECT){ EACH(it,*arg(g)._VECTptr) cfs(*it,e,sg); return; }
+  gen x=g;
+  bool n=false;
+  if (is(g,at_binary_minus) && arg(g).type==_VECT && arg(g)._VECTptr->size()==2){ cfs(arg(g,0),e,sg); x=arg(g,1); n=true; }
+  else if (is(g,at_neg)){ x=arg(g); n=true; }
+  e.push_back(x); sg+=n?'-':'+';
+}
+static NOINL bool csum(const gen & g,cz & z){
+  vecteur e,re,im,fl;
+  std::string sg;
+  cfs(g,e,sg);
+  const size_t m=out_->size();
+  bool dist=false;
+  for (unsigned k=0;k<e.size();++k){
+    if (!cpart(e[k],z)) return false;
+    const bool n=sg[k]=='-';
+    const gen rr=n?evn(z.r):z.r,mm=n?evn(z.m):z.m;
+    dist=dist || (n && !is_zero(rr) && !is_zero(mm));
+    if (!is_zero(rr)){ re.push_back(rr); fl.push_back(rr); } // (the minus signs distributed)
+    if (!is_zero(mm)){ im.push_back(mm); fl.push_back(cm(mm,1)); }
+  }
+  z.r=nrm(symb_plus(re)); z.m=nrm(symb_plus(im));
+  cset(cc(g),R_CXGRP);
+  if (dist) cl(cpl(fl),R_CXSUB);
+  if (!re.empty() && !im.empty()){
+    vecteur t;
+    t.push_back(re.size()>1?cpa(cpl(re),""):re[0]);
+    t.push_back(im.size()>1?cpa(cpl(im),"*i"):cm(im[0],1));
+    cl(cpl(t),R_ALINE);
+  }
+  cl(cg(z),R_ALINE);
+  return true;
+}
+static NOINL bool cx(const gen & g,cz & z){
+  if (csimple(g,z)) return true;
+  if (is(g,at_plus) || is(g,at_binary_minus)) return csum(g,z);
+  if (is(g,at_neg)){
+    cz a;
+    if (!cpart(arg(g),a)) return false;
+    z.r=evn(a.r); z.m=evn(a.m);
+    CP(R_CXSUB,"-(%0)=%1",cg(a),cg(z));
+    return true;
+  }
+  if (is(g,at_prod)) return cprod(g,z);
+  if (is(g,at_division)) return cdiv(arg(g,0),arg(g,1),z);
+  if (is(g,at_inv)) return cdiv(plus_one,arg(g),z);
+  if (is(g,at_pow)) return cpw(g,z);
+  if (is(g,at_sqrt)) return csq(g,z);
+  if (is(g,at_conj) || is(g,at_abs)) return cca(g,z);
+  return false;
+}
+static NOINL bool chas(const gen & g){ // i, or a square root, in it
+  if (g==cst_i || is(g,at_sqrt)) return true;
+  if (g.type!=_SYMB) return false;
+  if (arg(g).type!=_VECT) return chas(arg(g));
+  EACH(it,*arg(g)._VECTptr) if (chas(*it)) return true;
+  return false;
+}
+// numbers only with i or a root: the steps, ending where giac's value does
+static NOINL bool cx_steps(const gen & g){
+  if (!chas(g)) return false;
+  const size_t m=mark();
+  gen l,q;
+  cL_=&l; cP_=&q; cT_=0;
+  cz z;
+  const bool ok=cx(g,z) && out_->size()>m && zn(evs(ev(g),eva(z.r,evm(z.m,cst_i))));
+  if (!ok) cut(m);
+  return ok;
 }
 
 // answer.cc: a power series giac has no value for (undef, or the sum left as is): what the steps
@@ -7001,7 +8030,41 @@ int steps_user_series(const char * s,GIAC_CONTEXT){
 #if defined FLOWCE_VECTORS || defined HOSTGIAC
 const int steps_m3_rule0=R_VGIVEN,steps_m3_noalign=R_VLN;
 #endif
-bool steps_of(const gen & input_,std::vector<step_t> & out,GIAC_CONTEXT){
+static bool steps_of_(const gen & input,std::vector<step_t> & out,GIAC_CONTEXT);
+// ---------------------------------------------------------------- integral-blackout: limits
+// On the calculator the steps give up, as giac's control_c checks see it (ON or clear stop at any
+// time, as before), after LATE_S seconds or when less than LOW_B bytes are left in one piece: "No
+// steps for this one" then. Some searches (giac slower there than on the PC: a limit's L'Hopital
+// chain, x^2 ln(x)^2 at 0) filled the memory, then a block of more than the allocator's 8 KB
+// reserve was asked for: abort, the app quit to the OS, and the calculator turned itself off later
+// (the "black screen"). The longest steps measured on the emulator took 255 s.
+#if defined TICE && !defined HOSTGIAC // (the calculator: hostgiac defines TICE too)
+#define LATE_S 300
+#define LOW_B 16384
+static bool (*hook0_)();
+static long late_at_;
+static bool late_;
+static bool late_hook(){
+  static unsigned char n;
+  if (hook0_ && hook0_()) return true;
+  if (!(++n & 15) && ((long)(clock)()>late_at_ // (every 16 checks; the heap's room, the largest freed block)
+      || ((size_t)malloc(0xFFFFFF)<LOW_B && (size_t)malloc(0xFFFFFD)<LOW_B))) late_=true;
+  return late_;
+}
+#endif
+bool steps_of(const gen & input,std::vector<step_t> & out,GIAC_CONTEXT){
+#if defined TICE && !defined HOSTGIAC
+  hook0_=control_c_hook; late_=false; late_at_=(long)(clock)()+LATE_S*32768L;
+  control_c_hook=late_hook;
+  bool ok=steps_of_(input,out,contextptr);
+  control_c_hook=hook0_;
+  if (late_){ ctrl_c=interrupted=kbd_interrupted=false; out.clear(); ok=false; }
+  return ok;
+#else
+  return steps_of_(input,out,contextptr);
+#endif
+}
+static bool steps_of_(const gen & input_,std::vector<step_t> & out,GIAC_CONTEXT){ // (port30: 3.0's steps_of, inside integral-blackout's hook)
   const gen input=steps_fixvar(input_,contextptr); // (lim of n^2/3^n typed in the x template)
   static gen * in0; // the input as the steps take it (in_ points to it; no static constructor in the app)
   if (!in0) in0=new gen;
@@ -7061,13 +8124,23 @@ bool steps_of(const gen & input_,std::vector<step_t> & out,GIAC_CONTEXT){
       return true;
     }
   }
+  if (cx_steps(input)) return true; // numbers with i (complex-arith)
   if ((input.is_symb_of_sommet(at_equal) || rel_of(input)) && one_var(input)) // (DeltaCE) typed alone: solved, as the console does
     return eq_steps(SYM2(at_solve,input,X)) && !out.empty();
-  if (input.is_symb_of_sommet(at_solve) && lop(input,at_derive).empty() && lop(input,at_integrate).empty() && lop(input,at_limit).empty() && lop(input,at_sum).empty())
+  const bool calc=!(lop(input,at_derive).empty() && lop(input,at_integrate).empty() && lop(input,at_limit).empty() && lop(input,at_sum).empty());
+  if (input.is_symb_of_sommet(at_solve) && !calc)
     return eq_steps(input) && !out.empty(); // (an equation; solve(diff(f,x)=0,x): its derivative's steps first, below)
+  if (!calc && (input.is_symb_of_sommet(at_expand) || input.is_symb_of_sommet(at_pcoeff))){ // (review-fixes: else the steps below, expand(diff(...)), in x)
+    if (poly_zeros(input)) return true;
+    x=identificateur("x");
+  }
   if (input.is_symb_of_sommet(at_factor)) return factor_steps(input);
+  if (input.is_symb_of_sommet(at_csolve)) return cz_steps(input) && !out.empty(); // (complex-zeros)
+  if (input.is_symb_of_sommet(at_cfactor)) return cf_steps(input) && !out.empty();
   if (input.is_symb_of_sommet(at_implicitdiff)) return impl_steps(input) && !out.empty();
   if (input.is_symb_of_sommet(at_canonical_form)) return cs_steps(input) && !out.empty();
+  if (input.is_symb_of_sommet(at_quo) || input.is_symb_of_sommet(at_rem) || input.is_symb_of_sommet(at_quorem)) return qr_steps(input) && !out.empty(); // (trinomial-audit)
+  if (input.is_symb_of_sommet(at_degree)) return deg_steps(input) && !out.empty();
   if (input.is_symb_of_sommet(at_propfrac)) return div_steps(input) && !out.empty();
   if (input.is_symb_of_sommet(at_partfrac)) return pf_steps(input) && !out.empty();
   if (div_of(input,true)) return !out.empty(); // (DeltaCE) a division of polynomials typed: its long division

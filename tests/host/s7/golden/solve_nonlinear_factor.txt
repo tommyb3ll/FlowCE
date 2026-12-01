@@ -1,0 +1,59 @@
+# golden: the exact -S output, times stripped. Written by: bash tests/host/s7/run_s7_tests.sh <binary> --regen (problems: golden/solve_nonlinear_factor.in).
+== solve(x^6+13x^3+42=0)   [NO STEPS, 2 steps]
+   FlowCE answer: x=-7^(1/3), x=-6^(1/3)
+== solve(x^6-11x^3+30=0)   [NO STEPS, 2 steps]
+   FlowCE answer: x=5^(1/3), x=6^(1/3)
+== solve(x^6+9x^3+8=0)   [ok, 10 steps]
+  Two numbers: product c, sum b:  1*8=8,1+8=9
+  = x^6+9*x^3+8=(x^3+1)*(x^3+8)
+  Sum of cubes:  x^3+1=x^3+1^3=(x+1)*(x^2-x+1)
+  = x^6+9*x^3+8=((x+1)*(x^2-x+1)*(x^3+8))
+  Sum of cubes:  x^3+8=x^3+2^3=(x+2)*(x^2-2*x+4)
+  = x^6+9*x^3+8=((x+1)*(x^2-x+1)*(x+2)*(x^2-2*x+4))
+  Zero product property: each factor is 0:  x+1=0,x^2-x+1=0,x+2=0,x^2-2*x+4=0
+  Solve each:  x=-1,x=-2
+  No real solution from this factor:  x^2-x+1=0
+  No real solution from this factor:  x^2-2*x+4=0
+   FlowCE answer: x=-2, x=-1
+== solve(x^6+x^3-2=0)   [NO STEPS, 4 steps]
+   FlowCE answer: x=-2^(1/3), x=1
+== solve(x^4-5x^2+2=0)   [NO STEPS, 1 steps]
+   FlowCE answer: x=-sqrt(2)*sqrt(sqrt(17)+5)/2, x=-sqrt(-sqrt(17)+5)*sqrt(2)/2, x=sqrt(-sqrt(17)+5)*sqrt(2)/2, x=sqrt(2)*sqrt(sqrt(17)+5)/2
+== solve(x^3+6=0)   [NO STEPS, 1 steps]
+   FlowCE answer: x=-6^(1/3)
+== solve(x^4+6x^2-16=0)   [ok, 9 steps]
+  Two numbers: product c, sum b:  (-2)*8=-16,(-2)+8=6
+  = x^4+6*x^2-16=(x^2-2)*(x^2+8)
+  No whole numbers: roots by the formula:  x=(±sqrt(8))/2
+  = x=-sqrt(2),x=sqrt(2)
+  = x^2-2=(x+sqrt(2))*(x-sqrt(2))
+  = x^4+6*x^2-16=((x+sqrt(2))*(x-sqrt(2))*(x^2+8))
+  Zero product property: each factor is 0:  x+sqrt(2)=0,x-sqrt(2)=0,x^2+8=0
+  Solve each:  x=-sqrt(2),x=sqrt(2)
+  No real solution from this factor:  x^2+8=0
+   FlowCE answer: x=-sqrt(2), x=sqrt(2)
+== solve(x^3-8=0)   [ok, 4 steps]
+  Difference of cubes:  x^3-8=x^3-2^3=(x-2)*(x^2+2*x+4)
+  Zero product property: each factor is 0:  x-2=0,x^2+2*x+4=0
+  Solve each:  x=2
+  No real solution from this factor:  x^2+2*x+4=0
+   FlowCE answer: x=2
+== solve(x^4-5x^2+4=0)   [ok, 8 steps]
+  Two numbers: product c, sum b:  (-1)*(-4)=4,(-1)+(-4)=-5
+  = x^4-5*x^2+4=(x^2-1)*(x^2-4)
+  Difference of squares:  x^2-1=x^2-1^2=(x-1)*(x+1)
+  = x^4-5*x^2+4=((x-1)*(x+1)*(x^2-4))
+  Difference of squares:  x^2-4=x^2-2^2=(x-2)*(x+2)
+  = x^4-5*x^2+4=((x-1)*(x+1)*(x-2)*(x+2))
+  Zero product property: each factor is 0:  x-1=0,x+1=0,x-2=0,x+2=0
+  Solve each:  x=1,x=-1,x=2,x=-2
+   FlowCE answer: x=-2, x=-1, x=1, x=2
+== solve(x^4+16x^2+64=0)   [ok, 7 steps]
+  Perfect square trinomial:  x^4+16*x^2+64=(x^2+8)^2
+  Zero product property: each factor is 0:  x^2+8=0
+  No real solution from this factor:  x^2+8=0
+  Isolate the square, take square roots:  x^2=-8
+  = x=±sqrt(-8)
+  = x=±2*i*sqrt(2)
+  The solutions:  x=2*i*sqrt(2),x=-2*i*sqrt(2)
+   FlowCE answer: x=2*i*sqrt(2), x=-2*i*sqrt(2)

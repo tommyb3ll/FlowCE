@@ -1,0 +1,7 @@
+# selftest: fail listed terms are not the polynomial
+== factor(x^2-5x+6)   [ok, 4 steps]
+  3 terms, a = 1: two numbers:  x^2,-5*x,7
+  Two numbers: product c, sum b:  (-2)*(-3)=6,(-2)+(-3)=-5
+  = x^2-5*x+6=(x-2)*(x-3)
+  Check: multiply the factors:  (x-2)*(x-3)=(x^2-5*x+6)
+   FlowCE answer: (x-2)*(x-3)

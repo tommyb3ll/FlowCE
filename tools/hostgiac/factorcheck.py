@@ -2,7 +2,7 @@
 """Factoring-steps checker: every displayed step of factor(...) proved algebraically valid by a
 second evaluation that does not go through src/steps.cc (the host binary's plain evaluator, -p -f).
 
-usage: factorcheck.py <binary> <corpus> [more ...] [-q] [-j N] [--golden]
+usage: factorcheck.py <binary> <corpus> [more ...] [-q] [-j N] [--golden] [--two-name-only]
        factorcheck.py --selftest <binary> <dir>
 corpus: one problem per line, factor(...) (# comments and blank lines skipped), an optional
   "  # expect: steps|nosteps-ok|prime [; factors it was built from [; note]]". A line that is not
@@ -15,7 +15,7 @@ corpus: one problem per line, factor(...) (# comments and blank lines skipped), 
   not counted as a failure, and the last line says how many there are.   --golden: the files are golden files (their
   "== problem   [...]" headers are the problems, no tags).
 Each problem runs as `<binary> -S -e "<problem>"` (60 s timeout). Its lines are classified by the
-step contract (the shapes below) and checked:
+step contract (docs/PLAN.md section 2) and checked:
   identity chain  A=B=C        every side equals the first (normal(A-B) is 0); its left side is the
                                input or divides it; the last chain that starts at the input ends
                                at the input; its non-constant factors are as many as the answer's
@@ -31,9 +31,24 @@ step contract (the shapes below) and checked:
   "SOAP" line                  +b,-ab,+b^2: the sign of b is the cubes' (sum +, difference -), the middle term's
                                is the opposite, the last is +; b is a term of the first factor of the cubes
                                line before it, the other two are terms of its second factor
+  reason step (method choice)  "3 terms, a = 1: two numbers:  x^2,-5*x,6": right before a method's first line (the
+                               "Rearrange the terms" line for grouping; not the grouping inside the ac method):
+                               the listed terms add up to the polynomial the method works on, their number is the title's
+                               and is the polynomial's real number of terms; and by title: squares (both perfect
+                               squares in size, opposite signs), cubes (perfect cubes, the same sign for "added", opposite
+                               signs for "subtracted"), ends squares and middle 2ab (the ends perfect squares,
+                               middle^2 = 4 first last), a = 1 / a not 1 (a = 1: the coefficient of the highest power is 1 in some name the
+                               trinomial is a trinomial in; a not 1: in none); "Common factor in every term: g": g divides every term of the
+                               polynomial and the quotients have no common factor left (g is the greatest). Every method step
+                               needs its reason step, which names that method.
   "Check: multiply the factors" (P)=(Q): the last step of every result that has steps (not "does not
                                factor"); P is the last product of the chain before it (as many non-constant
-                               factors as the answer), P = Q, and Q is the input
+                               factors as the answer), P = Q, and Q is the input; for every problem (the
+                               default, --strict-answer; --two-name-only: only for a trinomial in two names, the
+                               old scope) P and the last product before it have the
+                               answer box's factors up to order, each factor equal to one of the answer's: a
+                               factor shown negated ((y-x)*(y-2*x) for (x-y)*(2*x-y)) fails even when the
+                               products agree
 Output: one line per problem  PASS|FAIL|NOSTEPS  problem  [reason], then
   N problems: p pass, f fail, n nosteps   and a line of what was verified.  Exit 1 on any FAIL.
 --selftest: <dir>/*.txt are saved -S outputs, the first line "# selftest: pass" or
@@ -44,8 +59,9 @@ import os, re, subprocess, sys, tempfile
 from concurrent.futures import ThreadPoolExecutor
 
 TIMEOUT = 60
-STATS = dict(identity=0, sides=0, facts=0, roots=0, bare=0, chains=0, divides=0, counts=0, flists=0, qform=0, soap=0, check=0)
+STATS = dict(identity=0, sides=0, facts=0, roots=0, bare=0, chains=0, divides=0, counts=0, flists=0, qform=0, soap=0, check=0, why=0, same=0)
 TAGS = ('steps', 'nosteps-ok', 'prime')
+STRICT = [True]  # (answer-signs: the default) every problem's last product must be the answer's factors; --two-name-only: only a two-name trinomial's
 
 
 # ---------------------------------------------------------------- text helpers
@@ -145,6 +161,42 @@ def count_factors(e):
     return n
 
 
+def factor_bases(e):
+    """the non-constant factors of a product as printed, a power's base repeated by its exponent
+    ((x-y)^2*(x+1): [x-y, x-y, x+1]); a sum is one factor; numbers and signs dropped"""
+    e = strip_parens(implicit(e))
+    if not has_var(e):
+        return []
+    if [i for i in toplevel(e, '+-') if i > 0 and e[i - 1] not in '*/^(']:
+        return [e]  # (a sum, its sign kept: -2*m^2+3*m*n-1)
+    if e.startswith('-'):
+        return factor_bases(e[1:])
+    out = []
+    for piece in split_top(e, '*'):
+        q = split_top(piece, '/')[0].strip()
+        if q.startswith('-'):
+            q = q[1:]
+        pw = split_top(q, '^')
+        if len(pw) == 2 and re.fullmatch(r'\d+', strip_parens(pw[1])) and has_var(pw[0]):
+            out += factor_bases(pw[0]) * int(strip_parens(pw[1]))
+        elif len(split_top(strip_parens(q), '*')) > 1:
+            out += factor_bases(q)
+        elif has_var(q):
+            out.append(strip_parens(q))
+    return out
+
+
+def same_factor_checks(shown, answer, what, n):
+    """checks that the factors of `shown` are the answer's up to order: each pair (a shown factor, an
+    answer factor) compared by normal(a-b); judge() then needs a one-to-one matching. A factor and
+    its negative are different factors: (y-x)*(y-2*x) is not the answer (x-y)*(2*x-y)"""
+    fs, fa = factor_bases(shown), factor_bases(answer)
+    if len(fs) != len(fa) or not fs:
+        return []
+    return [Check('normal((%s)-(%s))' % (implicit(a), implicit(b)), what, n, ('same', what, i, j, len(fs)))
+            for i, a in enumerate(fs) for j, b in enumerate(fa)]
+
+
 # ---------------------------------------------------------------- parsing of -S output
 class Step:
     def __init__(self, title, depth, math, cont):
@@ -155,6 +207,13 @@ class Result:
     def __init__(self):
         self.problem, self.status, self.nsteps, self.steps, self.answer = '', '', 0, [], ''
 
+
+WHY = {'2 terms: squares, subtracted': 'Difference of squares', '2 terms: cubes, added': 'Sum of cubes',
+       '2 terms: cubes, subtracted': 'Difference of cubes', '3 terms: ends squares, middle 2ab': 'Perfect square trinomial',
+       '3 terms, a = 1: two numbers': 'Two numbers: product c, sum b', '3 terms, a not 1: ac method': 'Split the middle term (ac method)',
+       '4 terms: grouping': 'Factor by grouping', 'Common factor in every term': 'Factor out the greatest common factor'}
+WHYT = tuple(WHY)  # (the reason steps' titles)
+METHODS = tuple(WHY.values())
 
 HEAD = re.compile(r'^== (.*?)   \[(ok|NO STEPS|[^,\]]*)(?:, (\d+) steps(?:, [\d.]+ ms)?)?\]$')
 
@@ -179,7 +238,7 @@ def parse(text):
         m = re.match(r'^( +)(\S.*?):  (\S.*)$', line)
         if m and len(m.group(1)) % 4 == 2 and not line.startswith('   '):
             r.steps.append(Step(m.group(2), (len(m.group(1)) - 2) // 4, m.group(3), False))
-            if not m.group(2).startswith(('SOAP', 'Quadratic form', 'Check:')):
+            if not m.group(2).startswith(('SOAP', 'Quadratic form', 'Check:') + WHYT):
                 base = m.group(2)
     return r
 
@@ -190,6 +249,8 @@ def kind_of(title, math, in_roots):
     for k, t in (('qform', 'Quadratic form'), ('soap', 'SOAP'), ('check', 'Check:')):
         if title.startswith(t):
             return k
+    if title in WHY:
+        return 'why'
     if re.match(r'(No real roots|Does not factor)', title) and not split_top(math, '='):
         return 'bare'
     if '±' in math or (in_roots and re.match(r'^[A-Za-z]\w*=', math)) or \
@@ -284,6 +345,132 @@ def soap_errors(steps, n, where):
     return errs
 
 
+def mono(t):
+    """a monomial as text (-121*y^6, 1/4*x^2, x*y, 27) as (coefficient, {name: exponent}); None if it is not one"""
+    from fractions import Fraction
+    t = strip_parens(t.replace(' ', ''))
+    sign = -1 if t.startswith('-') else 1
+    t = t.lstrip('+-')
+    c, e = Fraction(sign), {}
+    for piece in split_top(t, '*'):
+        for k, q in enumerate(split_top(piece, '/')):
+            m = re.fullmatch(r'(\d+)|([A-Za-z]\w*)(?:\^(\d+))?', strip_parens(q))
+            if not m:
+                return None
+            if m.group(1):
+                c = c / int(m.group(1)) if k else c * int(m.group(1))
+            elif k:
+                return None
+            else:
+                e[m.group(2)] = e.get(m.group(2), 0) + int(m.group(3) or 1)
+    return c, e
+
+
+def is_pow(c, k):
+    """the Fraction c is a k-th power of a rational (k = 2: not negative)"""
+    def root(v):
+        v = abs(v)
+        r = round(v ** (1.0 / k))
+        return any((r + d) ** k == v for d in (-1, 0, 1))
+    return (c >= 0 or k == 3) and c != 0 and root(c.numerator) and root(c.denominator)
+
+
+def why_errors(steps, n, where, checks):
+    """a reason step: see the docstring (reason step); the polynomial it speaks of is the first side of the
+    method's chain that follows it"""
+    s = steps[n]
+    want = WHY[s.title]
+    if n + 1 >= len(steps) or (steps[n + 1].title != want and not (want == 'Factor by grouping' and steps[n + 1].title == 'Rearrange the terms')):
+        return ['%s: the reason step "%s" is not followed by %s' % (where, s.title, want)]
+    j = n + 1
+    if kind_of(steps[j].title, steps[j].math, False) == 'facts':  # (two numbers, the split: the polynomial is on the next line)
+        j += 1
+    if j >= len(steps):
+        return ['%s: no line of the method after its reason' % where]
+    poly = implicit(split_top(steps[j].math, '=')[0])
+    errs = []
+    if s.title.startswith('Common'):
+        g = implicit(s.math)
+        tm = [implicit(t) for t in terms_of(poly)]
+        for t in tm:
+            c = Check('denom(normal((%s)/(%s)))' % (t, g), '%s: the common factor %s does not divide the term %s' % (where, s.math[:30], t[:30]), n, 'want')
+            c.want = ('1',)  # (the quotient is whole: 9xy^2 over 6xy is 3y/2, no)
+            checks.append(c)
+        q = ['normal((%s)/(%s))' % (t, g) for t in tm]
+        e = q[0]
+        for x in q[1:]:
+            e = 'gcd(%s,%s)' % (e, x)
+        c = Check(e, '%s: the common factor %s is not the greatest: the quotients have a common factor' % (where, s.math[:30]), n, 'want')
+        c.want = ('1', '-1')
+        checks.append(c)
+        return errs
+    terms = split_top(s.math, ',')
+    if len(terms) != int(s.title[0]):
+        errs.append('%s: the title says %s terms, the line lists %d' % (where, s.title[0], len(terms)))
+    checks.append(Check('normal((%s)-(%s))' % (poly, '+'.join('(%s)' % implicit(t) for t in terms)), '%s: the listed terms are not the polynomial %s' % (where, poly[:40]), n))
+    c = Check('nops(%s)' % poly, '%s: the polynomial %s does not have %s terms' % (where, poly[:40], s.title[0]), n, 'want')
+    c.want = (s.title[0],)
+    checks.append(c)
+    if len(terms_of(poly)) != int(s.title[0]):
+        errs.append('%s: the polynomial %s has %d terms, the title says %s' % (where, poly[:40], len(terms_of(poly)), s.title[0]))
+    ms = [mono(t) for t in terms]
+    if None in ms:
+        return errs + ['%s: a listed term is not a monomial: %s' % (where, s.math[:50])]
+    if len(ms) == 2 and not s.title.startswith('4'):
+        (c0, _), (c1, _) = ms
+        if 'squares' in s.title and not (is_pow(abs(c0), 2) and is_pow(abs(c1), 2) and c0 * c1 < 0 and all(v % 2 == 0 for m in ms for v in m[1].values())):
+            errs.append('%s: not a difference of two perfect squares: %s' % (where, s.math[:50]))
+        if 'cubes' in s.title:
+            if not (is_pow(c0, 3) and is_pow(c1, 3) and all(v % 3 == 0 for m in ms for v in m[1].values())):
+                errs.append('%s: not two perfect cubes: %s' % (where, s.math[:50]))
+            if (c0 * c1 > 0) != s.title.endswith('added'):  # (added: the terms have the same sign, subtracted: opposite signs, in either order)
+                errs.append('%s: the terms have %s signs, the title says %s' % (where, 'the same' if c0 * c1 > 0 else 'opposite', s.title.split(', ')[1]))
+    elif len(ms) == 3 and 'ends' in s.title:
+        if not (is_pow(ms[0][0], 2) and is_pow(ms[2][0], 2) and all(v % 2 == 0 for m in (ms[0], ms[2]) for v in m[1].values())):
+            errs.append('%s: the ends are not perfect squares: %s' % (where, s.math[:50]))
+        checks.append(Check('normal((%s)^2-4*(%s)*(%s))' % (implicit(terms[1]), implicit(terms[0]), implicit(terms[2])), '%s: the middle term is not 2ab: %s' % (where, s.math[:50]), n))
+    elif len(ms) == 3 and s.title.startswith('3 terms, a'):
+        names = sorted(set(k for m in ms for k in m[1]))
+        tops = {}  # (each name the trinomial is one in: its leading coefficient; a number, or None)
+        for v in names:
+            ex = sorted(m[1].get(v, 0) for m in ms)
+            if ex[0] == 0 and ex[2] == 2 * ex[1] and ex[1] > 0:
+                top = [m for m in ms if m[1].get(v, 0) == ex[2]][0]
+                tops[v] = top[0] if set(top[1]) == {v} else None
+        if not tops:
+            errs.append('%s: not a trinomial in any name: %s' % (where, s.math[:50]))
+        elif all(t is None for t in tops.values()):
+            errs.append('%s: the coefficient of the highest power is not a number: %s' % (where, s.math[:50]))
+        else:
+            # (a = 1: some name has leading coefficient 1, the class's simplest method; a not 1: none has, with one name the same)
+            has1 = any(t == 1 for t in tops.values())
+            if has1 != ('a = 1' in s.title):
+                errs.append('%s: the leading coefficients are %s, the title says %s: %s' % (where, tops, s.title.split(':')[0].split(', ')[1], s.math[:50]))
+    return errs
+
+
+def missing_why(steps):
+    """every method's first line has its reason step right before it (grouping inside the ac method: not)"""
+    errs, prev = [], None  # prev: the index of the last step that is not a continuation
+    for n, s in enumerate(steps):
+        if s.cont:
+            continue
+        if s.title in METHODS:
+            need = n - 1
+            if s.title.startswith(('Two numbers', 'Split')) and n + 1 < len(steps) and steps[n + 1].cont and len(terms_of(split_top(steps[n + 1].math, '=')[0])) == 2:
+                need = None  # (-x^2+9: two terms, the ac method's numbers 3 and -3: "3 terms" would not be true, the engine gives no reason)
+            if s.title == 'Factor by grouping' and prev is not None:
+                if steps[prev].title.startswith('Split the middle term'):
+                    need = None
+                elif steps[prev].title == 'Rearrange the terms':
+                    need = prev - 1
+            if need is not None and not (need >= 0 and WHY.get(steps[need].title) == s.title):
+                errs.append('line %d: "%s" has no reason step before it' % (n + 1, s.title))
+        prev = n
+    return errs
+
+
+
 def check_errors(r, n, where, inp, checks):
     """the "Check: multiply the factors" step (P)=(Q): last, after a chain whose last product is P, and
     P = Q = the input (the last two by evaluation)"""
@@ -301,6 +488,10 @@ def check_errors(r, n, where, inp, checks):
     checks.append(Check('normal((%s)-(%s))' % (implicit(sides[0]), implicit(last)), '%s: the check step does not multiply the last product %s: %s' % (where, last[:40], sides[0][:40]), n))
     if r.answer and count_factors(sides[0]) != count_factors(r.answer):
         errs.append('%s: the check step has %d non-constant factors, the answer %d' % (where, count_factors(sides[0]), count_factors(r.answer)))
+    if r.answer:  # (the factors shown last are the answer box's, up to order: not two of them negated)
+        ans = r.answer.split('  ~')[0]
+        checks.extend(same_factor_checks(last, ans, '%s: the last product %s is not the answer\'s factors %s' % (where, last[:40], ans[:40]), n))
+        checks.extend(same_factor_checks(sides[0], ans, '%s: the check step\'s factors %s are not the answer\'s %s' % (where, sides[0][:40], ans[:40]), n))
     a, b = implicit(sides[0]), implicit(sides[1])
     checks.append(Check('normal((%s)-(%s))' % (a, b), '%s: the product is not equal to the polynomial: %s' % (where, s.math[:80]), n))
     checks.append(Check('normal((%s)-(%s))' % (inp, b), '%s: the polynomial of the check step is not the input: %s' % (where, sides[1][:60]), n))
@@ -314,7 +505,7 @@ def build(r, factors=None):
     inp = implicit(r.problem[len('factor('):-1]) if r.problem.startswith('factor(') else None
     if inp is None:
         return checks, ['not a factor(...) problem'], {}
-    info = dict(ident=0, facts=0, roots=0, bare=0, qform=0, soap=0, check=0)
+    info = dict(ident=0, facts=0, roots=0, bare=0, qform=0, soap=0, check=0, why=0)
     in_roots = False
     for n, s in enumerate(r.steps):
         if not s.cont:
@@ -325,7 +516,7 @@ def build(r, factors=None):
             errors.append('%s: not a contract shape: %s' % (where, s.math[:60]))
         elif kind == 'roots':
             info['roots'] += 1
-        elif kind in ('qform', 'soap', 'check'):
+        elif kind in ('qform', 'soap', 'check', 'why'):
             if s.cont:
                 errors.append('%s: a "%s" line cannot be continued' % (where, s.title[:20]))
                 continue
@@ -340,6 +531,8 @@ def build(r, factors=None):
                 checks.append(Check('denom(normal((%s)/(%s)))' % (inp, p), '%s: P does not divide the input: %s' % (where, p[:60]), n, 'divides'))
             elif kind == 'soap':
                 errors.extend(soap_errors(r.steps, n, where))
+            elif kind == 'why':
+                errors.extend(why_errors(r.steps, n, where, checks))
             else:
                 errors.extend(check_errors(r, n, where, inp, checks))
         elif kind == 'bare':
@@ -369,8 +562,10 @@ def build(r, factors=None):
                 checks.append(Check('normal((%s)-(%s))' % (sides[0], o), '%s: side %d is not equal to the first side: %s' % (where, i + 1, s.math[:90]), n))
             checks.append(Check('normal((%s)-(%s))' % (inp, sides[0]), where, n, 'isinput'))
             checks.append(Check('denom(normal((%s)/(%s)))' % (inp, sides[0]), '%s: left side does not divide the input: %s' % (where, sides[0][:60]), n, 'divides'))
+    errors.extend(missing_why(r.steps))
     if r.steps:
         checks.append(Check('factor(%s)' % inp, 'plain factor', -2, 'pfactor'))
+        checks.append(Check('ratnormal(%s)' % inp, 'shape', -3, 'shape'))
     if factors:
         checks.append(Check('normal((%s)-(%s))' % (inp, explicit(factors)), 'factor list: its product is not the input: %s' % factors[:60], -1, 'flist'))
     return checks, errors, info
@@ -384,7 +579,9 @@ def evaluate(binary, exprs):
     os.close(fd)
     try:
         with open(path, 'w', encoding='utf-8', newline='\n') as f:
-            f.write('\n'.join(exprs) + '\n')
+            # with_sqrt(0) first: factor(p) is answered over the integers (answer.cc), so the plain
+            # evaluator's factor() must not split over square roots either (its own line is skipped below)
+            f.write('with_sqrt(0)\n' + '\n'.join(exprs) + '\n')
         p = subprocess.run([binary, '-p', '-f', path], capture_output=True, timeout=TIMEOUT * 2, cwd=tempfile.gettempdir())
         out = p.stdout.decode('utf-8', 'replace').split('\n')
     finally:
@@ -404,14 +601,26 @@ NUM = re.compile(r'^-?\d+(/\d+)?$')
 def judge(r, checks, errors, info, values, tag, factors=None):
     """(verdict, reason, stats) from the evaluated checks"""
     st = dict(identity=0, sides=0, facts=info['facts'], roots=info['roots'], bare=0, chains=0, divides=0, counts=0, flists=0,
-              qform=info['qform'], soap=info['soap'], check=info['check'])
+              qform=info['qform'], soap=info['soap'], check=info['check'], why=info['why'], same=0)
     for c, v in zip(checks, values):
         c.value = v
     fails = list(errors)
     inputs = {}
+    same = {}  # what: (size, set of equal pairs (i, j))
+    tri2 = False  # (a trinomial in two names: its last product must be the answer's factors; with STRICT every problem's)
     for c in checks:
+        if isinstance(c.mode, tuple):
+            _, what, i, j, k = c.mode
+            same.setdefault(what, (k, set()))
+            if c.value == '0':
+                same[what][1].add((i, j))
+            continue
         if c.value is None:
             fails.append('%s: evaluator gave no result' % c.what)
+        elif c.mode == 'shape':
+            v = c.value.replace(' ', '')  # (expanded: three terms, two names)
+            tri2 = len([i for i in toplevel(v, '+-') if i > 0 and v[i - 1] not in '*/^(']) == 2 and \
+                len(set(re.findall(r'\b(?!pi\b)[A-Za-z_]\w*\b(?!\s*\()', v))) == 2
         elif c.mode == 'flist':
             if c.value != '0':
                 fails.append('%s [= %s]' % (c.what, c.value[:40]))
@@ -422,6 +631,9 @@ def judge(r, checks, errors, info, values, tag, factors=None):
                 fails.append('%s [= %s]' % (c.what, c.value[:40]))
             else:
                 st['sides'] += c.mode == 'zero'
+        elif c.mode == 'want':
+            if c.value not in c.want:
+                fails.append('%s [= %s]' % (c.what, (c.value or '')[:40]))
         elif c.mode == 'isinput':
             inputs[c.line_no] = (c.value == '0')
         elif c.mode == 'divides':
@@ -438,6 +650,17 @@ def judge(r, checks, errors, info, values, tag, factors=None):
                 fails.append(c.what)
             else:
                 st['bare'] += 1
+    for what, (k, eq) in same.items():  # (equality of factors is an equivalence: a greedy matching is a matching)
+        used = set()
+        for i in range(k):
+            j = next((j for j in range(k) if j not in used and (i, j) in eq), None)
+            if j is None:
+                if tri2 or STRICT[0]:
+                    fails.append(what)
+                break
+            used.add(j)
+        else:
+            st['same'] += 1
     # the identity lines: how many verified, and the last one that starts at the input
     idents = [(n, s) for n, s in enumerate(r.steps) if kind_of(s.title, s.math, s.title.startswith('No whole numbers')) == 'identity']
     st['identity'] = len([1 for (n, _) in idents])
@@ -617,6 +840,10 @@ def main(argv):
             for ln in open(a.pop(0), encoding='utf-8'):
                 if ln.strip() and not ln.startswith('#'):
                     wrong.add(ln.rstrip('\r\n'))
+        elif x == '--strict-answer':  # (the default since answer-signs; kept so that older command lines work)
+            STRICT[0] = True
+        elif x == '--two-name-only':
+            STRICT[0] = False
         elif x == '--selftest':
             self_dir = True
         elif binary is None:
@@ -654,8 +881,8 @@ def main(argv):
     print('steps-tagged: %d with steps / %d' % (with_steps, tagged))
     print('verified: %d identity lines (%d sides compared), %d facts, %d roots lines, %d bare polynomials, '
           '%d chains to the input, %d divisor tests, %d factor counts, %d factor lists, '
-          '%d quadratic-form lines, %d SOAP lines, %d check steps' %
-          (total['identity'], total['sides'], total['facts'], total['roots'], total['bare'], total['chains'], total['divides'], total['counts'], total['flists'], total['qform'], total['soap'], total['check']))
+          '%d quadratic-form lines, %d SOAP lines, %d reason steps, %d check steps, %d factor lists matched to the answer' %
+          (total['identity'], total['sides'], total['facts'], total['roots'], total['bare'], total['chains'], total['divides'], total['counts'], total['flists'], total['qform'], total['soap'], total['why'], total['check'], total['same']))
     print('known-wrong: %d' % cnt['KNOWN-WRONG'])
     return 1 if cnt['FAIL'] else 0
 

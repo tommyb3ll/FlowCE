@@ -920,6 +920,7 @@ const catalogFunc completeCaten[] = { // list of all functions (including some n
 #endif
   {"black", "black", D("Display option"), "#display=black", nullptr, CAT_CATEGORY_OPTIONS},
   {"blue", "blue", D("Display option"), "#display=blue", nullptr, CAT_CATEGORY_OPTIONS},
+  {"canonical_form(p)", nullptr, D("Vertex form a(x-h)^2+k of a quadratic, by completing the square."), "2x^2-8x+3", nullptr, CAT_CATEGORY_POLYNOMIAL}, // (restore)
   {"ceil(x)", nullptr, D("Smallest integer not less than x"), "1.2", nullptr, CAT_CATEGORY_REAL},
   {"cfactor(p)", nullptr, D("Factorization over C."), "x^4-1", nullptr, CAT_CATEGORY_ALGEBRA | (CAT_CATEGORY_COMPLEXNUM << 8)},
   {"char(list)", nullptr, D("Converts a list of ASCII codes to a string."), "[97,98,99]", nullptr, CAT_CATEGORY_ARIT},
@@ -1031,6 +1032,7 @@ const catalogFunc completeCaten[] = { // list of all functions (including some n
   {"odesolve(f(t,y),[t,y],[t0,y0],t1)", nullptr, D("Approx. solution of differential equation y'=f(t,y) and y(t0)=y0, value for t=t1 (add curve to get intermediate values of y)"), "sin(t*y),[t,y],[0,1],2", "0..pi,(t,v)->{[-v[1],v[0]]},[0,1]", CAT_CATEGORY_SOLVE},
 #endif
   {"partfrac(p,x)", nullptr, D("Partial fraction expansion. Shortcut p=>+"), "1/(x^4-1)", nullptr, CAT_CATEGORY_ALGEBRA},
+  {"pcoeff([r1,r2,..])", nullptr, D("Polynomial with the given zeros: its coefficients, highest power first."), "[1,-1,2+3i,2-3i]", nullptr, CAT_CATEGORY_POLYNOMIAL}, // (restore)
 #if defined WITH_PLOT || defined FLOWCE_STEPS || defined FLOWCE_KHICAS // (DeltaCE: its graph screen draws these)
   {"plot(expr,x)", nullptr, D("Graph of y = f(x), a list of up to 4, or equations in x and y"), "ln(x),x,0,5", "[x^2+y^2=25,y=x+1]", CAT_CATEGORY_PLOT},
   {"plotfield(f(x,y))", nullptr, D("Slope field of y' = f(x,y); F3 points: solutions through points"), "x-y", "-x/y,[x=-3..3,y=-3..3]", CAT_CATEGORY_PLOT},
@@ -1054,6 +1056,7 @@ const catalogFunc completeCaten[] = { // list of all functions (including some n
   {"q2a(expr,vars)", 0, "Matrix of a quadratic form", "x^2+3*x*y","x^2+3*x*y,[x,y]", CAT_CATEGORY_LINALG},
 #endif
   {"quo(p,q,x)", nullptr, D("Quotient of synthetic division of polynomials p and q (variable x)."), nullptr, nullptr, CAT_CATEGORY_POLYNOMIAL},
+  {"quorem(p,q,[x])", nullptr, D("Quotient and remainder of the division of p by q: [quotient, remainder]."), "x^3+2x+1,x-1", nullptr, CAT_CATEGORY_POLYNOMIAL}, // (restore)
   {"quote(x)", nullptr, D("Returns expression x unevaluated."), nullptr, nullptr, CAT_CATEGORY_ALGEBRA},
   //{"rand()", "rand()", D("Random real between 0 and 1"), 0, 0, CAT_CATEGORY_PROBA},
   //{"randint(a,b)", 0, "Random integer between a and b. With 1 argument in Xcas, random integer between 1 and n.", "5,25", "6", CAT_CATEGORY_PROBA},

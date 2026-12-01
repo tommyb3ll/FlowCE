@@ -65,6 +65,9 @@ struct mi_layout {
 
 // Lay out s[0,len) (need not be 0-terminated). caret -1: none.
 void mi_build(const char * s, int len, int caret, const mi_metrics & m, mi_layout & out);
+// (fast-steps) set: mi_build gives the extent only (no ops, no caret): the steps' layout measures
+// each line at several sizes, draws it later (half of each build was placing what is not drawn)
+extern bool mi_size_only;
 // dir 0 left, 1 right, 2 up, 3 down; returns the new caret, or -1 when up/down leaves the
 // expression (the console then moves into the history), or the same caret when left/right
 // hits an end.

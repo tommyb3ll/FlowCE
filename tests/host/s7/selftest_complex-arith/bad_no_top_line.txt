@@ -1,0 +1,4 @@
+# selftest: fail ok but no step lines
+# problem: i^23
+== i^23   [ok, 1 steps]
+   FlowCE answer: -i

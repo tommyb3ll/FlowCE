@@ -1,4 +1,4 @@
-# selftest: pass
+# selftest: fail plain evaluator
 == factor(x^2-3x+1)   [ok, 4 steps]
   No whole numbers: roots by the formula:  x=(3±sqrt(5))/2
   = x=3/2-sqrt(5)/2,x=3/2+sqrt(5)/2

@@ -149,7 +149,21 @@ static void steps_timer(long ms){
   struct itimerval it={{0,0},{ms/1000,(ms%1000)*1000}};
   setitimer(ITIMER_REAL,&it,0);
 }
+// STEPS_ANS=1: the console's answer computed first and given to the steps (steps_ans), as the calculator
+// gives it (its text without the decimal value shown under it, list[...] as [...]); else none: the steps
+// compute what they check against
+static std::string steps_ans_text;
+static void console_ans(const char * s){
+  steps_ans=0;
+  if (!getenv("STEPS_ANS") || !khicas_do_run) return;
+  steps_ans_text=khicas_do_run(s);
+  const size_t a=steps_ans_text.find("  ~");
+  if (a!=std::string::npos) steps_ans_text=steps_ans_text.substr(0,a);
+  if (!steps_ans_text.compare(0,5,"list[")) steps_ans_text=steps_ans_text.substr(4);
+  steps_ans=steps_ans_text.c_str();
+}
 static void print_steps(const char * s){
+  console_ans(s);
   signal(SIGALRM,steps_alarm);
   steps_timer(getenv("STEPS_ALARM_MS")?atol(getenv("STEPS_ALARM_MS")):20000);
   char buf[1024]; strncpy(buf,s,500); buf[500]=0;
@@ -162,6 +176,7 @@ static void print_steps(const char * s){
   if (pk){ track_start(); peak_bytes=0; }
   steps_method=getenv("STEPS_METHOD")?atoi(getenv("STEPS_METHOD")):0; // (DeltaCE: a division's other methods)
   bool ok=steps_of(g,v,contextptr);
+  steps_ans=0;
   if (pk){ track_stop(); printf("   peak heap %zu bytes\n",peak_bytes); }
   clock_gettime(CLOCK_MONOTONIC,&t1);
   steps_timer(0);
@@ -248,7 +263,9 @@ static void view_steps(const char * dir,int n,const char * s){
   int stops=1;
   steps_method=getenv("STEPS_METHOD")?atoi(getenv("STEPS_METHOD")):0; // (DeltaCE: a division's other methods)
   for (int k=0;k<stops && k<16;++k){
+    console_ans(s);
     stops=focus_steps_preview(s,ans.c_str(),k);
+    steps_ans=0;
     if (stops<0){ printf("%d: %s  no steps\n",n,s); return; }
     ui_fill(0,0,UI_W,18,ui_col(0,UC_BG)); // the status bar, as on the calculator (its label)
     ui_draw_text(&ui_tb9,"STEPS",-1,8,13,ui_ramp(0,UC_SUB,UC_BG),0);

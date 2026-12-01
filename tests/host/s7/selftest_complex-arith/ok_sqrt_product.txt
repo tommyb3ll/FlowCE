@@ -1,0 +1,11 @@
+# selftest: pass
+# problem: sqrt(-4)*sqrt(-9)
+== sqrt(-4)*sqrt(-9)   [ok, 7 steps]
+  Compute:  sqrt(-4)
+      Root of a negative number:  sqrt(-4)=sqrt(-1)*sqrt(4)=i*2=2*i
+  Compute:  sqrt(-9)
+      Root of a negative number:  sqrt(-9)=sqrt(-1)*sqrt(9)=i*3=3*i
+  Multiply term by term (FOIL):  2*i*3*i=6*i^2
+  Replace i^2 by -1:  2*i*3*i=6*(-1)
+  = 2*i*3*i=-6
+   FlowCE answer: -6

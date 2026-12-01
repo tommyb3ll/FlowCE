@@ -1,0 +1,92 @@
+# method-choice: factor(...) problems across every method; each must show its reason step (checked by tools/hostgiac/factorcheck.py)
+# --- GCF first: numbers, variables, signs, fractions
+factor(6x^2*y+9x*y^2)  # expect: steps
+factor(12x^3-18x^2+6x)  # expect: steps
+factor(4a^3*b^2+10a^2*b^3)  # expect: steps
+factor(20x^5-30x^3)  # expect: steps
+factor(-3x^2-6x)  # expect: steps
+factor(-2x^3+8x)  # expect: steps
+factor(x^3/8-1)  # expect: steps
+factor(x^2/2+x/2)  # expect: steps
+factor(15x^2+10x)  # expect: steps
+factor(8x^4-12x^3+4x^2)  # expect: steps
+factor(5m^2*n-10m*n^2+15m*n)  # expect: steps
+factor(18x^2-50)  # expect: steps
+factor(3x^3+24)  # expect: steps
+# --- two terms, difference of squares
+factor(x^2-49)  # expect: steps
+factor(49x^2-36)  # expect: steps
+factor(100x^4-121y^6)  # expect: steps
+factor(x^8-81y^4)  # expect: steps
+factor(9a^2-16b^2)  # expect: steps
+factor(4x^2/9-1)  # expect: steps
+factor(x^4-1)  # expect: steps
+factor(x^12-1)  # expect: steps
+# --- two terms, sum and difference of cubes
+factor(8x^3+27)  # expect: steps
+factor(27a^3+125b^3)  # expect: steps
+factor(x^3+64)  # expect: steps
+factor(x^6+1)  # expect: steps
+factor(x^3-64y^3)  # expect: steps
+factor(64x^6-729y^3)  # expect: steps
+factor(125x^3-8)  # expect: steps
+factor(x^6-64)  # expect: steps
+factor(64x^6-729y^6)  # expect: steps
+# --- three terms, a = 1: two numbers
+factor(x^2-5x+6)  # expect: steps
+factor(x^2+7x+12)  # expect: steps
+factor(x^2-2x-15)  # expect: steps
+factor(x^2+x-72)  # expect: steps
+factor(x^2-11x+24)  # expect: steps
+factor(x^2+5x*y+6y^2)  # expect: steps
+factor(a^2-a*b-12b^2)  # expect: steps
+factor(x^4-18x^2-40)  # expect: steps
+factor(x^4-5x^2+4)  # expect: steps
+factor(x^6+7x^3-8)  # expect: steps
+factor(x^2-x-1/4)  # expect: steps
+# --- three terms, perfect squares
+factor(x^2+6x+9)  # expect: steps
+factor(x^2-10x+25)  # expect: steps
+factor(4x^2+12x+9)  # expect: steps
+factor(9x^2-30x+25)  # expect: steps
+factor(x^2+2x*y+y^2)  # expect: steps
+factor(x^4+4x^2+4)  # expect: steps
+factor(16x^2-8x+1)  # expect: steps
+# --- three terms, a not 1: the ac method
+factor(6x^2-13x-28)  # expect: steps
+factor(2x^2+7x+3)  # expect: steps
+factor(12x^2-7x-10)  # expect: steps
+factor(3x^2-x-2)  # expect: steps
+factor(5x^2+17x+6)  # expect: steps
+factor(-6x^2+x+12)  # expect: steps
+factor(6x^2+7x*y+2y^2)  # expect: steps
+factor(6x^4+5x^2-4)  # expect: steps
+# --- four terms: grouping
+factor(10x^3+5x^2+2x*y+y)  # expect: steps
+factor(x^3+3x^2+2x+6)  # expect: steps
+factor(x*y+2x+3y+6)  # expect: steps
+factor(x*y+6+2x+3y)  # expect: steps
+factor(2x^3-x^2-6x+3)  # expect: steps
+factor(a*x+a*y+b*x+b*y)  # expect: steps
+factor(x^3-2x^2-9x+18)  # expect: steps
+factor(6x^3+9x^2+4x+6)  # expect: steps
+# --- mixed: GCF then a method, one method then another
+factor(2x^2-18)  # expect: steps
+factor(3x^3-12x)  # expect: steps
+factor(2x^3+16)  # expect: steps
+factor(5x^3+10x^2-15x)  # expect: steps
+factor(4x^3-4x^2-24x)  # expect: steps
+factor(x^4-16)  # expect: steps
+factor(2x^3*y-8x*y^3)  # expect: steps
+factor(x^3-x^2-4x+4)  # expect: steps
+# --- no method applies, or the quadratic formula: no reason step, the existing steps say why
+factor(x^2+9)  # expect: prime
+factor(x^2+x+1)  # expect: prime
+factor(4x^2+25)  # expect: prime
+factor(x^2-5)  # expect: prime
+factor(x+7)  # expect: prime
+# --- negative leading terms: -1 first, a reason in either order of the signs, a binomial handled by the ac method (no reason: not 3 terms)
+factor(-y^3+x^3)  # expect: steps
+factor(-b^2*x+a^2*x+2a^2-2b^2)  # expect: steps
+factor(-9x-2x^2+x^3+18)  # expect: steps
+factor(-x^2+9)  # expect: steps

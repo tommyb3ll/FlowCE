@@ -1,0 +1,1959 @@
+# golden: the exact -S output, times stripped. Written by: bash tests/host/s7/run_s7_tests.sh <binary> --regen (problems: golden/synthetic_m1.in).
+== propfrac((x^2-5x+6)/(x-2))   [ok, 9 steps]
+   method 2 of 3: synthetic division
+  Write c, where the divisor is 0:  x-2=0,x=2
+  = [[2, 1, -5, 6],  
+[undef, undef, undef, undef],  
+[undef, undef, undef, undef]]
+  Bring down the first coefficient:  [[2, 1, -5, 6],  
+[undef, undef, undef, undef],  
+[undef, 1, undef, undef]]
+  Multiply by c, add down the column:  2*1=2,-5+2=-3
+  = [[2, 1, -5, 6],  
+[undef, undef, 2, undef],  
+[undef, 1, -3, undef]]
+  Multiply by c, add down the column:  2*(-3)=-6,6+(-6)=0
+  = [[2, 1, -5, 6],  
+[undef, undef, 2, -6],  
+[undef, 1, -3, 0]]
+  Bottom row: the quotient, then the remainder:  (x^2-5*x+6)/(x-2)=x-3
+  The remainder is 0: the divisor is a factor:  x^2-5*x+6=(x-2)*(x-3)
+   FlowCE answer: x-3
+== propfrac((x^2-5x+6)/(x-3))   [ok, 9 steps]
+   method 2 of 3: synthetic division
+  Write c, where the divisor is 0:  x-3=0,x=3
+  = [[3, 1, -5, 6],  
+[undef, undef, undef, undef],  
+[undef, undef, undef, undef]]
+  Bring down the first coefficient:  [[3, 1, -5, 6],  
+[undef, undef, undef, undef],  
+[undef, 1, undef, undef]]
+  Multiply by c, add down the column:  3*1=3,-5+3=-2
+  = [[3, 1, -5, 6],  
+[undef, undef, 3, undef],  
+[undef, 1, -2, undef]]
+  Multiply by c, add down the column:  3*(-2)=-6,6+(-6)=0
+  = [[3, 1, -5, 6],  
+[undef, undef, 3, -6],  
+[undef, 1, -2, 0]]
+  Bottom row: the quotient, then the remainder:  (x^2-5*x+6)/(x-3)=x-2
+  The remainder is 0: the divisor is a factor:  x^2-5*x+6=(x-3)*(x-2)
+   FlowCE answer: x-2
+== propfrac((x^2+7x+10)/(x+5))   [ok, 9 steps]
+   method 2 of 3: synthetic division
+  Write c, where the divisor is 0:  x+5=0,x=-5
+  = [[-5, 1, 7, 10],  
+[undef, undef, undef, undef],  
+[undef, undef, undef, undef]]
+  Bring down the first coefficient:  [[-5, 1, 7, 10],  
+[undef, undef, undef, undef],  
+[undef, 1, undef, undef]]
+  Multiply by c, add down the column:  (-5)*1=-5,7+(-5)=2
+  = [[-5, 1, 7, 10],  
+[undef, undef, -5, undef],  
+[undef, 1, 2, undef]]
+  Multiply by c, add down the column:  (-5)*2=-10,10+(-10)=0
+  = [[-5, 1, 7, 10],  
+[undef, undef, -5, -10],  
+[undef, 1, 2, 0]]
+  Bottom row: the quotient, then the remainder:  (x^2+7*x+10)/(x+5)=x+2
+  The remainder is 0: the divisor is a factor:  x^2+7*x+10=(x+5)*(x+2)
+   FlowCE answer: x+2
+== propfrac((x^2+3x-4)/(x-2))   [ok, 9 steps]
+   method 2 of 2: synthetic division
+  Write c, where the divisor is 0:  x-2=0,x=2
+  = [[2, 1, 3, -4],  
+[undef, undef, undef, undef],  
+[undef, undef, undef, undef]]
+  Bring down the first coefficient:  [[2, 1, 3, -4],  
+[undef, undef, undef, undef],  
+[undef, 1, undef, undef]]
+  Multiply by c, add down the column:  2*1=2,3+2=5
+  = [[2, 1, 3, -4],  
+[undef, undef, 2, undef],  
+[undef, 1, 5, undef]]
+  Multiply by c, add down the column:  2*5=10,-4+10=6
+  = [[2, 1, 3, -4],  
+[undef, undef, 2, 10],  
+[undef, 1, 5, 6]]
+  Bottom row: the quotient, then the remainder:  (x^2+3*x-4)/(x-2)=x+5+6/(x-2)
+  Check: divisor times quotient, plus remainder:  x^2+3*x-4=(x-2)*(x+5)+6
+   FlowCE answer: x+5+6/(x-2)
+== propfrac((x^2+1)/(x-1))   [ok, 9 steps]
+   method 2 of 2: synthetic division
+  Write c, where the divisor is 0:  x-1=0,x=1
+  = [[1, 1, 0, 1],  
+[undef, undef, undef, undef],  
+[undef, undef, undef, undef]]
+  Bring down the first coefficient:  [[1, 1, 0, 1],  
+[undef, undef, undef, undef],  
+[undef, 1, undef, undef]]
+  Multiply by c, add down the column:  1*1=1,0+1=1
+  = [[1, 1, 0, 1],  
+[undef, undef, 1, undef],  
+[undef, 1, 1, undef]]
+  Multiply by c, add down the column:  1*1=1,1+1=2
+  = [[1, 1, 0, 1],  
+[undef, undef, 1, 1],  
+[undef, 1, 1, 2]]
+  Bottom row: the quotient, then the remainder:  (x^2+1)/(x-1)=x+1+2/(x-1)
+  Check: divisor times quotient, plus remainder:  x^2+1=(x-1)*(x+1)+2
+   FlowCE answer: x+1+2/(x-1)
+== propfrac((3x^2-2x+7)/(x+4))   [ok, 9 steps]
+   method 2 of 2: synthetic division
+  Write c, where the divisor is 0:  x+4=0,x=-4
+  = [[-4, 3, -2, 7],  
+[undef, undef, undef, undef],  
+[undef, undef, undef, undef]]
+  Bring down the first coefficient:  [[-4, 3, -2, 7],  
+[undef, undef, undef, undef],  
+[undef, 3, undef, undef]]
+  Multiply by c, add down the column:  (-4)*3=-12,-2+(-12)=-14
+  = [[-4, 3, -2, 7],  
+[undef, undef, -12, undef],  
+[undef, 3, -14, undef]]
+  Multiply by c, add down the column:  (-4)*(-14)=56,7+56=63
+  = [[-4, 3, -2, 7],  
+[undef, undef, -12, 56],  
+[undef, 3, -14, 63]]
+  Bottom row: the quotient, then the remainder:  (3*x^2-2*x+7)/(x+4)=3*x-14+63/(x+4)
+  Check: divisor times quotient, plus remainder:  3*x^2-2*x+7=(x+4)*(3*x-14)+63
+   FlowCE answer: 3*x-14+63/(x+4)
+== propfrac((-x^2+4x-3)/(x-1))   [ok, 9 steps]
+   method 2 of 3: synthetic division
+  Write c, where the divisor is 0:  x-1=0,x=1
+  = [[1, -1, 4, -3],  
+[undef, undef, undef, undef],  
+[undef, undef, undef, undef]]
+  Bring down the first coefficient:  [[1, -1, 4, -3],  
+[undef, undef, undef, undef],  
+[undef, -1, undef, undef]]
+  Multiply by c, add down the column:  1*(-1)=-1,4+(-1)=3
+  = [[1, -1, 4, -3],  
+[undef, undef, -1, undef],  
+[undef, -1, 3, undef]]
+  Multiply by c, add down the column:  1*3=3,-3+3=0
+  = [[1, -1, 4, -3],  
+[undef, undef, -1, 3],  
+[undef, -1, 3, 0]]
+  Bottom row: the quotient, then the remainder:  (-x^2+4*x-3)/(x-1)=3-x
+  The remainder is 0: the divisor is a factor:  -x^2+4*x-3=(x-1)*(-x+3)
+   FlowCE answer: 3-x
+== propfrac((x^2-9)/(x+3))   [ok, 9 steps]
+   method 2 of 3: synthetic division
+  Write c, where the divisor is 0:  x+3=0,x=-3
+  = [[-3, 1, 0, -9],  
+[undef, undef, undef, undef],  
+[undef, undef, undef, undef]]
+  Bring down the first coefficient:  [[-3, 1, 0, -9],  
+[undef, undef, undef, undef],  
+[undef, 1, undef, undef]]
+  Multiply by c, add down the column:  (-3)*1=-3,0+(-3)=-3
+  = [[-3, 1, 0, -9],  
+[undef, undef, -3, undef],  
+[undef, 1, -3, undef]]
+  Multiply by c, add down the column:  (-3)*(-3)=9,-9+9=0
+  = [[-3, 1, 0, -9],  
+[undef, undef, -3, 9],  
+[undef, 1, -3, 0]]
+  Bottom row: the quotient, then the remainder:  (x^2-9)/(x+3)=x-3
+  The remainder is 0: the divisor is a factor:  x^2-9=(x+3)*(x-3)
+   FlowCE answer: x-3
+== propfrac((x^3-2x^2+4)/(x-3))   [ok, 11 steps]
+   method 2 of 2: synthetic division
+  Write c, where the divisor is 0:  x-3=0,x=3
+  = [[3, 1, -2, 0, 4],  
+[undef, undef, undef, undef, undef],  
+[undef, undef, undef, undef, undef]]
+  Bring down the first coefficient:  [[3, 1, -2, 0, 4],  
+[undef, undef, undef, undef, undef],  
+[undef, 1, undef, undef, undef]]
+  Multiply by c, add down the column:  3*1=3,-2+3=1
+  = [[3, 1, -2, 0, 4],  
+[undef, undef, 3, undef, undef],  
+[undef, 1, 1, undef, undef]]
+  Multiply by c, add down the column:  3*1=3,0+3=3
+  = [[3, 1, -2, 0, 4],  
+[undef, undef, 3, 3, undef],  
+[undef, 1, 1, 3, undef]]
+  Multiply by c, add down the column:  3*3=9,4+9=13
+  = [[3, 1, -2, 0, 4],  
+[undef, undef, 3, 3, 9],  
+[undef, 1, 1, 3, 13]]
+  Bottom row: the quotient, then the remainder:  (x^3-2*x^2+4)/(x-3)=x^2+x+3+13/(x-3)
+  Check: divisor times quotient, plus remainder:  x^3-2*x^2+4=(x-3)*(x^2+x+3)+13
+   FlowCE answer: x^2+x+3+13/(x-3)
+== propfrac((x^3-8)/(x-2))   [ok, 11 steps]
+   method 2 of 3: synthetic division
+  Write c, where the divisor is 0:  x-2=0,x=2
+  = [[2, 1, 0, 0, -8],  
+[undef, undef, undef, undef, undef],  
+[undef, undef, undef, undef, undef]]
+  Bring down the first coefficient:  [[2, 1, 0, 0, -8],  
+[undef, undef, undef, undef, undef],  
+[undef, 1, undef, undef, undef]]
+  Multiply by c, add down the column:  2*1=2,0+2=2
+  = [[2, 1, 0, 0, -8],  
+[undef, undef, 2, undef, undef],  
+[undef, 1, 2, undef, undef]]
+  Multiply by c, add down the column:  2*2=4,0+4=4
+  = [[2, 1, 0, 0, -8],  
+[undef, undef, 2, 4, undef],  
+[undef, 1, 2, 4, undef]]
+  Multiply by c, add down the column:  2*4=8,-8+8=0
+  = [[2, 1, 0, 0, -8],  
+[undef, undef, 2, 4, 8],  
+[undef, 1, 2, 4, 0]]
+  Bottom row: the quotient, then the remainder:  (x^3-8)/(x-2)=x^2+2*x+4
+  The remainder is 0: the divisor is a factor:  x^3-8=(x-2)*(x^2+2*x+4)
+   FlowCE answer: x^2+2*x+4
+== propfrac((x^3+1)/(x+1))   [ok, 11 steps]
+   method 2 of 3: synthetic division
+  Write c, where the divisor is 0:  x+1=0,x=-1
+  = [[-1, 1, 0, 0, 1],  
+[undef, undef, undef, undef, undef],  
+[undef, undef, undef, undef, undef]]
+  Bring down the first coefficient:  [[-1, 1, 0, 0, 1],  
+[undef, undef, undef, undef, undef],  
+[undef, 1, undef, undef, undef]]
+  Multiply by c, add down the column:  (-1)*1=-1,0+(-1)=-1
+  = [[-1, 1, 0, 0, 1],  
+[undef, undef, -1, undef, undef],  
+[undef, 1, -1, undef, undef]]
+  Multiply by c, add down the column:  (-1)*(-1)=1,0+1=1
+  = [[-1, 1, 0, 0, 1],  
+[undef, undef, -1, 1, undef],  
+[undef, 1, -1, 1, undef]]
+  Multiply by c, add down the column:  (-1)*1=-1,1+(-1)=0
+  = [[-1, 1, 0, 0, 1],  
+[undef, undef, -1, 1, -1],  
+[undef, 1, -1, 1, 0]]
+  Bottom row: the quotient, then the remainder:  (x^3+1)/(x+1)=x^2-x+1
+  The remainder is 0: the divisor is a factor:  x^3+1=(x+1)*(x^2-x+1)
+   FlowCE answer: x^2-x+1
+== propfrac((x^3+1)/(x-2))   [ok, 11 steps]
+   method 2 of 2: synthetic division
+  Write c, where the divisor is 0:  x-2=0,x=2
+  = [[2, 1, 0, 0, 1],  
+[undef, undef, undef, undef, undef],  
+[undef, undef, undef, undef, undef]]
+  Bring down the first coefficient:  [[2, 1, 0, 0, 1],  
+[undef, undef, undef, undef, undef],  
+[undef, 1, undef, undef, undef]]
+  Multiply by c, add down the column:  2*1=2,0+2=2
+  = [[2, 1, 0, 0, 1],  
+[undef, undef, 2, undef, undef],  
+[undef, 1, 2, undef, undef]]
+  Multiply by c, add down the column:  2*2=4,0+4=4
+  = [[2, 1, 0, 0, 1],  
+[undef, undef, 2, 4, undef],  
+[undef, 1, 2, 4, undef]]
+  Multiply by c, add down the column:  2*4=8,1+8=9
+  = [[2, 1, 0, 0, 1],  
+[undef, undef, 2, 4, 8],  
+[undef, 1, 2, 4, 9]]
+  Bottom row: the quotient, then the remainder:  (x^3+1)/(x-2)=x^2+2*x+4+9/(x-2)
+  Check: divisor times quotient, plus remainder:  x^3+1=(x-2)*(x^2+2*x+4)+9
+   FlowCE answer: x^2+2*x+4+9/(x-2)
+== propfrac((x^3-7x-6)/(x+2))   [ok, 11 steps]
+   method 2 of 3: synthetic division
+  Write c, where the divisor is 0:  x+2=0,x=-2
+  = [[-2, 1, 0, -7, -6],  
+[undef, undef, undef, undef, undef],  
+[undef, undef, undef, undef, undef]]
+  Bring down the first coefficient:  [[-2, 1, 0, -7, -6],  
+[undef, undef, undef, undef, undef],  
+[undef, 1, undef, undef, undef]]
+  Multiply by c, add down the column:  (-2)*1=-2,0+(-2)=-2
+  = [[-2, 1, 0, -7, -6],  
+[undef, undef, -2, undef, undef],  
+[undef, 1, -2, undef, undef]]
+  Multiply by c, add down the column:  (-2)*(-2)=4,-7+4=-3
+  = [[-2, 1, 0, -7, -6],  
+[undef, undef, -2, 4, undef],  
+[undef, 1, -2, -3, undef]]
+  Multiply by c, add down the column:  (-2)*(-3)=6,-6+6=0
+  = [[-2, 1, 0, -7, -6],  
+[undef, undef, -2, 4, 6],  
+[undef, 1, -2, -3, 0]]
+  Bottom row: the quotient, then the remainder:  (x^3-7*x-6)/(x+2)=x^2-2*x-3
+  The remainder is 0: the divisor is a factor:  x^3-7*x-6=(x+2)*(x^2-2*x-3)
+   FlowCE answer: x^2-2*x-3
+== propfrac((x^3+x)/(x-1))   [ok, 11 steps]
+   method 2 of 2: synthetic division
+  Write c, where the divisor is 0:  x-1=0,x=1
+  = [[1, 1, 0, 1, 0],  
+[undef, undef, undef, undef, undef],  
+[undef, undef, undef, undef, undef]]
+  Bring down the first coefficient:  [[1, 1, 0, 1, 0],  
+[undef, undef, undef, undef, undef],  
+[undef, 1, undef, undef, undef]]
+  Multiply by c, add down the column:  1*1=1,0+1=1
+  = [[1, 1, 0, 1, 0],  
+[undef, undef, 1, undef, undef],  
+[undef, 1, 1, undef, undef]]
+  Multiply by c, add down the column:  1*1=1,1+1=2
+  = [[1, 1, 0, 1, 0],  
+[undef, undef, 1, 1, undef],  
+[undef, 1, 1, 2, undef]]
+  Multiply by c, add down the column:  1*2=2,0+2=2
+  = [[1, 1, 0, 1, 0],  
+[undef, undef, 1, 1, 2],  
+[undef, 1, 1, 2, 2]]
+  Bottom row: the quotient, then the remainder:  (x^3+x)/(x-1)=x^2+x+2+2/(x-1)
+  Check: divisor times quotient, plus remainder:  x^3+x=(x-1)*(x^2+x+2)+2
+   FlowCE answer: x^2+x+2+2/(x-1)
+== propfrac((2x^3-5x+1)/(x-4))   [ok, 11 steps]
+   method 2 of 2: synthetic division
+  Write c, where the divisor is 0:  x-4=0,x=4
+  = [[4, 2, 0, -5, 1],  
+[undef, undef, undef, undef, undef],  
+[undef, undef, undef, undef, undef]]
+  Bring down the first coefficient:  [[4, 2, 0, -5, 1],  
+[undef, undef, undef, undef, undef],  
+[undef, 2, undef, undef, undef]]
+  Multiply by c, add down the column:  4*2=8,0+8=8
+  = [[4, 2, 0, -5, 1],  
+[undef, undef, 8, undef, undef],  
+[undef, 2, 8, undef, undef]]
+  Multiply by c, add down the column:  4*8=32,-5+32=27
+  = [[4, 2, 0, -5, 1],  
+[undef, undef, 8, 32, undef],  
+[undef, 2, 8, 27, undef]]
+  Multiply by c, add down the column:  4*27=108,1+108=109
+  = [[4, 2, 0, -5, 1],  
+[undef, undef, 8, 32, 108],  
+[undef, 2, 8, 27, 109]]
+  Bottom row: the quotient, then the remainder:  (2*x^3-5*x+1)/(x-4)=2*x^2+8*x+27+109/(x-4)
+  Check: divisor times quotient, plus remainder:  2*x^3-5*x+1=(x-4)*(2*x^2+8*x+27)+109
+   FlowCE answer: 2*x^2+8*x+27+109/(x-4)
+== propfrac((x^3-x^2)/(x-1))   [ok, 11 steps]
+   method 2 of 3: synthetic division
+  Write c, where the divisor is 0:  x-1=0,x=1
+  = [[1, 1, -1, 0, 0],  
+[undef, undef, undef, undef, undef],  
+[undef, undef, undef, undef, undef]]
+  Bring down the first coefficient:  [[1, 1, -1, 0, 0],  
+[undef, undef, undef, undef, undef],  
+[undef, 1, undef, undef, undef]]
+  Multiply by c, add down the column:  1*1=1,-1+1=0
+  = [[1, 1, -1, 0, 0],  
+[undef, undef, 1, undef, undef],  
+[undef, 1, 0, undef, undef]]
+  Multiply by c, add down the column:  1*0=0,0+0=0
+  = [[1, 1, -1, 0, 0],  
+[undef, undef, 1, 0, undef],  
+[undef, 1, 0, 0, undef]]
+  Multiply by c, add down the column:  1*0=0,0+0=0
+  = [[1, 1, -1, 0, 0],  
+[undef, undef, 1, 0, 0],  
+[undef, 1, 0, 0, 0]]
+  Bottom row: the quotient, then the remainder:  (x^3-x^2)/(x-1)=x^2
+  The remainder is 0: the divisor is a factor:  x^3-x^2=(x-1)*(x^2)
+   FlowCE answer: x^2
+== propfrac((5x^3+2)/(x+3))   [ok, 11 steps]
+   method 2 of 2: synthetic division
+  Write c, where the divisor is 0:  x+3=0,x=-3
+  = [[-3, 5, 0, 0, 2],  
+[undef, undef, undef, undef, undef],  
+[undef, undef, undef, undef, undef]]
+  Bring down the first coefficient:  [[-3, 5, 0, 0, 2],  
+[undef, undef, undef, undef, undef],  
+[undef, 5, undef, undef, undef]]
+  Multiply by c, add down the column:  (-3)*5=-15,0+(-15)=-15
+  = [[-3, 5, 0, 0, 2],  
+[undef, undef, -15, undef, undef],  
+[undef, 5, -15, undef, undef]]
+  Multiply by c, add down the column:  (-3)*(-15)=45,0+45=45
+  = [[-3, 5, 0, 0, 2],  
+[undef, undef, -15, 45, undef],  
+[undef, 5, -15, 45, undef]]
+  Multiply by c, add down the column:  (-3)*45=-135,2+(-135)=-133
+  = [[-3, 5, 0, 0, 2],  
+[undef, undef, -15, 45, -135],  
+[undef, 5, -15, 45, -133]]
+  Bottom row: the quotient, then the remainder:  (5*x^3+2)/(x+3)=5*x^2-15*x+45-133/(x+3)
+  Check: divisor times quotient, plus remainder:  5*x^3+2=(x+3)*(5*x^2-15*x+45)-133
+   FlowCE answer: 5*x^2-15*x+45-133/(x+3)
+== propfrac((x^4-16)/(x+2))   [ok, 13 steps]
+   method 2 of 3: synthetic division
+  Write c, where the divisor is 0:  x+2=0,x=-2
+  = [[-2, 1, 0, 0, 0, -16],  
+[undef, undef, undef, undef, undef, undef],  
+[undef, undef, undef, undef, undef, undef]]
+  Bring down the first coefficient:  [[-2, 1, 0, 0, 0, -16],  
+[undef, undef, undef, undef, undef, undef],  
+[undef, 1, undef, undef, undef, undef]]
+  Multiply by c, add down the column:  (-2)*1=-2,0+(-2)=-2
+  = [[-2, 1, 0, 0, 0, -16],  
+[undef, undef, -2, undef, undef, undef],  
+[undef, 1, -2, undef, undef, undef]]
+  Multiply by c, add down the column:  (-2)*(-2)=4,0+4=4
+  = [[-2, 1, 0, 0, 0, -16],  
+[undef, undef, -2, 4, undef, undef],  
+[undef, 1, -2, 4, undef, undef]]
+  Multiply by c, add down the column:  (-2)*4=-8,0+(-8)=-8
+  = [[-2, 1, 0, 0, 0, -16],  
+[undef, undef, -2, 4, -8, undef],  
+[undef, 1, -2, 4, -8, undef]]
+  Multiply by c, add down the column:  (-2)*(-8)=16,-16+16=0
+  = [[-2, 1, 0, 0, 0, -16],  
+[undef, undef, -2, 4, -8, 16],  
+[undef, 1, -2, 4, -8, 0]]
+  Bottom row: the quotient, then the remainder:  (x^4-16)/(x+2)=x^3-2*x^2+4*x-8
+  The remainder is 0: the divisor is a factor:  x^4-16=(x+2)*(x^3-2*x^2+4*x-8)
+   FlowCE answer: x^3-2*x^2+4*x-8
+== propfrac((x^4-16)/(x-2))   [ok, 13 steps]
+   method 2 of 3: synthetic division
+  Write c, where the divisor is 0:  x-2=0,x=2
+  = [[2, 1, 0, 0, 0, -16],  
+[undef, undef, undef, undef, undef, undef],  
+[undef, undef, undef, undef, undef, undef]]
+  Bring down the first coefficient:  [[2, 1, 0, 0, 0, -16],  
+[undef, undef, undef, undef, undef, undef],  
+[undef, 1, undef, undef, undef, undef]]
+  Multiply by c, add down the column:  2*1=2,0+2=2
+  = [[2, 1, 0, 0, 0, -16],  
+[undef, undef, 2, undef, undef, undef],  
+[undef, 1, 2, undef, undef, undef]]
+  Multiply by c, add down the column:  2*2=4,0+4=4
+  = [[2, 1, 0, 0, 0, -16],  
+[undef, undef, 2, 4, undef, undef],  
+[undef, 1, 2, 4, undef, undef]]
+  Multiply by c, add down the column:  2*4=8,0+8=8
+  = [[2, 1, 0, 0, 0, -16],  
+[undef, undef, 2, 4, 8, undef],  
+[undef, 1, 2, 4, 8, undef]]
+  Multiply by c, add down the column:  2*8=16,-16+16=0
+  = [[2, 1, 0, 0, 0, -16],  
+[undef, undef, 2, 4, 8, 16],  
+[undef, 1, 2, 4, 8, 0]]
+  Bottom row: the quotient, then the remainder:  (x^4-16)/(x-2)=x^3+2*x^2+4*x+8
+  The remainder is 0: the divisor is a factor:  x^4-16=(x-2)*(x^3+2*x^2+4*x+8)
+   FlowCE answer: x^3+2*x^2+4*x+8
+== propfrac((x^4+x^2+1)/(x-1))   [ok, 13 steps]
+   method 2 of 2: synthetic division
+  Write c, where the divisor is 0:  x-1=0,x=1
+  = [[1, 1, 0, 1, 0, 1],  
+[undef, undef, undef, undef, undef, undef],  
+[undef, undef, undef, undef, undef, undef]]
+  Bring down the first coefficient:  [[1, 1, 0, 1, 0, 1],  
+[undef, undef, undef, undef, undef, undef],  
+[undef, 1, undef, undef, undef, undef]]
+  Multiply by c, add down the column:  1*1=1,0+1=1
+  = [[1, 1, 0, 1, 0, 1],  
+[undef, undef, 1, undef, undef, undef],  
+[undef, 1, 1, undef, undef, undef]]
+  Multiply by c, add down the column:  1*1=1,1+1=2
+  = [[1, 1, 0, 1, 0, 1],  
+[undef, undef, 1, 1, undef, undef],  
+[undef, 1, 1, 2, undef, undef]]
+  Multiply by c, add down the column:  1*2=2,0+2=2
+  = [[1, 1, 0, 1, 0, 1],  
+[undef, undef, 1, 1, 2, undef],  
+[undef, 1, 1, 2, 2, undef]]
+  Multiply by c, add down the column:  1*2=2,1+2=3
+  = [[1, 1, 0, 1, 0, 1],  
+[undef, undef, 1, 1, 2, 2],  
+[undef, 1, 1, 2, 2, 3]]
+  Bottom row: the quotient, then the remainder:  (x^4+x^2+1)/(x-1)=x^3+x^2+2*x+2+3/(x-1)
+  Check: divisor times quotient, plus remainder:  x^4+x^2+1=(x-1)*(x^3+x^2+2*x+2)+3
+   FlowCE answer: x^3+x^2+2*x+2+3/(x-1)
+== propfrac((x^4-3x^3+2x-5)/(x-3))   [ok, 13 steps]
+   method 2 of 2: synthetic division
+  Write c, where the divisor is 0:  x-3=0,x=3
+  = [[3, 1, -3, 0, 2, -5],  
+[undef, undef, undef, undef, undef, undef],  
+[undef, undef, undef, undef, undef, undef]]
+  Bring down the first coefficient:  [[3, 1, -3, 0, 2, -5],  
+[undef, undef, undef, undef, undef, undef],  
+[undef, 1, undef, undef, undef, undef]]
+  Multiply by c, add down the column:  3*1=3,-3+3=0
+  = [[3, 1, -3, 0, 2, -5],  
+[undef, undef, 3, undef, undef, undef],  
+[undef, 1, 0, undef, undef, undef]]
+  Multiply by c, add down the column:  3*0=0,0+0=0
+  = [[3, 1, -3, 0, 2, -5],  
+[undef, undef, 3, 0, undef, undef],  
+[undef, 1, 0, 0, undef, undef]]
+  Multiply by c, add down the column:  3*0=0,2+0=2
+  = [[3, 1, -3, 0, 2, -5],  
+[undef, undef, 3, 0, 0, undef],  
+[undef, 1, 0, 0, 2, undef]]
+  Multiply by c, add down the column:  3*2=6,-5+6=1
+  = [[3, 1, -3, 0, 2, -5],  
+[undef, undef, 3, 0, 0, 6],  
+[undef, 1, 0, 0, 2, 1]]
+  Bottom row: the quotient, then the remainder:  (x^4-3*x^3+2*x-5)/(x-3)=x^3+2+1/(x-3)
+  Check: divisor times quotient, plus remainder:  x^4-3*x^3+2*x-5=(x-3)*(x^3+2)+1
+   FlowCE answer: x^3+2+1/(x-3)
+== propfrac((2x^4-x^3+x-9)/(x+1))   [ok, 13 steps]
+   method 2 of 2: synthetic division
+  Write c, where the divisor is 0:  x+1=0,x=-1
+  = [[-1, 2, -1, 0, 1, -9],  
+[undef, undef, undef, undef, undef, undef],  
+[undef, undef, undef, undef, undef, undef]]
+  Bring down the first coefficient:  [[-1, 2, -1, 0, 1, -9],  
+[undef, undef, undef, undef, undef, undef],  
+[undef, 2, undef, undef, undef, undef]]
+  Multiply by c, add down the column:  (-1)*2=-2,-1+(-2)=-3
+  = [[-1, 2, -1, 0, 1, -9],  
+[undef, undef, -2, undef, undef, undef],  
+[undef, 2, -3, undef, undef, undef]]
+  Multiply by c, add down the column:  (-1)*(-3)=3,0+3=3
+  = [[-1, 2, -1, 0, 1, -9],  
+[undef, undef, -2, 3, undef, undef],  
+[undef, 2, -3, 3, undef, undef]]
+  Multiply by c, add down the column:  (-1)*3=-3,1+(-3)=-2
+  = [[-1, 2, -1, 0, 1, -9],  
+[undef, undef, -2, 3, -3, undef],  
+[undef, 2, -3, 3, -2, undef]]
+  Multiply by c, add down the column:  (-1)*(-2)=2,-9+2=-7
+  = [[-1, 2, -1, 0, 1, -9],  
+[undef, undef, -2, 3, -3, 2],  
+[undef, 2, -3, 3, -2, -7]]
+  Bottom row: the quotient, then the remainder:  (2*x^4-x^3+x-9)/(x+1)=2*x^3-3*x^2+3*x-2-7/(x+1)
+  Check: divisor times quotient, plus remainder:  2*x^4-x^3+x-9=(x+1)*(2*x^3-3*x^2+3*x-2)-7
+   FlowCE answer: 2*x^3-3*x^2+3*x-2-7/(x+1)
+== propfrac((x^5-32)/(x-2))   [ok, 15 steps]
+   method 2 of 3: synthetic division
+  Write c, where the divisor is 0:  x-2=0,x=2
+  = [[2, 1, 0, 0, 0, 0, -32],  
+[undef, undef, undef, undef, undef, undef, undef],  
+[undef, undef, undef, undef, undef, undef, undef]]
+  Bring down the first coefficient:  [[2, 1, 0, 0, 0, 0, -32],  
+[undef, undef, undef, undef, undef, undef, undef],  
+[undef, 1, undef, undef, undef, undef, undef]]
+  Multiply by c, add down the column:  2*1=2,0+2=2
+  = [[2, 1, 0, 0, 0, 0, -32],  
+[undef, undef, 2, undef, undef, undef, undef],  
+[undef, 1, 2, undef, undef, undef, undef]]
+  Multiply by c, add down the column:  2*2=4,0+4=4
+  = [[2, 1, 0, 0, 0, 0, -32],  
+[undef, undef, 2, 4, undef, undef, undef],  
+[undef, 1, 2, 4, undef, undef, undef]]
+  Multiply by c, add down the column:  2*4=8,0+8=8
+  = [[2, 1, 0, 0, 0, 0, -32],  
+[undef, undef, 2, 4, 8, undef, undef],  
+[undef, 1, 2, 4, 8, undef, undef]]
+  Multiply by c, add down the column:  2*8=16,0+16=16
+  = [[2, 1, 0, 0, 0, 0, -32],  
+[undef, undef, 2, 4, 8, 16, undef],  
+[undef, 1, 2, 4, 8, 16, undef]]
+  Multiply by c, add down the column:  2*16=32,-32+32=0
+  = [[2, 1, 0, 0, 0, 0, -32],  
+[undef, undef, 2, 4, 8, 16, 32],  
+[undef, 1, 2, 4, 8, 16, 0]]
+  Bottom row: the quotient, then the remainder:  (x^5-32)/(x-2)=x^4+2*x^3+4*x^2+8*x+16
+  The remainder is 0: the divisor is a factor:  x^5-32=(x-2)*(x^4+2*x^3+4*x^2+8*x+16)
+   FlowCE answer: x^4+2*x^3+4*x^2+8*x+16
+== propfrac((x^5+1)/(x+1))   [ok, 15 steps]
+   method 2 of 3: synthetic division
+  Write c, where the divisor is 0:  x+1=0,x=-1
+  = [[-1, 1, 0, 0, 0, 0, 1],  
+[undef, undef, undef, undef, undef, undef, undef],  
+[undef, undef, undef, undef, undef, undef, undef]]
+  Bring down the first coefficient:  [[-1, 1, 0, 0, 0, 0, 1],  
+[undef, undef, undef, undef, undef, undef, undef],  
+[undef, 1, undef, undef, undef, undef, undef]]
+  Multiply by c, add down the column:  (-1)*1=-1,0+(-1)=-1
+  = [[-1, 1, 0, 0, 0, 0, 1],  
+[undef, undef, -1, undef, undef, undef, undef],  
+[undef, 1, -1, undef, undef, undef, undef]]
+  Multiply by c, add down the column:  (-1)*(-1)=1,0+1=1
+  = [[-1, 1, 0, 0, 0, 0, 1],  
+[undef, undef, -1, 1, undef, undef, undef],  
+[undef, 1, -1, 1, undef, undef, undef]]
+  Multiply by c, add down the column:  (-1)*1=-1,0+(-1)=-1
+  = [[-1, 1, 0, 0, 0, 0, 1],  
+[undef, undef, -1, 1, -1, undef, undef],  
+[undef, 1, -1, 1, -1, undef, undef]]
+  Multiply by c, add down the column:  (-1)*(-1)=1,0+1=1
+  = [[-1, 1, 0, 0, 0, 0, 1],  
+[undef, undef, -1, 1, -1, 1, undef],  
+[undef, 1, -1, 1, -1, 1, undef]]
+  Multiply by c, add down the column:  (-1)*1=-1,1+(-1)=0
+  = [[-1, 1, 0, 0, 0, 0, 1],  
+[undef, undef, -1, 1, -1, 1, -1],  
+[undef, 1, -1, 1, -1, 1, 0]]
+  Bottom row: the quotient, then the remainder:  (x^5+1)/(x+1)=x^4-x^3+x^2-x+1
+  The remainder is 0: the divisor is a factor:  x^5+1=(x+1)*(x^4-x^3+x^2-x+1)
+   FlowCE answer: x^4-x^3+x^2-x+1
+== propfrac((x^5-x)/(x-1))   [ok, 15 steps]
+   method 2 of 3: synthetic division
+  Write c, where the divisor is 0:  x-1=0,x=1
+  = [[1, 1, 0, 0, 0, -1, 0],  
+[undef, undef, undef, undef, undef, undef, undef],  
+[undef, undef, undef, undef, undef, undef, undef]]
+  Bring down the first coefficient:  [[1, 1, 0, 0, 0, -1, 0],  
+[undef, undef, undef, undef, undef, undef, undef],  
+[undef, 1, undef, undef, undef, undef, undef]]
+  Multiply by c, add down the column:  1*1=1,0+1=1
+  = [[1, 1, 0, 0, 0, -1, 0],  
+[undef, undef, 1, undef, undef, undef, undef],  
+[undef, 1, 1, undef, undef, undef, undef]]
+  Multiply by c, add down the column:  1*1=1,0+1=1
+  = [[1, 1, 0, 0, 0, -1, 0],  
+[undef, undef, 1, 1, undef, undef, undef],  
+[undef, 1, 1, 1, undef, undef, undef]]
+  Multiply by c, add down the column:  1*1=1,0+1=1
+  = [[1, 1, 0, 0, 0, -1, 0],  
+[undef, undef, 1, 1, 1, undef, undef],  
+[undef, 1, 1, 1, 1, undef, undef]]
+  Multiply by c, add down the column:  1*1=1,-1+1=0
+  = [[1, 1, 0, 0, 0, -1, 0],  
+[undef, undef, 1, 1, 1, 1, undef],  
+[undef, 1, 1, 1, 1, 0, undef]]
+  Multiply by c, add down the column:  1*0=0,0+0=0
+  = [[1, 1, 0, 0, 0, -1, 0],  
+[undef, undef, 1, 1, 1, 1, 0],  
+[undef, 1, 1, 1, 1, 0, 0]]
+  Bottom row: the quotient, then the remainder:  (x^5-x)/(x-1)=x^4+x^3+x^2+x
+  The remainder is 0: the divisor is a factor:  x^5-x=(x-1)*(x^4+x^3+x^2+x)
+   FlowCE answer: x^4+x^3+x^2+x
+== propfrac((3x^5-4x^3+x^2-7)/(x+2))   [ok, 15 steps]
+   method 2 of 2: synthetic division
+  Write c, where the divisor is 0:  x+2=0,x=-2
+  = [[-2, 3, 0, -4, 1, 0, -7],  
+[undef, undef, undef, undef, undef, undef, undef],  
+[undef, undef, undef, undef, undef, undef, undef]]
+  Bring down the first coefficient:  [[-2, 3, 0, -4, 1, 0, -7],  
+[undef, undef, undef, undef, undef, undef, undef],  
+[undef, 3, undef, undef, undef, undef, undef]]
+  Multiply by c, add down the column:  (-2)*3=-6,0+(-6)=-6
+  = [[-2, 3, 0, -4, 1, 0, -7],  
+[undef, undef, -6, undef, undef, undef, undef],  
+[undef, 3, -6, undef, undef, undef, undef]]
+  Multiply by c, add down the column:  (-2)*(-6)=12,-4+12=8
+  = [[-2, 3, 0, -4, 1, 0, -7],  
+[undef, undef, -6, 12, undef, undef, undef],  
+[undef, 3, -6, 8, undef, undef, undef]]
+  Multiply by c, add down the column:  (-2)*8=-16,1+(-16)=-15
+  = [[-2, 3, 0, -4, 1, 0, -7],  
+[undef, undef, -6, 12, -16, undef, undef],  
+[undef, 3, -6, 8, -15, undef, undef]]
+  Multiply by c, add down the column:  (-2)*(-15)=30,0+30=30
+  = [[-2, 3, 0, -4, 1, 0, -7],  
+[undef, undef, -6, 12, -16, 30, undef],  
+[undef, 3, -6, 8, -15, 30, undef]]
+  Multiply by c, add down the column:  (-2)*30=-60,-7+(-60)=-67
+  = [[-2, 3, 0, -4, 1, 0, -7],  
+[undef, undef, -6, 12, -16, 30, -60],  
+[undef, 3, -6, 8, -15, 30, -67]]
+  Bottom row: the quotient, then the remainder:  (3*x^5-4*x^3+x^2-7)/(x+2)=3*x^4-6*x^3+8*x^2-15*x+30-67/(x+2)
+  Check: divisor times quotient, plus remainder:  3*x^5-4*x^3+x^2-7=(x+2)*(3*x^4-6*x^3+8*x^2-15*x+30)-67
+   FlowCE answer: 3*x^4-6*x^3+8*x^2-15*x+30-67/(x+2)
+== propfrac((x^6-1)/(x-1))   [ok, 17 steps]
+   method 2 of 3: synthetic division
+  Write c, where the divisor is 0:  x-1=0,x=1
+  = [[1, 1, 0, 0, 0, 0, 0, -1],  
+[undef, undef, undef, undef, undef, undef, undef, undef],  
+[undef, undef, undef, undef, undef, undef, undef, undef]]
+  Bring down the first coefficient:  [[1, 1, 0, 0, 0, 0, 0, -1],  
+[undef, undef, undef, undef, undef, undef, undef, undef],  
+[undef, 1, undef, undef, undef, undef, undef, undef]]
+  Multiply by c, add down the column:  1*1=1,0+1=1
+  = [[1, 1, 0, 0, 0, 0, 0, -1],  
+[undef, undef, 1, undef, undef, undef, undef, undef],  
+[undef, 1, 1, undef, undef, undef, undef, undef]]
+  Multiply by c, add down the column:  1*1=1,0+1=1
+  = [[1, 1, 0, 0, 0, 0, 0, -1],  
+[undef, undef, 1, 1, undef, undef, undef, undef],  
+[undef, 1, 1, 1, undef, undef, undef, undef]]
+  Multiply by c, add down the column:  1*1=1,0+1=1
+  = [[1, 1, 0, 0, 0, 0, 0, -1],  
+[undef, undef, 1, 1, 1, undef, undef, undef],  
+[undef, 1, 1, 1, 1, undef, undef, undef]]
+  Multiply by c, add down the column:  1*1=1,0+1=1
+  = [[1, 1, 0, 0, 0, 0, 0, -1],  
+[undef, undef, 1, 1, 1, 1, undef, undef],  
+[undef, 1, 1, 1, 1, 1, undef, undef]]
+  Multiply by c, add down the column:  1*1=1,0+1=1
+  = [[1, 1, 0, 0, 0, 0, 0, -1],  
+[undef, undef, 1, 1, 1, 1, 1, undef],  
+[undef, 1, 1, 1, 1, 1, 1, undef]]
+  Multiply by c, add down the column:  1*1=1,-1+1=0
+  = [[1, 1, 0, 0, 0, 0, 0, -1],  
+[undef, undef, 1, 1, 1, 1, 1, 1],  
+[undef, 1, 1, 1, 1, 1, 1, 0]]
+  Bottom row: the quotient, then the remainder:  (x^6-1)/(x-1)=x^5+x^4+x^3+x^2+x+1
+  The remainder is 0: the divisor is a factor:  x^6-1=(x-1)*(x^5+x^4+x^3+x^2+x+1)
+   FlowCE answer: x^5+x^4+x^3+x^2+x+1
+== propfrac((x^6-64)/(x+2))   [ok, 17 steps]
+   method 2 of 3: synthetic division
+  Write c, where the divisor is 0:  x+2=0,x=-2
+  = [[-2, 1, 0, 0, 0, 0, 0, -64],  
+[undef, undef, undef, undef, undef, undef, undef, undef],  
+[undef, undef, undef, undef, undef, undef, undef, undef]]
+  Bring down the first coefficient:  [[-2, 1, 0, 0, 0, 0, 0, -64],  
+[undef, undef, undef, undef, undef, undef, undef, undef],  
+[undef, 1, undef, undef, undef, undef, undef, undef]]
+  Multiply by c, add down the column:  (-2)*1=-2,0+(-2)=-2
+  = [[-2, 1, 0, 0, 0, 0, 0, -64],  
+[undef, undef, -2, undef, undef, undef, undef, undef],  
+[undef, 1, -2, undef, undef, undef, undef, undef]]
+  Multiply by c, add down the column:  (-2)*(-2)=4,0+4=4
+  = [[-2, 1, 0, 0, 0, 0, 0, -64],  
+[undef, undef, -2, 4, undef, undef, undef, undef],  
+[undef, 1, -2, 4, undef, undef, undef, undef]]
+  Multiply by c, add down the column:  (-2)*4=-8,0+(-8)=-8
+  = [[-2, 1, 0, 0, 0, 0, 0, -64],  
+[undef, undef, -2, 4, -8, undef, undef, undef],  
+[undef, 1, -2, 4, -8, undef, undef, undef]]
+  Multiply by c, add down the column:  (-2)*(-8)=16,0+16=16
+  = [[-2, 1, 0, 0, 0, 0, 0, -64],  
+[undef, undef, -2, 4, -8, 16, undef, undef],  
+[undef, 1, -2, 4, -8, 16, undef, undef]]
+  Multiply by c, add down the column:  (-2)*16=-32,0+(-32)=-32
+  = [[-2, 1, 0, 0, 0, 0, 0, -64],  
+[undef, undef, -2, 4, -8, 16, -32, undef],  
+[undef, 1, -2, 4, -8, 16, -32, undef]]
+  Multiply by c, add down the column:  (-2)*(-32)=64,-64+64=0
+  = [[-2, 1, 0, 0, 0, 0, 0, -64],  
+[undef, undef, -2, 4, -8, 16, -32, 64],  
+[undef, 1, -2, 4, -8, 16, -32, 0]]
+  Bottom row: the quotient, then the remainder:  (x^6-64)/(x+2)=x^5-2*x^4+4*x^3-8*x^2+16*x-32
+  The remainder is 0: the divisor is a factor:  x^6-64=(x+2)*(x^5-2*x^4+4*x^3-8*x^2+16*x-32)
+   FlowCE answer: x^5-2*x^4+4*x^3-8*x^2+16*x-32
+== propfrac((x^6+x^3-2x+5)/(x-2))   [ok, 17 steps]
+   method 2 of 2: synthetic division
+  Write c, where the divisor is 0:  x-2=0,x=2
+  = [[2, 1, 0, 0, 1, 0, -2, 5],  
+[undef, undef, undef, undef, undef, undef, undef, undef],  
+[undef, undef, undef, undef, undef, undef, undef, undef]]
+  Bring down the first coefficient:  [[2, 1, 0, 0, 1, 0, -2, 5],  
+[undef, undef, undef, undef, undef, undef, undef, undef],  
+[undef, 1, undef, undef, undef, undef, undef, undef]]
+  Multiply by c, add down the column:  2*1=2,0+2=2
+  = [[2, 1, 0, 0, 1, 0, -2, 5],  
+[undef, undef, 2, undef, undef, undef, undef, undef],  
+[undef, 1, 2, undef, undef, undef, undef, undef]]
+  Multiply by c, add down the column:  2*2=4,0+4=4
+  = [[2, 1, 0, 0, 1, 0, -2, 5],  
+[undef, undef, 2, 4, undef, undef, undef, undef],  
+[undef, 1, 2, 4, undef, undef, undef, undef]]
+  Multiply by c, add down the column:  2*4=8,1+8=9
+  = [[2, 1, 0, 0, 1, 0, -2, 5],  
+[undef, undef, 2, 4, 8, undef, undef, undef],  
+[undef, 1, 2, 4, 9, undef, undef, undef]]
+  Multiply by c, add down the column:  2*9=18,0+18=18
+  = [[2, 1, 0, 0, 1, 0, -2, 5],  
+[undef, undef, 2, 4, 8, 18, undef, undef],  
+[undef, 1, 2, 4, 9, 18, undef, undef]]
+  Multiply by c, add down the column:  2*18=36,-2+36=34
+  = [[2, 1, 0, 0, 1, 0, -2, 5],  
+[undef, undef, 2, 4, 8, 18, 36, undef],  
+[undef, 1, 2, 4, 9, 18, 34, undef]]
+  Multiply by c, add down the column:  2*34=68,5+68=73
+  = [[2, 1, 0, 0, 1, 0, -2, 5],  
+[undef, undef, 2, 4, 8, 18, 36, 68],  
+[undef, 1, 2, 4, 9, 18, 34, 73]]
+  Bottom row: the quotient, then the remainder:  (x^6+x^3-2*x+5)/(x-2)=x^5+2*x^4+4*x^3+9*x^2+18*x+34+73/(x-2)
+  Check: divisor times quotient, plus remainder:  x^6+x^3-2*x+5=(x-2)*(x^5+2*x^4+4*x^3+9*x^2+18*x+34)+73
+   FlowCE answer: x^5+2*x^4+4*x^3+9*x^2+18*x+34+73/(x-2)
+== propfrac((2x^6-3x^4+x-1)/(x+1))   [ok, 17 steps]
+   method 2 of 2: synthetic division
+  Write c, where the divisor is 0:  x+1=0,x=-1
+  = [[-1, 2, 0, -3, 0, 0, 1, -1],  
+[undef, undef, undef, undef, undef, undef, undef, undef],  
+[undef, undef, undef, undef, undef, undef, undef, undef]]
+  Bring down the first coefficient:  [[-1, 2, 0, -3, 0, 0, 1, -1],  
+[undef, undef, undef, undef, undef, undef, undef, undef],  
+[undef, 2, undef, undef, undef, undef, undef, undef]]
+  Multiply by c, add down the column:  (-1)*2=-2,0+(-2)=-2
+  = [[-1, 2, 0, -3, 0, 0, 1, -1],  
+[undef, undef, -2, undef, undef, undef, undef, undef],  
+[undef, 2, -2, undef, undef, undef, undef, undef]]
+  Multiply by c, add down the column:  (-1)*(-2)=2,-3+2=-1
+  = [[-1, 2, 0, -3, 0, 0, 1, -1],  
+[undef, undef, -2, 2, undef, undef, undef, undef],  
+[undef, 2, -2, -1, undef, undef, undef, undef]]
+  Multiply by c, add down the column:  (-1)*(-1)=1,0+1=1
+  = [[-1, 2, 0, -3, 0, 0, 1, -1],  
+[undef, undef, -2, 2, 1, undef, undef, undef],  
+[undef, 2, -2, -1, 1, undef, undef, undef]]
+  Multiply by c, add down the column:  (-1)*1=-1,0+(-1)=-1
+  = [[-1, 2, 0, -3, 0, 0, 1, -1],  
+[undef, undef, -2, 2, 1, -1, undef, undef],  
+[undef, 2, -2, -1, 1, -1, undef, undef]]
+  Multiply by c, add down the column:  (-1)*(-1)=1,1+1=2
+  = [[-1, 2, 0, -3, 0, 0, 1, -1],  
+[undef, undef, -2, 2, 1, -1, 1, undef],  
+[undef, 2, -2, -1, 1, -1, 2, undef]]
+  Multiply by c, add down the column:  (-1)*2=-2,-1+(-2)=-3
+  = [[-1, 2, 0, -3, 0, 0, 1, -1],  
+[undef, undef, -2, 2, 1, -1, 1, -2],  
+[undef, 2, -2, -1, 1, -1, 2, -3]]
+  Bottom row: the quotient, then the remainder:  (2*x^6-3*x^4+x-1)/(x+1)=2*x^5-2*x^4-x^3+x^2-x+2-3/(x+1)
+  Check: divisor times quotient, plus remainder:  2*x^6-3*x^4+x-1=(x+1)*(2*x^5-2*x^4-x^3+x^2-x+2)-3
+   FlowCE answer: 2*x^5-2*x^4-x^3+x^2-x+2-3/(x+1)
+== propfrac((x^6-x^5+x^4-x^3+x^2-x+1)/(x+1))   [ok, 17 steps]
+   method 2 of 2: synthetic division
+  Write c, where the divisor is 0:  x+1=0,x=-1
+  = [[-1, 1, -1, 1, -1, 1, -1, 1],  
+[undef, undef, undef, undef, undef, undef, undef, undef],  
+[undef, undef, undef, undef, undef, undef, undef, undef]]
+  Bring down the first coefficient:  [[-1, 1, -1, 1, -1, 1, -1, 1],  
+[undef, undef, undef, undef, undef, undef, undef, undef],  
+[undef, 1, undef, undef, undef, undef, undef, undef]]
+  Multiply by c, add down the column:  (-1)*1=-1,-1+(-1)=-2
+  = [[-1, 1, -1, 1, -1, 1, -1, 1],  
+[undef, undef, -1, undef, undef, undef, undef, undef],  
+[undef, 1, -2, undef, undef, undef, undef, undef]]
+  Multiply by c, add down the column:  (-1)*(-2)=2,1+2=3
+  = [[-1, 1, -1, 1, -1, 1, -1, 1],  
+[undef, undef, -1, 2, undef, undef, undef, undef],  
+[undef, 1, -2, 3, undef, undef, undef, undef]]
+  Multiply by c, add down the column:  (-1)*3=-3,-1+(-3)=-4
+  = [[-1, 1, -1, 1, -1, 1, -1, 1],  
+[undef, undef, -1, 2, -3, undef, undef, undef],  
+[undef, 1, -2, 3, -4, undef, undef, undef]]
+  Multiply by c, add down the column:  (-1)*(-4)=4,1+4=5
+  = [[-1, 1, -1, 1, -1, 1, -1, 1],  
+[undef, undef, -1, 2, -3, 4, undef, undef],  
+[undef, 1, -2, 3, -4, 5, undef, undef]]
+  Multiply by c, add down the column:  (-1)*5=-5,-1+(-5)=-6
+  = [[-1, 1, -1, 1, -1, 1, -1, 1],  
+[undef, undef, -1, 2, -3, 4, -5, undef],  
+[undef, 1, -2, 3, -4, 5, -6, undef]]
+  Multiply by c, add down the column:  (-1)*(-6)=6,1+6=7
+  = [[-1, 1, -1, 1, -1, 1, -1, 1],  
+[undef, undef, -1, 2, -3, 4, -5, 6],  
+[undef, 1, -2, 3, -4, 5, -6, 7]]
+  Bottom row: the quotient, then the remainder:  (x^6-x^5+x^4-x^3+x^2-x+1)/(x+1)=x^5-2*x^4+3*x^3-4*x^2+5*x-6+7/(x+1)
+  Check: divisor times quotient, plus remainder:  x^6-x^5+x^4-x^3+x^2-x+1=(x+1)*(x^5-2*x^4+3*x^3-4*x^2+5*x-6)+7
+   FlowCE answer: x^5-2*x^4+3*x^3-4*x^2+5*x-6+7/(x+1)
+== propfrac((x^3+2x^2-5x)/x)   [ok, 11 steps]
+   method 2 of 3: synthetic division
+  Write c, where the divisor is 0:  x=0,x=0
+  = [[0, 1, 2, -5, 0],  
+[undef, undef, undef, undef, undef],  
+[undef, undef, undef, undef, undef]]
+  Bring down the first coefficient:  [[0, 1, 2, -5, 0],  
+[undef, undef, undef, undef, undef],  
+[undef, 1, undef, undef, undef]]
+  Multiply by c, add down the column:  0*1=0,2+0=2
+  = [[0, 1, 2, -5, 0],  
+[undef, undef, 0, undef, undef],  
+[undef, 1, 2, undef, undef]]
+  Multiply by c, add down the column:  0*2=0,-5+0=-5
+  = [[0, 1, 2, -5, 0],  
+[undef, undef, 0, 0, undef],  
+[undef, 1, 2, -5, undef]]
+  Multiply by c, add down the column:  0*(-5)=0,0+0=0
+  = [[0, 1, 2, -5, 0],  
+[undef, undef, 0, 0, 0],  
+[undef, 1, 2, -5, 0]]
+  Bottom row: the quotient, then the remainder:  (x^3+2*x^2-5*x)/(x)=x^2+2*x-5
+  The remainder is 0: the divisor is a factor:  x^3+2*x^2-5*x=(x)*(x^2+2*x-5)
+   FlowCE answer: x^2+2*x-5
+== propfrac((x^4-x^2+3)/x)   [ok, 13 steps]
+   method 2 of 2: synthetic division
+  Write c, where the divisor is 0:  x=0,x=0
+  = [[0, 1, 0, -1, 0, 3],  
+[undef, undef, undef, undef, undef, undef],  
+[undef, undef, undef, undef, undef, undef]]
+  Bring down the first coefficient:  [[0, 1, 0, -1, 0, 3],  
+[undef, undef, undef, undef, undef, undef],  
+[undef, 1, undef, undef, undef, undef]]
+  Multiply by c, add down the column:  0*1=0,0+0=0
+  = [[0, 1, 0, -1, 0, 3],  
+[undef, undef, 0, undef, undef, undef],  
+[undef, 1, 0, undef, undef, undef]]
+  Multiply by c, add down the column:  0*0=0,-1+0=-1
+  = [[0, 1, 0, -1, 0, 3],  
+[undef, undef, 0, 0, undef, undef],  
+[undef, 1, 0, -1, undef, undef]]
+  Multiply by c, add down the column:  0*(-1)=0,0+0=0
+  = [[0, 1, 0, -1, 0, 3],  
+[undef, undef, 0, 0, 0, undef],  
+[undef, 1, 0, -1, 0, undef]]
+  Multiply by c, add down the column:  0*0=0,3+0=3
+  = [[0, 1, 0, -1, 0, 3],  
+[undef, undef, 0, 0, 0, 0],  
+[undef, 1, 0, -1, 0, 3]]
+  Bottom row: the quotient, then the remainder:  (x^4-x^2+3)/(x)=x^3-x+3/x
+  Check: divisor times quotient, plus remainder:  x^4-x^2+3=(x)*(x^3-x)+3
+   FlowCE answer: x^3-x+3/x
+== propfrac((x^2+x)/x)   [ok, 9 steps]
+   method 2 of 3: synthetic division
+  Write c, where the divisor is 0:  x=0,x=0
+  = [[0, 1, 1, 0],  
+[undef, undef, undef, undef],  
+[undef, undef, undef, undef]]
+  Bring down the first coefficient:  [[0, 1, 1, 0],  
+[undef, undef, undef, undef],  
+[undef, 1, undef, undef]]
+  Multiply by c, add down the column:  0*1=0,1+0=1
+  = [[0, 1, 1, 0],  
+[undef, undef, 0, undef],  
+[undef, 1, 1, undef]]
+  Multiply by c, add down the column:  0*1=0,0+0=0
+  = [[0, 1, 1, 0],  
+[undef, undef, 0, 0],  
+[undef, 1, 1, 0]]
+  Bottom row: the quotient, then the remainder:  (x^2+x)/(x)=x+1
+  The remainder is 0: the divisor is a factor:  x^2+x=(x)*(x+1)
+   FlowCE answer: x+1
+== propfrac((x^3-2x^2+4)/(x-1/2))   [ok, 12 steps]
+   method 2 of 2: synthetic division
+  Write c, where the divisor is 0:  2*x-1=0,x=1/2
+  = [[1/2, 2, -4, 0, 8],  
+[undef, undef, undef, undef, undef],  
+[undef, undef, undef, undef, undef]]
+  Bring down the first coefficient:  [[1/2, 2, -4, 0, 8],  
+[undef, undef, undef, undef, undef],  
+[undef, 2, undef, undef, undef]]
+  Multiply by c, add down the column:  (1/2)*2=1,-4+1=-3
+  = [[1/2, 2, -4, 0, 8],  
+[undef, undef, 1, undef, undef],  
+[undef, 2, -3, undef, undef]]
+  Multiply by c, add down the column:  (1/2)*(-3)=-3/2,0+(-3/2)=-3/2
+  = [[1/2, 2, -4, 0, 8],  
+[undef, undef, 1, -3/2, undef],  
+[undef, 2, -3, -3/2, undef]]
+  Multiply by c, add down the column:  (1/2)*(-3/2)=-3/4,8+(-3/4)=29/4
+  = [[1/2, 2, -4, 0, 8],  
+[undef, undef, 1, -3/2, -3/4],  
+[undef, 2, -3, -3/2, 29/4]]
+  Bottom row: the quotient, then the remainder:  (2*x^3-4*x^2+8)/(x-1/2)=2*x^2-3*x-3/2+29/(4*(x-1/2))
+  Divide the quotient by the x coefficient:  (2*x^2-3*x-3/2)/2=x^2-3/2*x-3/4
+  Check: divisor times quotient, plus remainder:  2*x^3-4*x^2+8=(2*x-1)*(x^2-3/2*x-3/4)+29/4
+   FlowCE answer: x^2-3*x/2-3/4+29/(4*(2*x-1))
+== propfrac((x^2-1/4)/(x-1/2))   [NO STEPS, 0 steps]
+   FlowCE answer: (2*x+1)/2
+== propfrac((x^3+x^2-x+2)/(x+2/3))   [ok, 12 steps]
+   method 2 of 2: synthetic division
+  Write c, where the divisor is 0:  3*x+2=0,x=-2/3
+  = [[-2/3, 3, 3, -3, 6],  
+[undef, undef, undef, undef, undef],  
+[undef, undef, undef, undef, undef]]
+  Bring down the first coefficient:  [[-2/3, 3, 3, -3, 6],  
+[undef, undef, undef, undef, undef],  
+[undef, 3, undef, undef, undef]]
+  Multiply by c, add down the column:  (-2/3)*3=-2,3+(-2)=1
+  = [[-2/3, 3, 3, -3, 6],  
+[undef, undef, -2, undef, undef],  
+[undef, 3, 1, undef, undef]]
+  Multiply by c, add down the column:  (-2/3)*1=-2/3,-3+(-2/3)=-11/3
+  = [[-2/3, 3, 3, -3, 6],  
+[undef, undef, -2, -2/3, undef],  
+[undef, 3, 1, -11/3, undef]]
+  Multiply by c, add down the column:  (-2/3)*(-11/3)=22/9,6+(22/9)=76/9
+  = [[-2/3, 3, 3, -3, 6],  
+[undef, undef, -2, -2/3, 22/9],  
+[undef, 3, 1, -11/3, 76/9]]
+  Bottom row: the quotient, then the remainder:  (3*x^3+3*x^2-3*x+6)/(x+2/3)=3*x^2+x-11/3+76/(9*(x+2/3))
+  Divide the quotient by the x coefficient:  (3*x^2+x-11/3)/3=x^2+1/3*x-11/9
+  Check: divisor times quotient, plus remainder:  3*x^3+3*x^2-3*x+6=(3*x+2)*(x^2+1/3*x-11/9)+76/9
+   FlowCE answer: x^2+x/3-11/9+76/(9*(3*x+2))
+== propfrac((x^4-1/16)/(x+1/2))   [NO STEPS, 0 steps]
+   FlowCE answer: (8*x^3-4*x^2+2*x-1)/8
+== propfrac((x^3-3/2x+1)/(x-3/2))   [ok, 12 steps]
+   method 2 of 2: synthetic division
+  Write c, where the divisor is 0:  2*x-3=0,x=3/2
+  = [[3/2, 2, 0, -3, 2],  
+[undef, undef, undef, undef, undef],  
+[undef, undef, undef, undef, undef]]
+  Bring down the first coefficient:  [[3/2, 2, 0, -3, 2],  
+[undef, undef, undef, undef, undef],  
+[undef, 2, undef, undef, undef]]
+  Multiply by c, add down the column:  (3/2)*2=3,0+3=3
+  = [[3/2, 2, 0, -3, 2],  
+[undef, undef, 3, undef, undef],  
+[undef, 2, 3, undef, undef]]
+  Multiply by c, add down the column:  (3/2)*3=9/2,-3+(9/2)=3/2
+  = [[3/2, 2, 0, -3, 2],  
+[undef, undef, 3, 9/2, undef],  
+[undef, 2, 3, 3/2, undef]]
+  Multiply by c, add down the column:  (3/2)*(3/2)=9/4,2+(9/4)=17/4
+  = [[3/2, 2, 0, -3, 2],  
+[undef, undef, 3, 9/2, 9/4],  
+[undef, 2, 3, 3/2, 17/4]]
+  Bottom row: the quotient, then the remainder:  (2*x^3-3*x+2)/(x-3/2)=2*x^2+3*x+3/2+17/(4*(x-3/2))
+  Divide the quotient by the x coefficient:  (2*x^2+3*x+3/2)/2=x^2+3/2*x+3/4
+  Check: divisor times quotient, plus remainder:  2*x^3-3*x+2=(2*x-3)*(x^2+3/2*x+3/4)+17/4
+   FlowCE answer: x^2+3*x/2+3/4+17/(4*(2*x-3))
+== propfrac((x^2-3x+2)/(x-1/3))   [ok, 10 steps]
+   method 2 of 2: synthetic division
+  Write c, where the divisor is 0:  3*x-1=0,x=1/3
+  = [[1/3, 3, -9, 6],  
+[undef, undef, undef, undef],  
+[undef, undef, undef, undef]]
+  Bring down the first coefficient:  [[1/3, 3, -9, 6],  
+[undef, undef, undef, undef],  
+[undef, 3, undef, undef]]
+  Multiply by c, add down the column:  (1/3)*3=1,-9+1=-8
+  = [[1/3, 3, -9, 6],  
+[undef, undef, 1, undef],  
+[undef, 3, -8, undef]]
+  Multiply by c, add down the column:  (1/3)*(-8)=-8/3,6+(-8/3)=10/3
+  = [[1/3, 3, -9, 6],  
+[undef, undef, 1, -8/3],  
+[undef, 3, -8, 10/3]]
+  Bottom row: the quotient, then the remainder:  (3*x^2-9*x+6)/(x-1/3)=3*x-8+10/(3*(x-1/3))
+  Divide the quotient by the x coefficient:  (3*x-8)/3=x-8/3
+  Check: divisor times quotient, plus remainder:  3*x^2-9*x+6=(3*x-1)*(x-8/3)+10/3
+   FlowCE answer: x-8/3+10/(3*(3*x-1))
+== propfrac((x^3/2-x+1/3)/(x-2))   [ok, 12 steps]
+   method 2 of 2: synthetic division
+  Write c, where the divisor is 0:  6*x-12=0,x=2
+  = [[2, 3, 0, -6, 2],  
+[undef, undef, undef, undef, undef],  
+[undef, undef, undef, undef, undef]]
+  Bring down the first coefficient:  [[2, 3, 0, -6, 2],  
+[undef, undef, undef, undef, undef],  
+[undef, 3, undef, undef, undef]]
+  Multiply by c, add down the column:  2*3=6,0+6=6
+  = [[2, 3, 0, -6, 2],  
+[undef, undef, 6, undef, undef],  
+[undef, 3, 6, undef, undef]]
+  Multiply by c, add down the column:  2*6=12,-6+12=6
+  = [[2, 3, 0, -6, 2],  
+[undef, undef, 6, 12, undef],  
+[undef, 3, 6, 6, undef]]
+  Multiply by c, add down the column:  2*6=12,2+12=14
+  = [[2, 3, 0, -6, 2],  
+[undef, undef, 6, 12, 12],  
+[undef, 3, 6, 6, 14]]
+  Bottom row: the quotient, then the remainder:  (3*x^3-6*x+2)/(x-2)=3*x^2+6*x+6+14/(x-2)
+  Divide the quotient by the x coefficient:  (3*x^2+6*x+6)/6=1/2*x^2+x+1
+  Check: divisor times quotient, plus remainder:  3*x^3-6*x+2=(6*x-12)*(1/2*x^2+x+1)+14
+   FlowCE answer: x^2/2+x+1+14/(6*x-12)
+== propfrac((x^2/3+x/2-1)/(x+1))   [ok, 10 steps]
+   method 2 of 2: synthetic division
+  Write c, where the divisor is 0:  6*x+6=0,x=-1
+  = [[-1, 2, 3, -6],  
+[undef, undef, undef, undef],  
+[undef, undef, undef, undef]]
+  Bring down the first coefficient:  [[-1, 2, 3, -6],  
+[undef, undef, undef, undef],  
+[undef, 2, undef, undef]]
+  Multiply by c, add down the column:  (-1)*2=-2,3+(-2)=1
+  = [[-1, 2, 3, -6],  
+[undef, undef, -2, undef],  
+[undef, 2, 1, undef]]
+  Multiply by c, add down the column:  (-1)*1=-1,-6+(-1)=-7
+  = [[-1, 2, 3, -6],  
+[undef, undef, -2, -1],  
+[undef, 2, 1, -7]]
+  Bottom row: the quotient, then the remainder:  (2*x^2+3*x-6)/(x+1)=2*x+1-7/(x+1)
+  Divide the quotient by the x coefficient:  (2*x+1)/6=1/3*x+1/6
+  Check: divisor times quotient, plus remainder:  2*x^2+3*x-6=(6*x+6)*(1/3*x+1/6)-7
+   FlowCE answer: x/3+1/6-7/(6*x+6)
+== propfrac((2/3x^4-x^2+5/4)/(x-1))   [ok, 14 steps]
+   method 2 of 2: synthetic division
+  Write c, where the divisor is 0:  12*x-12=0,x=1
+  = [[1, 8, 0, -12, 0, 15],  
+[undef, undef, undef, undef, undef, undef],  
+[undef, undef, undef, undef, undef, undef]]
+  Bring down the first coefficient:  [[1, 8, 0, -12, 0, 15],  
+[undef, undef, undef, undef, undef, undef],  
+[undef, 8, undef, undef, undef, undef]]
+  Multiply by c, add down the column:  1*8=8,0+8=8
+  = [[1, 8, 0, -12, 0, 15],  
+[undef, undef, 8, undef, undef, undef],  
+[undef, 8, 8, undef, undef, undef]]
+  Multiply by c, add down the column:  1*8=8,-12+8=-4
+  = [[1, 8, 0, -12, 0, 15],  
+[undef, undef, 8, 8, undef, undef],  
+[undef, 8, 8, -4, undef, undef]]
+  Multiply by c, add down the column:  1*(-4)=-4,0+(-4)=-4
+  = [[1, 8, 0, -12, 0, 15],  
+[undef, undef, 8, 8, -4, undef],  
+[undef, 8, 8, -4, -4, undef]]
+  Multiply by c, add down the column:  1*(-4)=-4,15+(-4)=11
+  = [[1, 8, 0, -12, 0, 15],  
+[undef, undef, 8, 8, -4, -4],  
+[undef, 8, 8, -4, -4, 11]]
+  Bottom row: the quotient, then the remainder:  (8*x^4-12*x^2+15)/(x-1)=8*x^3+8*x^2-4*x-4+11/(x-1)
+  Divide the quotient by the x coefficient:  (8*x^3+8*x^2-4*x-4)/12=2/3*x^3+2/3*x^2-1/3*x-1/3
+  Check: divisor times quotient, plus remainder:  8*x^4-12*x^2+15=(12*x-12)*(2/3*x^3+2/3*x^2-1/3*x-1/3)+11
+   FlowCE answer: 2*x^3/3+2*x^2/3-x/3-1/3+11/(12*x-12)
+== propfrac((x^3-x^2/2+x/4)/(x-1/2))   [ok, 12 steps]
+   method 2 of 2: synthetic division
+  Write c, where the divisor is 0:  4*x-2=0,x=1/2
+  = [[1/2, 4, -2, 1, 0],  
+[undef, undef, undef, undef, undef],  
+[undef, undef, undef, undef, undef]]
+  Bring down the first coefficient:  [[1/2, 4, -2, 1, 0],  
+[undef, undef, undef, undef, undef],  
+[undef, 4, undef, undef, undef]]
+  Multiply by c, add down the column:  (1/2)*4=2,-2+2=0
+  = [[1/2, 4, -2, 1, 0],  
+[undef, undef, 2, undef, undef],  
+[undef, 4, 0, undef, undef]]
+  Multiply by c, add down the column:  (1/2)*0=0,1+0=1
+  = [[1/2, 4, -2, 1, 0],  
+[undef, undef, 2, 0, undef],  
+[undef, 4, 0, 1, undef]]
+  Multiply by c, add down the column:  (1/2)*1=1/2,0+(1/2)=1/2
+  = [[1/2, 4, -2, 1, 0],  
+[undef, undef, 2, 0, 1/2],  
+[undef, 4, 0, 1, 1/2]]
+  Bottom row: the quotient, then the remainder:  (4*x^3-2*x^2+x)/(x-1/2)=4*x^2+1+1/(2*(x-1/2))
+  Divide the quotient by the x coefficient:  (4*x^2+1)/4=x^2+1/4
+  Check: divisor times quotient, plus remainder:  4*x^3-2*x^2+x=(4*x-2)*(x^2+1/4)+1/2
+   FlowCE answer: x^2+1/4+1/(2*(4*x-2))
+== propfrac((2x^3-5x+1)/(2x-1))   [ok, 12 steps]
+   method 2 of 2: synthetic division
+  Write c, where the divisor is 0:  2*x-1=0,x=1/2
+  = [[1/2, 2, 0, -5, 1],  
+[undef, undef, undef, undef, undef],  
+[undef, undef, undef, undef, undef]]
+  Bring down the first coefficient:  [[1/2, 2, 0, -5, 1],  
+[undef, undef, undef, undef, undef],  
+[undef, 2, undef, undef, undef]]
+  Multiply by c, add down the column:  (1/2)*2=1,0+1=1
+  = [[1/2, 2, 0, -5, 1],  
+[undef, undef, 1, undef, undef],  
+[undef, 2, 1, undef, undef]]
+  Multiply by c, add down the column:  (1/2)*1=1/2,-5+(1/2)=-9/2
+  = [[1/2, 2, 0, -5, 1],  
+[undef, undef, 1, 1/2, undef],  
+[undef, 2, 1, -9/2, undef]]
+  Multiply by c, add down the column:  (1/2)*(-9/2)=-9/4,1+(-9/4)=-5/4
+  = [[1/2, 2, 0, -5, 1],  
+[undef, undef, 1, 1/2, -9/4],  
+[undef, 2, 1, -9/2, -5/4]]
+  Bottom row: the quotient, then the remainder:  (2*x^3-5*x+1)/(x-1/2)=2*x^2+x-9/2-5/(4*(x-1/2))
+  Divide the quotient by the x coefficient:  (2*x^2+x-9/2)/2=x^2+1/2*x-9/4
+  Check: divisor times quotient, plus remainder:  2*x^3-5*x+1=(2*x-1)*(x^2+1/2*x-9/4)-5/4
+   FlowCE answer: x^2+x/2-9/4-5/(4*(2*x-1))
+== propfrac((6x^3-x^2+4)/(3x+1))   [ok, 12 steps]
+   method 2 of 2: synthetic division
+  Write c, where the divisor is 0:  3*x+1=0,x=-1/3
+  = [[-1/3, 6, -1, 0, 4],  
+[undef, undef, undef, undef, undef],  
+[undef, undef, undef, undef, undef]]
+  Bring down the first coefficient:  [[-1/3, 6, -1, 0, 4],  
+[undef, undef, undef, undef, undef],  
+[undef, 6, undef, undef, undef]]
+  Multiply by c, add down the column:  (-1/3)*6=-2,-1+(-2)=-3
+  = [[-1/3, 6, -1, 0, 4],  
+[undef, undef, -2, undef, undef],  
+[undef, 6, -3, undef, undef]]
+  Multiply by c, add down the column:  (-1/3)*(-3)=1,0+1=1
+  = [[-1/3, 6, -1, 0, 4],  
+[undef, undef, -2, 1, undef],  
+[undef, 6, -3, 1, undef]]
+  Multiply by c, add down the column:  (-1/3)*1=-1/3,4+(-1/3)=11/3
+  = [[-1/3, 6, -1, 0, 4],  
+[undef, undef, -2, 1, -1/3],  
+[undef, 6, -3, 1, 11/3]]
+  Bottom row: the quotient, then the remainder:  (6*x^3-x^2+4)/(x+1/3)=6*x^2-3*x+1+11/(3*(x+1/3))
+  Divide the quotient by the x coefficient:  (6*x^2-3*x+1)/3=2*x^2-x+1/3
+  Check: divisor times quotient, plus remainder:  6*x^3-x^2+4=(3*x+1)*(2*x^2-x+1/3)+11/3
+   FlowCE answer: 2*x^2-x+1/3+11/(3*(3*x+1))
+== propfrac((4x^2-1)/(2x-1))   [ok, 10 steps]
+   method 2 of 3: synthetic division
+  Write c, where the divisor is 0:  2*x-1=0,x=1/2
+  = [[1/2, 4, 0, -1],  
+[undef, undef, undef, undef],  
+[undef, undef, undef, undef]]
+  Bring down the first coefficient:  [[1/2, 4, 0, -1],  
+[undef, undef, undef, undef],  
+[undef, 4, undef, undef]]
+  Multiply by c, add down the column:  (1/2)*4=2,0+2=2
+  = [[1/2, 4, 0, -1],  
+[undef, undef, 2, undef],  
+[undef, 4, 2, undef]]
+  Multiply by c, add down the column:  (1/2)*2=1,-1+1=0
+  = [[1/2, 4, 0, -1],  
+[undef, undef, 2, 1],  
+[undef, 4, 2, 0]]
+  Bottom row: the quotient, then the remainder:  (4*x^2-1)/(x-1/2)=4*x+2
+  Divide the quotient by the x coefficient:  (4*x+2)/2=2*x+1
+  The remainder is 0: the divisor is a factor:  4*x^2-1=(2*x-1)*(2*x+1)
+   FlowCE answer: 2*x+1
+== propfrac((4x^2-1)/(2x+1))   [ok, 10 steps]
+   method 2 of 3: synthetic division
+  Write c, where the divisor is 0:  2*x+1=0,x=-1/2
+  = [[-1/2, 4, 0, -1],  
+[undef, undef, undef, undef],  
+[undef, undef, undef, undef]]
+  Bring down the first coefficient:  [[-1/2, 4, 0, -1],  
+[undef, undef, undef, undef],  
+[undef, 4, undef, undef]]
+  Multiply by c, add down the column:  (-1/2)*4=-2,0+(-2)=-2
+  = [[-1/2, 4, 0, -1],  
+[undef, undef, -2, undef],  
+[undef, 4, -2, undef]]
+  Multiply by c, add down the column:  (-1/2)*(-2)=1,-1+1=0
+  = [[-1/2, 4, 0, -1],  
+[undef, undef, -2, 1],  
+[undef, 4, -2, 0]]
+  Bottom row: the quotient, then the remainder:  (4*x^2-1)/(x+1/2)=4*x-2
+  Divide the quotient by the x coefficient:  (4*x-2)/2=2*x-1
+  The remainder is 0: the divisor is a factor:  4*x^2-1=(2*x+1)*(2*x-1)
+   FlowCE answer: 2*x-1
+== propfrac((x^3+1)/(3x-2))   [ok, 12 steps]
+   method 2 of 2: synthetic division
+  Write c, where the divisor is 0:  3*x-2=0,x=2/3
+  = [[2/3, 1, 0, 0, 1],  
+[undef, undef, undef, undef, undef],  
+[undef, undef, undef, undef, undef]]
+  Bring down the first coefficient:  [[2/3, 1, 0, 0, 1],  
+[undef, undef, undef, undef, undef],  
+[undef, 1, undef, undef, undef]]
+  Multiply by c, add down the column:  (2/3)*1=2/3,0+(2/3)=2/3
+  = [[2/3, 1, 0, 0, 1],  
+[undef, undef, 2/3, undef, undef],  
+[undef, 1, 2/3, undef, undef]]
+  Multiply by c, add down the column:  (2/3)*(2/3)=4/9,0+(4/9)=4/9
+  = [[2/3, 1, 0, 0, 1],  
+[undef, undef, 2/3, 4/9, undef],  
+[undef, 1, 2/3, 4/9, undef]]
+  Multiply by c, add down the column:  (2/3)*(4/9)=8/27,1+(8/27)=35/27
+  = [[2/3, 1, 0, 0, 1],  
+[undef, undef, 2/3, 4/9, 8/27],  
+[undef, 1, 2/3, 4/9, 35/27]]
+  Bottom row: the quotient, then the remainder:  (x^3+1)/(x-2/3)=x^2+2*x/3+4/9+35/(27*(x-2/3))
+  Divide the quotient by the x coefficient:  (x^2+2/3*x+4/9)/3=1/3*x^2+2/9*x+4/27
+  Check: divisor times quotient, plus remainder:  x^3+1=(3*x-2)*(1/3*x^2+2/9*x+4/27)+35/27
+   FlowCE answer: x^2/3+2*x/9+4/27+35/(27*(3*x-2))
+== propfrac((2x^4-x^3+x-3)/(2x+3))   [ok, 14 steps]
+   method 2 of 2: synthetic division
+  Write c, where the divisor is 0:  2*x+3=0,x=-3/2
+  = [[-3/2, 2, -1, 0, 1, -3],  
+[undef, undef, undef, undef, undef, undef],  
+[undef, undef, undef, undef, undef, undef]]
+  Bring down the first coefficient:  [[-3/2, 2, -1, 0, 1, -3],  
+[undef, undef, undef, undef, undef, undef],  
+[undef, 2, undef, undef, undef, undef]]
+  Multiply by c, add down the column:  (-3/2)*2=-3,-1+(-3)=-4
+  = [[-3/2, 2, -1, 0, 1, -3],  
+[undef, undef, -3, undef, undef, undef],  
+[undef, 2, -4, undef, undef, undef]]
+  Multiply by c, add down the column:  (-3/2)*(-4)=6,0+6=6
+  = [[-3/2, 2, -1, 0, 1, -3],  
+[undef, undef, -3, 6, undef, undef],  
+[undef, 2, -4, 6, undef, undef]]
+  Multiply by c, add down the column:  (-3/2)*6=-9,1+(-9)=-8
+  = [[-3/2, 2, -1, 0, 1, -3],  
+[undef, undef, -3, 6, -9, undef],  
+[undef, 2, -4, 6, -8, undef]]
+  Multiply by c, add down the column:  (-3/2)*(-8)=12,-3+12=9
+  = [[-3/2, 2, -1, 0, 1, -3],  
+[undef, undef, -3, 6, -9, 12],  
+[undef, 2, -4, 6, -8, 9]]
+  Bottom row: the quotient, then the remainder:  (2*x^4-x^3+x-3)/(x+3/2)=2*x^3-4*x^2+6*x-8+9/(x+3/2)
+  Divide the quotient by the x coefficient:  (2*x^3-4*x^2+6*x-8)/2=x^3-2*x^2+3*x-4
+  Check: divisor times quotient, plus remainder:  2*x^4-x^3+x-3=(2*x+3)*(x^3-2*x^2+3*x-4)+9
+   FlowCE answer: x^3-2*x^2+3*x-4+9/(2*x+3)
+== propfrac((x^2-4)/(-x+2))   [ok, 10 steps]
+   method 2 of 3: synthetic division
+  Write c, where the divisor is 0:  -x+2=0,x=2
+  = [[2, 1, 0, -4],  
+[undef, undef, undef, undef],  
+[undef, undef, undef, undef]]
+  Bring down the first coefficient:  [[2, 1, 0, -4],  
+[undef, undef, undef, undef],  
+[undef, 1, undef, undef]]
+  Multiply by c, add down the column:  2*1=2,0+2=2
+  = [[2, 1, 0, -4],  
+[undef, undef, 2, undef],  
+[undef, 1, 2, undef]]
+  Multiply by c, add down the column:  2*2=4,-4+4=0
+  = [[2, 1, 0, -4],  
+[undef, undef, 2, 4],  
+[undef, 1, 2, 0]]
+  Bottom row: the quotient, then the remainder:  (x^2-4)/(x-2)=x+2
+  Divide the quotient by the x coefficient:  (x+2)/(-1)=-x-2
+  The remainder is 0: the divisor is a factor:  x^2-4=(-x+2)*(-x-2)
+   FlowCE answer: -x-2
+== propfrac((x^3-2x)/(5x-1))   [ok, 12 steps]
+   method 2 of 2: synthetic division
+  Write c, where the divisor is 0:  5*x-1=0,x=1/5
+  = [[1/5, 1, 0, -2, 0],  
+[undef, undef, undef, undef, undef],  
+[undef, undef, undef, undef, undef]]
+  Bring down the first coefficient:  [[1/5, 1, 0, -2, 0],  
+[undef, undef, undef, undef, undef],  
+[undef, 1, undef, undef, undef]]
+  Multiply by c, add down the column:  (1/5)*1=1/5,0+(1/5)=1/5
+  = [[1/5, 1, 0, -2, 0],  
+[undef, undef, 1/5, undef, undef],  
+[undef, 1, 1/5, undef, undef]]
+  Multiply by c, add down the column:  (1/5)*(1/5)=1/25,-2+(1/25)=-49/25
+  = [[1/5, 1, 0, -2, 0],  
+[undef, undef, 1/5, 1/25, undef],  
+[undef, 1, 1/5, -49/25, undef]]
+  Multiply by c, add down the column:  (1/5)*(-49/25)=-49/125,0+(-49/125)=-49/125
+  = [[1/5, 1, 0, -2, 0],  
+[undef, undef, 1/5, 1/25, -49/125],  
+[undef, 1, 1/5, -49/25, -49/125]]
+  Bottom row: the quotient, then the remainder:  (x^3-2*x)/(x-1/5)=x^2+x/5-49/25-49/(125*(x-1/5))
+  Divide the quotient by the x coefficient:  (x^2+1/5*x-49/25)/5=1/5*x^2+1/25*x-49/125
+  Check: divisor times quotient, plus remainder:  x^3-2*x=(5*x-1)*(1/5*x^2+1/25*x-49/125)-49/125
+   FlowCE answer: x^2/5+x/25-49/125-49/(125*(5*x-1))
+== quo(x^3-2x^2+4,x-3)   [ok, 11 steps]
+   method 2 of 2: synthetic division
+  Write c, where the divisor is 0:  x-3=0,x=3
+  = [[3, 1, -2, 0, 4],  
+[undef, undef, undef, undef, undef],  
+[undef, undef, undef, undef, undef]]
+  Bring down the first coefficient:  [[3, 1, -2, 0, 4],  
+[undef, undef, undef, undef, undef],  
+[undef, 1, undef, undef, undef]]
+  Multiply by c, add down the column:  3*1=3,-2+3=1
+  = [[3, 1, -2, 0, 4],  
+[undef, undef, 3, undef, undef],  
+[undef, 1, 1, undef, undef]]
+  Multiply by c, add down the column:  3*1=3,0+3=3
+  = [[3, 1, -2, 0, 4],  
+[undef, undef, 3, 3, undef],  
+[undef, 1, 1, 3, undef]]
+  Multiply by c, add down the column:  3*3=9,4+9=13
+  = [[3, 1, -2, 0, 4],  
+[undef, undef, 3, 3, 9],  
+[undef, 1, 1, 3, 13]]
+  Bottom row: the quotient, then the remainder:  (x^3-2*x^2+4)/(x-3)=x^2+x+3+13/(x-3)
+  Check: divisor times quotient, plus remainder:  x^3-2*x^2+4=(x-3)*(x^2+x+3)+13
+   FlowCE answer: x^2+x+3
+== rem(x^3-2x^2+4,x-3)   [ok, 11 steps]
+   method 2 of 2: synthetic division
+  Write c, where the divisor is 0:  x-3=0,x=3
+  = [[3, 1, -2, 0, 4],  
+[undef, undef, undef, undef, undef],  
+[undef, undef, undef, undef, undef]]
+  Bring down the first coefficient:  [[3, 1, -2, 0, 4],  
+[undef, undef, undef, undef, undef],  
+[undef, 1, undef, undef, undef]]
+  Multiply by c, add down the column:  3*1=3,-2+3=1
+  = [[3, 1, -2, 0, 4],  
+[undef, undef, 3, undef, undef],  
+[undef, 1, 1, undef, undef]]
+  Multiply by c, add down the column:  3*1=3,0+3=3
+  = [[3, 1, -2, 0, 4],  
+[undef, undef, 3, 3, undef],  
+[undef, 1, 1, 3, undef]]
+  Multiply by c, add down the column:  3*3=9,4+9=13
+  = [[3, 1, -2, 0, 4],  
+[undef, undef, 3, 3, 9],  
+[undef, 1, 1, 3, 13]]
+  Bottom row: the quotient, then the remainder:  (x^3-2*x^2+4)/(x-3)=x^2+x+3+13/(x-3)
+  Check: divisor times quotient, plus remainder:  x^3-2*x^2+4=(x-3)*(x^2+x+3)+13
+   FlowCE answer: 13
+== quorem(x^3-2x^2+4,x-3)   [ok, 11 steps]
+   method 2 of 2: synthetic division
+  Write c, where the divisor is 0:  x-3=0,x=3
+  = [[3, 1, -2, 0, 4],  
+[undef, undef, undef, undef, undef],  
+[undef, undef, undef, undef, undef]]
+  Bring down the first coefficient:  [[3, 1, -2, 0, 4],  
+[undef, undef, undef, undef, undef],  
+[undef, 1, undef, undef, undef]]
+  Multiply by c, add down the column:  3*1=3,-2+3=1
+  = [[3, 1, -2, 0, 4],  
+[undef, undef, 3, undef, undef],  
+[undef, 1, 1, undef, undef]]
+  Multiply by c, add down the column:  3*1=3,0+3=3
+  = [[3, 1, -2, 0, 4],  
+[undef, undef, 3, 3, undef],  
+[undef, 1, 1, 3, undef]]
+  Multiply by c, add down the column:  3*3=9,4+9=13
+  = [[3, 1, -2, 0, 4],  
+[undef, undef, 3, 3, 9],  
+[undef, 1, 1, 3, 13]]
+  Bottom row: the quotient, then the remainder:  (x^3-2*x^2+4)/(x-3)=x^2+x+3+13/(x-3)
+  Check: divisor times quotient, plus remainder:  x^3-2*x^2+4=(x-3)*(x^2+x+3)+13
+   FlowCE answer: [x^2+x+3, 13]
+== quo(x^4-16,x+2)   [ok, 13 steps]
+   method 2 of 2: synthetic division
+  Write c, where the divisor is 0:  x+2=0,x=-2
+  = [[-2, 1, 0, 0, 0, -16],  
+[undef, undef, undef, undef, undef, undef],  
+[undef, undef, undef, undef, undef, undef]]
+  Bring down the first coefficient:  [[-2, 1, 0, 0, 0, -16],  
+[undef, undef, undef, undef, undef, undef],  
+[undef, 1, undef, undef, undef, undef]]
+  Multiply by c, add down the column:  (-2)*1=-2,0+(-2)=-2
+  = [[-2, 1, 0, 0, 0, -16],  
+[undef, undef, -2, undef, undef, undef],  
+[undef, 1, -2, undef, undef, undef]]
+  Multiply by c, add down the column:  (-2)*(-2)=4,0+4=4
+  = [[-2, 1, 0, 0, 0, -16],  
+[undef, undef, -2, 4, undef, undef],  
+[undef, 1, -2, 4, undef, undef]]
+  Multiply by c, add down the column:  (-2)*4=-8,0+(-8)=-8
+  = [[-2, 1, 0, 0, 0, -16],  
+[undef, undef, -2, 4, -8, undef],  
+[undef, 1, -2, 4, -8, undef]]
+  Multiply by c, add down the column:  (-2)*(-8)=16,-16+16=0
+  = [[-2, 1, 0, 0, 0, -16],  
+[undef, undef, -2, 4, -8, 16],  
+[undef, 1, -2, 4, -8, 0]]
+  Bottom row: the quotient, then the remainder:  (x^4-16)/(x+2)=x^3-2*x^2+4*x-8
+  The remainder is 0: the divisor is a factor:  x^4-16=(x+2)*(x^3-2*x^2+4*x-8)
+   FlowCE answer: x^3-2*x^2+4*x-8
+== rem(x^5-3x^2+1,x-1)   [ok, 15 steps]
+   method 2 of 2: synthetic division
+  Write c, where the divisor is 0:  x-1=0,x=1
+  = [[1, 1, 0, 0, -3, 0, 1],  
+[undef, undef, undef, undef, undef, undef, undef],  
+[undef, undef, undef, undef, undef, undef, undef]]
+  Bring down the first coefficient:  [[1, 1, 0, 0, -3, 0, 1],  
+[undef, undef, undef, undef, undef, undef, undef],  
+[undef, 1, undef, undef, undef, undef, undef]]
+  Multiply by c, add down the column:  1*1=1,0+1=1
+  = [[1, 1, 0, 0, -3, 0, 1],  
+[undef, undef, 1, undef, undef, undef, undef],  
+[undef, 1, 1, undef, undef, undef, undef]]
+  Multiply by c, add down the column:  1*1=1,0+1=1
+  = [[1, 1, 0, 0, -3, 0, 1],  
+[undef, undef, 1, 1, undef, undef, undef],  
+[undef, 1, 1, 1, undef, undef, undef]]
+  Multiply by c, add down the column:  1*1=1,-3+1=-2
+  = [[1, 1, 0, 0, -3, 0, 1],  
+[undef, undef, 1, 1, 1, undef, undef],  
+[undef, 1, 1, 1, -2, undef, undef]]
+  Multiply by c, add down the column:  1*(-2)=-2,0+(-2)=-2
+  = [[1, 1, 0, 0, -3, 0, 1],  
+[undef, undef, 1, 1, 1, -2, undef],  
+[undef, 1, 1, 1, -2, -2, undef]]
+  Multiply by c, add down the column:  1*(-2)=-2,1+(-2)=-1
+  = [[1, 1, 0, 0, -3, 0, 1],  
+[undef, undef, 1, 1, 1, -2, -2],  
+[undef, 1, 1, 1, -2, -2, -1]]
+  Bottom row: the quotient, then the remainder:  (x^5-3*x^2+1)/(x-1)=x^4+x^3+x^2-2*x-2-1/(x-1)
+  Check: divisor times quotient, plus remainder:  x^5-3*x^2+1=(x-1)*(x^4+x^3+x^2-2*x-2)-1
+   FlowCE answer: -1
+== quorem(2x^3+3x^2-5x+6,x+2)   [ok, 11 steps]
+   method 2 of 2: synthetic division
+  Write c, where the divisor is 0:  x+2=0,x=-2
+  = [[-2, 2, 3, -5, 6],  
+[undef, undef, undef, undef, undef],  
+[undef, undef, undef, undef, undef]]
+  Bring down the first coefficient:  [[-2, 2, 3, -5, 6],  
+[undef, undef, undef, undef, undef],  
+[undef, 2, undef, undef, undef]]
+  Multiply by c, add down the column:  (-2)*2=-4,3+(-4)=-1
+  = [[-2, 2, 3, -5, 6],  
+[undef, undef, -4, undef, undef],  
+[undef, 2, -1, undef, undef]]
+  Multiply by c, add down the column:  (-2)*(-1)=2,-5+2=-3
+  = [[-2, 2, 3, -5, 6],  
+[undef, undef, -4, 2, undef],  
+[undef, 2, -1, -3, undef]]
+  Multiply by c, add down the column:  (-2)*(-3)=6,6+6=12
+  = [[-2, 2, 3, -5, 6],  
+[undef, undef, -4, 2, 6],  
+[undef, 2, -1, -3, 12]]
+  Bottom row: the quotient, then the remainder:  (2*x^3+3*x^2-5*x+6)/(x+2)=2*x^2-x-3+12/(x+2)
+  Check: divisor times quotient, plus remainder:  2*x^3+3*x^2-5*x+6=(x+2)*(2*x^2-x-3)+12
+   FlowCE answer: [2*x^2-x-3, 12]
+== quo(6x^3-x^2+4,3x+1)   [ok, 12 steps]
+   method 2 of 2: synthetic division
+  Write c, where the divisor is 0:  3*x+1=0,x=-1/3
+  = [[-1/3, 6, -1, 0, 4],  
+[undef, undef, undef, undef, undef],  
+[undef, undef, undef, undef, undef]]
+  Bring down the first coefficient:  [[-1/3, 6, -1, 0, 4],  
+[undef, undef, undef, undef, undef],  
+[undef, 6, undef, undef, undef]]
+  Multiply by c, add down the column:  (-1/3)*6=-2,-1+(-2)=-3
+  = [[-1/3, 6, -1, 0, 4],  
+[undef, undef, -2, undef, undef],  
+[undef, 6, -3, undef, undef]]
+  Multiply by c, add down the column:  (-1/3)*(-3)=1,0+1=1
+  = [[-1/3, 6, -1, 0, 4],  
+[undef, undef, -2, 1, undef],  
+[undef, 6, -3, 1, undef]]
+  Multiply by c, add down the column:  (-1/3)*1=-1/3,4+(-1/3)=11/3
+  = [[-1/3, 6, -1, 0, 4],  
+[undef, undef, -2, 1, -1/3],  
+[undef, 6, -3, 1, 11/3]]
+  Bottom row: the quotient, then the remainder:  (6*x^3-x^2+4)/(x+1/3)=6*x^2-3*x+1+11/(3*(x+1/3))
+  Divide the quotient by the x coefficient:  (6*x^2-3*x+1)/3=2*x^2-x+1/3
+  Check: divisor times quotient, plus remainder:  6*x^3-x^2+4=(3*x+1)*(2*x^2-x+1/3)+11/3
+   FlowCE answer: 2*x^2-x+1/3
+== quo(x^6-1,x-1)   [ok, 17 steps]
+   method 2 of 2: synthetic division
+  Write c, where the divisor is 0:  x-1=0,x=1
+  = [[1, 1, 0, 0, 0, 0, 0, -1],  
+[undef, undef, undef, undef, undef, undef, undef, undef],  
+[undef, undef, undef, undef, undef, undef, undef, undef]]
+  Bring down the first coefficient:  [[1, 1, 0, 0, 0, 0, 0, -1],  
+[undef, undef, undef, undef, undef, undef, undef, undef],  
+[undef, 1, undef, undef, undef, undef, undef, undef]]
+  Multiply by c, add down the column:  1*1=1,0+1=1
+  = [[1, 1, 0, 0, 0, 0, 0, -1],  
+[undef, undef, 1, undef, undef, undef, undef, undef],  
+[undef, 1, 1, undef, undef, undef, undef, undef]]
+  Multiply by c, add down the column:  1*1=1,0+1=1
+  = [[1, 1, 0, 0, 0, 0, 0, -1],  
+[undef, undef, 1, 1, undef, undef, undef, undef],  
+[undef, 1, 1, 1, undef, undef, undef, undef]]
+  Multiply by c, add down the column:  1*1=1,0+1=1
+  = [[1, 1, 0, 0, 0, 0, 0, -1],  
+[undef, undef, 1, 1, 1, undef, undef, undef],  
+[undef, 1, 1, 1, 1, undef, undef, undef]]
+  Multiply by c, add down the column:  1*1=1,0+1=1
+  = [[1, 1, 0, 0, 0, 0, 0, -1],  
+[undef, undef, 1, 1, 1, 1, undef, undef],  
+[undef, 1, 1, 1, 1, 1, undef, undef]]
+  Multiply by c, add down the column:  1*1=1,0+1=1
+  = [[1, 1, 0, 0, 0, 0, 0, -1],  
+[undef, undef, 1, 1, 1, 1, 1, undef],  
+[undef, 1, 1, 1, 1, 1, 1, undef]]
+  Multiply by c, add down the column:  1*1=1,-1+1=0
+  = [[1, 1, 0, 0, 0, 0, 0, -1],  
+[undef, undef, 1, 1, 1, 1, 1, 1],  
+[undef, 1, 1, 1, 1, 1, 1, 0]]
+  Bottom row: the quotient, then the remainder:  (x^6-1)/(x-1)=x^5+x^4+x^3+x^2+x+1
+  The remainder is 0: the divisor is a factor:  x^6-1=(x-1)*(x^5+x^4+x^3+x^2+x+1)
+   FlowCE answer: x^5+x^4+x^3+x^2+x+1
+== rem(2x^4+x,x)   [ok, 13 steps]
+   method 2 of 2: synthetic division
+  Write c, where the divisor is 0:  x=0,x=0
+  = [[0, 2, 0, 0, 1, 0],  
+[undef, undef, undef, undef, undef, undef],  
+[undef, undef, undef, undef, undef, undef]]
+  Bring down the first coefficient:  [[0, 2, 0, 0, 1, 0],  
+[undef, undef, undef, undef, undef, undef],  
+[undef, 2, undef, undef, undef, undef]]
+  Multiply by c, add down the column:  0*2=0,0+0=0
+  = [[0, 2, 0, 0, 1, 0],  
+[undef, undef, 0, undef, undef, undef],  
+[undef, 2, 0, undef, undef, undef]]
+  Multiply by c, add down the column:  0*0=0,0+0=0
+  = [[0, 2, 0, 0, 1, 0],  
+[undef, undef, 0, 0, undef, undef],  
+[undef, 2, 0, 0, undef, undef]]
+  Multiply by c, add down the column:  0*0=0,1+0=1
+  = [[0, 2, 0, 0, 1, 0],  
+[undef, undef, 0, 0, 0, undef],  
+[undef, 2, 0, 0, 1, undef]]
+  Multiply by c, add down the column:  0*1=0,0+0=0
+  = [[0, 2, 0, 0, 1, 0],  
+[undef, undef, 0, 0, 0, 0],  
+[undef, 2, 0, 0, 1, 0]]
+  Bottom row: the quotient, then the remainder:  (2*x^4+x)/(x)=2*x^3+1
+  The remainder is 0: the divisor is a factor:  2*x^4+x=(x)*(2*x^3+1)
+   FlowCE answer: 0
+== propfrac((-2x^3+4x^2-x+9)/(x-5))   [ok, 11 steps]
+   method 2 of 2: synthetic division
+  Write c, where the divisor is 0:  x-5=0,x=5
+  = [[5, -2, 4, -1, 9],  
+[undef, undef, undef, undef, undef],  
+[undef, undef, undef, undef, undef]]
+  Bring down the first coefficient:  [[5, -2, 4, -1, 9],  
+[undef, undef, undef, undef, undef],  
+[undef, -2, undef, undef, undef]]
+  Multiply by c, add down the column:  5*(-2)=-10,4+(-10)=-6
+  = [[5, -2, 4, -1, 9],  
+[undef, undef, -10, undef, undef],  
+[undef, -2, -6, undef, undef]]
+  Multiply by c, add down the column:  5*(-6)=-30,-1+(-30)=-31
+  = [[5, -2, 4, -1, 9],  
+[undef, undef, -10, -30, undef],  
+[undef, -2, -6, -31, undef]]
+  Multiply by c, add down the column:  5*(-31)=-155,9+(-155)=-146
+  = [[5, -2, 4, -1, 9],  
+[undef, undef, -10, -30, -155],  
+[undef, -2, -6, -31, -146]]
+  Bottom row: the quotient, then the remainder:  (-2*x^3+4*x^2-x+9)/(x-5)=-2*x^2-6*x-31-146/(x-5)
+  Check: divisor times quotient, plus remainder:  -2*x^3+4*x^2-x+9=(x-5)*(-2*x^2-6*x-31)-146
+   FlowCE answer: -2*x^2-6*x-31-146/(x-5)
+== propfrac((-x^4+3x)/(x+3))   [ok, 13 steps]
+   method 2 of 2: synthetic division
+  Write c, where the divisor is 0:  x+3=0,x=-3
+  = [[-3, -1, 0, 0, 3, 0],  
+[undef, undef, undef, undef, undef, undef],  
+[undef, undef, undef, undef, undef, undef]]
+  Bring down the first coefficient:  [[-3, -1, 0, 0, 3, 0],  
+[undef, undef, undef, undef, undef, undef],  
+[undef, -1, undef, undef, undef, undef]]
+  Multiply by c, add down the column:  (-3)*(-1)=3,0+3=3
+  = [[-3, -1, 0, 0, 3, 0],  
+[undef, undef, 3, undef, undef, undef],  
+[undef, -1, 3, undef, undef, undef]]
+  Multiply by c, add down the column:  (-3)*3=-9,0+(-9)=-9
+  = [[-3, -1, 0, 0, 3, 0],  
+[undef, undef, 3, -9, undef, undef],  
+[undef, -1, 3, -9, undef, undef]]
+  Multiply by c, add down the column:  (-3)*(-9)=27,3+27=30
+  = [[-3, -1, 0, 0, 3, 0],  
+[undef, undef, 3, -9, 27, undef],  
+[undef, -1, 3, -9, 30, undef]]
+  Multiply by c, add down the column:  (-3)*30=-90,0+(-90)=-90
+  = [[-3, -1, 0, 0, 3, 0],  
+[undef, undef, 3, -9, 27, -90],  
+[undef, -1, 3, -9, 30, -90]]
+  Bottom row: the quotient, then the remainder:  (-x^4+3*x)/(x+3)=-x^3+3*x^2-9*x+30-90/(x+3)
+  Check: divisor times quotient, plus remainder:  -x^4+3*x=(x+3)*(-x^3+3*x^2-9*x+30)-90
+   FlowCE answer: -x^3+3*x^2-9*x+30-90/(x+3)
+== propfrac((100x^3-99x^2+17)/(x-7))   [ok, 11 steps]
+   method 2 of 2: synthetic division
+  Write c, where the divisor is 0:  x-7=0,x=7
+  = [[7, 100, -99, 0, 17],  
+[undef, undef, undef, undef, undef],  
+[undef, undef, undef, undef, undef]]
+  Bring down the first coefficient:  [[7, 100, -99, 0, 17],  
+[undef, undef, undef, undef, undef],  
+[undef, 100, undef, undef, undef]]
+  Multiply by c, add down the column:  7*100=700,-99+700=601
+  = [[7, 100, -99, 0, 17],  
+[undef, undef, 700, undef, undef],  
+[undef, 100, 601, undef, undef]]
+  Multiply by c, add down the column:  7*601=4207,0+4207=4207
+  = [[7, 100, -99, 0, 17],  
+[undef, undef, 700, 4207, undef],  
+[undef, 100, 601, 4207, undef]]
+  Multiply by c, add down the column:  7*4207=29449,17+29449=29466
+  = [[7, 100, -99, 0, 17],  
+[undef, undef, 700, 4207, 29449],  
+[undef, 100, 601, 4207, 29466]]
+  Bottom row: the quotient, then the remainder:  (100*x^3-99*x^2+17)/(x-7)=100*x^2+601*x+4207+29466/(x-7)
+  Check: divisor times quotient, plus remainder:  100*x^3-99*x^2+17=(x-7)*(100*x^2+601*x+4207)+29466
+   FlowCE answer: 100*x^2+601*x+4207+29466/(x-7)
+== propfrac((x^3-6x^2+11x-6)/(x-1))   [ok, 11 steps]
+   method 2 of 3: synthetic division
+  Write c, where the divisor is 0:  x-1=0,x=1
+  = [[1, 1, -6, 11, -6],  
+[undef, undef, undef, undef, undef],  
+[undef, undef, undef, undef, undef]]
+  Bring down the first coefficient:  [[1, 1, -6, 11, -6],  
+[undef, undef, undef, undef, undef],  
+[undef, 1, undef, undef, undef]]
+  Multiply by c, add down the column:  1*1=1,-6+1=-5
+  = [[1, 1, -6, 11, -6],  
+[undef, undef, 1, undef, undef],  
+[undef, 1, -5, undef, undef]]
+  Multiply by c, add down the column:  1*(-5)=-5,11+(-5)=6
+  = [[1, 1, -6, 11, -6],  
+[undef, undef, 1, -5, undef],  
+[undef, 1, -5, 6, undef]]
+  Multiply by c, add down the column:  1*6=6,-6+6=0
+  = [[1, 1, -6, 11, -6],  
+[undef, undef, 1, -5, 6],  
+[undef, 1, -5, 6, 0]]
+  Bottom row: the quotient, then the remainder:  (x^3-6*x^2+11*x-6)/(x-1)=x^2-5*x+6
+  The remainder is 0: the divisor is a factor:  x^3-6*x^2+11*x-6=(x-1)*(x^2-5*x+6)
+   FlowCE answer: x^2-5*x+6
+== propfrac((x^3-6x^2+11x-6)/(x-2))   [ok, 11 steps]
+   method 2 of 3: synthetic division
+  Write c, where the divisor is 0:  x-2=0,x=2
+  = [[2, 1, -6, 11, -6],  
+[undef, undef, undef, undef, undef],  
+[undef, undef, undef, undef, undef]]
+  Bring down the first coefficient:  [[2, 1, -6, 11, -6],  
+[undef, undef, undef, undef, undef],  
+[undef, 1, undef, undef, undef]]
+  Multiply by c, add down the column:  2*1=2,-6+2=-4
+  = [[2, 1, -6, 11, -6],  
+[undef, undef, 2, undef, undef],  
+[undef, 1, -4, undef, undef]]
+  Multiply by c, add down the column:  2*(-4)=-8,11+(-8)=3
+  = [[2, 1, -6, 11, -6],  
+[undef, undef, 2, -8, undef],  
+[undef, 1, -4, 3, undef]]
+  Multiply by c, add down the column:  2*3=6,-6+6=0
+  = [[2, 1, -6, 11, -6],  
+[undef, undef, 2, -8, 6],  
+[undef, 1, -4, 3, 0]]
+  Bottom row: the quotient, then the remainder:  (x^3-6*x^2+11*x-6)/(x-2)=x^2-4*x+3
+  The remainder is 0: the divisor is a factor:  x^3-6*x^2+11*x-6=(x-2)*(x^2-4*x+3)
+   FlowCE answer: x^2-4*x+3
+== propfrac((x^3-6x^2+11x-6)/(x-3))   [ok, 11 steps]
+   method 2 of 3: synthetic division
+  Write c, where the divisor is 0:  x-3=0,x=3
+  = [[3, 1, -6, 11, -6],  
+[undef, undef, undef, undef, undef],  
+[undef, undef, undef, undef, undef]]
+  Bring down the first coefficient:  [[3, 1, -6, 11, -6],  
+[undef, undef, undef, undef, undef],  
+[undef, 1, undef, undef, undef]]
+  Multiply by c, add down the column:  3*1=3,-6+3=-3
+  = [[3, 1, -6, 11, -6],  
+[undef, undef, 3, undef, undef],  
+[undef, 1, -3, undef, undef]]
+  Multiply by c, add down the column:  3*(-3)=-9,11+(-9)=2
+  = [[3, 1, -6, 11, -6],  
+[undef, undef, 3, -9, undef],  
+[undef, 1, -3, 2, undef]]
+  Multiply by c, add down the column:  3*2=6,-6+6=0
+  = [[3, 1, -6, 11, -6],  
+[undef, undef, 3, -9, 6],  
+[undef, 1, -3, 2, 0]]
+  Bottom row: the quotient, then the remainder:  (x^3-6*x^2+11*x-6)/(x-3)=x^2-3*x+2
+  The remainder is 0: the divisor is a factor:  x^3-6*x^2+11*x-6=(x-3)*(x^2-3*x+2)
+   FlowCE answer: x^2-3*x+2
+== propfrac((2x^3-3x^2-3x+2)/(2x-1))   [ok, 12 steps]
+   method 2 of 3: synthetic division
+  Write c, where the divisor is 0:  2*x-1=0,x=1/2
+  = [[1/2, 2, -3, -3, 2],  
+[undef, undef, undef, undef, undef],  
+[undef, undef, undef, undef, undef]]
+  Bring down the first coefficient:  [[1/2, 2, -3, -3, 2],  
+[undef, undef, undef, undef, undef],  
+[undef, 2, undef, undef, undef]]
+  Multiply by c, add down the column:  (1/2)*2=1,-3+1=-2
+  = [[1/2, 2, -3, -3, 2],  
+[undef, undef, 1, undef, undef],  
+[undef, 2, -2, undef, undef]]
+  Multiply by c, add down the column:  (1/2)*(-2)=-1,-3+(-1)=-4
+  = [[1/2, 2, -3, -3, 2],  
+[undef, undef, 1, -1, undef],  
+[undef, 2, -2, -4, undef]]
+  Multiply by c, add down the column:  (1/2)*(-4)=-2,2+(-2)=0
+  = [[1/2, 2, -3, -3, 2],  
+[undef, undef, 1, -1, -2],  
+[undef, 2, -2, -4, 0]]
+  Bottom row: the quotient, then the remainder:  (2*x^3-3*x^2-3*x+2)/(x-1/2)=2*x^2-2*x-4
+  Divide the quotient by the x coefficient:  (2*x^2-2*x-4)/2=x^2-x-2
+  The remainder is 0: the divisor is a factor:  2*x^3-3*x^2-3*x+2=(2*x-1)*(x^2-x-2)
+   FlowCE answer: x^2-x-2
+== propfrac((x^4-5x^2+4)/(x+1))   [ok, 13 steps]
+   method 2 of 3: synthetic division
+  Write c, where the divisor is 0:  x+1=0,x=-1
+  = [[-1, 1, 0, -5, 0, 4],  
+[undef, undef, undef, undef, undef, undef],  
+[undef, undef, undef, undef, undef, undef]]
+  Bring down the first coefficient:  [[-1, 1, 0, -5, 0, 4],  
+[undef, undef, undef, undef, undef, undef],  
+[undef, 1, undef, undef, undef, undef]]
+  Multiply by c, add down the column:  (-1)*1=-1,0+(-1)=-1
+  = [[-1, 1, 0, -5, 0, 4],  
+[undef, undef, -1, undef, undef, undef],  
+[undef, 1, -1, undef, undef, undef]]
+  Multiply by c, add down the column:  (-1)*(-1)=1,-5+1=-4
+  = [[-1, 1, 0, -5, 0, 4],  
+[undef, undef, -1, 1, undef, undef],  
+[undef, 1, -1, -4, undef, undef]]
+  Multiply by c, add down the column:  (-1)*(-4)=4,0+4=4
+  = [[-1, 1, 0, -5, 0, 4],  
+[undef, undef, -1, 1, 4, undef],  
+[undef, 1, -1, -4, 4, undef]]
+  Multiply by c, add down the column:  (-1)*4=-4,4+(-4)=0
+  = [[-1, 1, 0, -5, 0, 4],  
+[undef, undef, -1, 1, 4, -4],  
+[undef, 1, -1, -4, 4, 0]]
+  Bottom row: the quotient, then the remainder:  (x^4-5*x^2+4)/(x+1)=x^3-x^2-4*x+4
+  The remainder is 0: the divisor is a factor:  x^4-5*x^2+4=(x+1)*(x^3-x^2-4*x+4)
+   FlowCE answer: x^3-x^2-4*x+4
+== propfrac((x^3+1)/(x^2-1))   [ok, 4 steps]
+   method 2 of 2: long division
+  Divide the leading terms:  (x^3)/(x^2)=x
+  Multiply back and subtract:  (x^3+1)-x*(x^2-1)=x+1
+  The remainder's degree is lower: done:  x+1
+  Check: divisor times quotient, plus remainder:  x^3+1=(x^2-1)*(x)+x+1
+   FlowCE answer: x+1/(x-1)
+== propfrac((x^4-1)/(x^2+1))   [ok, 5 steps]
+   method 2 of 2: long division
+  Divide the leading terms:  (x^4)/(x^2)=x^2
+  Multiply back and subtract:  (x^4-1)-x^2*(x^2+1)=-x^2-1
+  Divide the leading terms:  (-x^2)/(x^2)=-1
+  Multiply back and subtract:  (-x^2-1)-(-1)*(x^2+1)=0
+  Check: divisor times quotient, plus remainder:  x^4-1=(x^2+1)*(x^2-1)
+   FlowCE answer: x^2-1
+== propfrac((2x^3+3x^2-5x+6)/(x^2+1))   [ok, 6 steps]
+  Divide the leading terms:  (2*x^3)/(x^2)=2*x
+  Multiply back and subtract:  (2*x^3+3*x^2-5*x+6)-2*x*(x^2+1)=3*x^2-7*x+6
+  Divide the leading terms:  (3*x^2)/(x^2)=3
+  Multiply back and subtract:  (3*x^2-7*x+6)-3*(x^2+1)=-7*x+3
+  The remainder's degree is lower: done:  -7*x+3
+  Check: divisor times quotient, plus remainder:  2*x^3+3*x^2-5*x+6=(x^2+1)*(2*x+3)-7*x+3
+   FlowCE answer: 2*x+3+(3-7*x)/(x^2+1)
+== quo(2x^3+3x^2-5x+6,x^2+1)   [ok, 6 steps]
+  Divide the leading terms:  (2*x^3)/(x^2)=2*x
+  Multiply back and subtract:  (2*x^3+3*x^2-5*x+6)-2*x*(x^2+1)=3*x^2-7*x+6
+  Divide the leading terms:  (3*x^2)/(x^2)=3
+  Multiply back and subtract:  (3*x^2-7*x+6)-3*(x^2+1)=-7*x+3
+  The remainder's degree is lower: done:  -7*x+3
+  Check: divisor times quotient, plus remainder:  2*x^3+3*x^2-5*x+6=(x^2+1)*(2*x+3)-7*x+3
+   FlowCE answer: 2*x+3
+== rem(x^4+x,x^2-x+1)   [ok, 5 steps]
+  Divide the leading terms:  (x^4)/(x^2)=x^2
+  Multiply back and subtract:  (x^4+x)-x^2*(x^2-x+1)=x^3-x^2+x
+  Divide the leading terms:  (x^3)/(x^2)=x
+  Multiply back and subtract:  (x^3-x^2+x)-x*(x^2-x+1)=0
+  Check: divisor times quotient, plus remainder:  x^4+x=(x^2-x+1)*(x^2+x)
+   FlowCE answer: 0
+== quorem(x^5-1,x^3-x)   [ok, 6 steps]
+  Divide the leading terms:  (x^5)/(x^3)=x^2
+  Multiply back and subtract:  (x^5-1)-x^2*(x^3-x)=x^3-1
+  Divide the leading terms:  (x^3)/(x^3)=1
+  Multiply back and subtract:  (x^3-1)-1*(x^3-x)=x-1
+  The remainder's degree is lower: done:  x-1
+  Check: divisor times quotient, plus remainder:  x^5-1=(x^3-x)*(x^2+1)+x-1
+   FlowCE answer: [x^2+1, x-1]
+== propfrac((x^4+2x^2+3)/(x^2+x+1))   [ok, 8 steps]
+  Divide the leading terms:  (x^4)/(x^2)=x^2
+  Multiply back and subtract:  (x^4+2*x^2+3)-x^2*(x^2+x+1)=-x^3+x^2+3
+  Divide the leading terms:  (-x^3)/(x^2)=-x
+  Multiply back and subtract:  (-x^3+x^2+3)-(-x)*(x^2+x+1)=2*x^2+x+3
+  Divide the leading terms:  (2*x^2)/(x^2)=2
+  Multiply back and subtract:  (2*x^2+x+3)-2*(x^2+x+1)=-x+1
+  The remainder's degree is lower: done:  -x+1
+  Check: divisor times quotient, plus remainder:  x^4+2*x^2+3=(x^2+x+1)*(x^2-x+2)-x+1
+   FlowCE answer: x^2-x+2+(1-x)/(x^2+x+1)
+== propfrac((x^11-3)/(x-1))   [ok, 27 steps]
+   method 2 of 2: synthetic division
+  Write c, where the divisor is 0:  x-1=0,x=1
+  = [[1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -3],  
+[undef, undef, undef, undef, undef, undef, undef, undef, undef, undef, undef, undef, undef],  
+[undef, undef, undef, undef, undef, undef, undef, undef, undef, undef, undef, undef, undef]]
+  Bring down the first coefficient:  [[1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -3],  
+[undef, undef, undef, undef, undef, undef, undef, undef, undef, undef, undef, undef, undef],  
+[undef, 1, undef, undef, undef, undef, undef, undef, undef, undef, undef, undef, undef]]
+  Multiply by c, add down the column:  1*1=1,0+1=1
+  = [[1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -3],  
+[undef, undef, 1, undef, undef, undef, undef, undef, undef, undef, undef, undef, undef],  
+[undef, 1, 1, undef, undef, undef, undef, undef, undef, undef, undef, undef, undef]]
+  Multiply by c, add down the column:  1*1=1,0+1=1
+  = [[1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -3],  
+[undef, undef, 1, 1, undef, undef, undef, undef, undef, undef, undef, undef, undef],  
+[undef, 1, 1, 1, undef, undef, undef, undef, undef, undef, undef, undef, undef]]
+  Multiply by c, add down the column:  1*1=1,0+1=1
+  = [[1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -3],  
+[undef, undef, 1, 1, 1, undef, undef, undef, undef, undef, undef, undef, undef],  
+[undef, 1, 1, 1, 1, undef, undef, undef, undef, undef, undef, undef, undef]]
+  Multiply by c, add down the column:  1*1=1,0+1=1
+  = [[1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -3],  
+[undef, undef, 1, 1, 1, 1, undef, undef, undef, undef, undef, undef, undef],  
+[undef, 1, 1, 1, 1, 1, undef, undef, undef, undef, undef, undef, undef]]
+  Multiply by c, add down the column:  1*1=1,0+1=1
+  = [[1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -3],  
+[undef, undef, 1, 1, 1, 1, 1, undef, undef, undef, undef, undef, undef],  
+[undef, 1, 1, 1, 1, 1, 1, undef, undef, undef, undef, undef, undef]]
+  Multiply by c, add down the column:  1*1=1,0+1=1
+  = [[1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -3],  
+[undef, undef, 1, 1, 1, 1, 1, 1, undef, undef, undef, undef, undef],  
+[undef, 1, 1, 1, 1, 1, 1, 1, undef, undef, undef, undef, undef]]
+  Multiply by c, add down the column:  1*1=1,0+1=1
+  = [[1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -3],  
+[undef, undef, 1, 1, 1, 1, 1, 1, 1, undef, undef, undef, undef],  
+[undef, 1, 1, 1, 1, 1, 1, 1, 1, undef, undef, undef, undef]]
+  Multiply by c, add down the column:  1*1=1,0+1=1
+  = [[1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -3],  
+[undef, undef, 1, 1, 1, 1, 1, 1, 1, 1, undef, undef, undef],  
+[undef, 1, 1, 1, 1, 1, 1, 1, 1, 1, undef, undef, undef]]
+  Multiply by c, add down the column:  1*1=1,0+1=1
+  = [[1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -3],  
+[undef, undef, 1, 1, 1, 1, 1, 1, 1, 1, 1, undef, undef],  
+[undef, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, undef, undef]]
+  Multiply by c, add down the column:  1*1=1,0+1=1
+  = [[1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -3],  
+[undef, undef, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, undef],  
+[undef, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, undef]]
+  Multiply by c, add down the column:  1*1=1,-3+1=-2
+  = [[1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -3],  
+[undef, undef, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],  
+[undef, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, -2]]
+  Bottom row: the quotient, then the remainder:  (x^11-3)/(x-1)=x^10+x^9+x^8+x^7+x^6+x^5+x^4+x^3+x^2+x+1-2/(x-1)
+  Check: divisor times quotient, plus remainder:  x^11-3=(x-1)*(x^10+x^9+x^8+x^7+x^6+x^5+x^4+x^3+x^2+x+1)-2
+   FlowCE answer: x^10+x^9+x^8+x^7+x^6+x^5+x^4+x^3+x^2+x+1-2/(x-1)
+== propfrac((x^12-3)/(x-1))   [ok, 26 steps]
+  Divide the leading terms:  (x^12)/(x)=x^11
+  Multiply back and subtract:  (x^12-3)-x^11*(x-1)=x^11-3
+  Divide the leading terms:  (x^11)/(x)=x^10
+  Multiply back and subtract:  (x^11-3)-x^10*(x-1)=x^10-3
+  Divide the leading terms:  (x^10)/(x)=x^9
+  Multiply back and subtract:  (x^10-3)-x^9*(x-1)=x^9-3
+  Divide the leading terms:  (x^9)/(x)=x^8
+  Multiply back and subtract:  (x^9-3)-x^8*(x-1)=x^8-3
+  Divide the leading terms:  (x^8)/(x)=x^7
+  Multiply back and subtract:  (x^8-3)-x^7*(x-1)=x^7-3
+  Divide the leading terms:  (x^7)/(x)=x^6
+  Multiply back and subtract:  (x^7-3)-x^6*(x-1)=x^6-3
+  Divide the leading terms:  (x^6)/(x)=x^5
+  Multiply back and subtract:  (x^6-3)-x^5*(x-1)=x^5-3
+  Divide the leading terms:  (x^5)/(x)=x^4
+  Multiply back and subtract:  (x^5-3)-x^4*(x-1)=x^4-3
+  Divide the leading terms:  (x^4)/(x)=x^3
+  Multiply back and subtract:  (x^4-3)-x^3*(x-1)=x^3-3
+  Divide the leading terms:  (x^3)/(x)=x^2
+  Multiply back and subtract:  (x^3-3)-x^2*(x-1)=x^2-3
+  Divide the leading terms:  (x^2)/(x)=x
+  Multiply back and subtract:  (x^2-3)-x*(x-1)=x-3
+  Divide the leading terms:  (x)/(x)=1
+  Multiply back and subtract:  (x-3)-1*(x-1)=-2
+  The remainder's degree is lower: done:  -2
+  Check: divisor times quotient, plus remainder:  x^12-3=(x-1)*(x^11+x^10+x^9+x^8+x^7+x^6+x^5+x^4+x^3+x^2+x+1)-2
+   FlowCE answer: x^11+x^10+x^9+x^8+x^7+x^6+x^5+x^4+x^3+x^2+x+1-2/(x-1)
+== quo(x^12-2,x-1)   [ok, 26 steps]
+  Divide the leading terms:  (x^12)/(x)=x^11
+  Multiply back and subtract:  (x^12-2)-x^11*(x-1)=x^11-2
+  Divide the leading terms:  (x^11)/(x)=x^10
+  Multiply back and subtract:  (x^11-2)-x^10*(x-1)=x^10-2
+  Divide the leading terms:  (x^10)/(x)=x^9
+  Multiply back and subtract:  (x^10-2)-x^9*(x-1)=x^9-2
+  Divide the leading terms:  (x^9)/(x)=x^8
+  Multiply back and subtract:  (x^9-2)-x^8*(x-1)=x^8-2
+  Divide the leading terms:  (x^8)/(x)=x^7
+  Multiply back and subtract:  (x^8-2)-x^7*(x-1)=x^7-2
+  Divide the leading terms:  (x^7)/(x)=x^6
+  Multiply back and subtract:  (x^7-2)-x^6*(x-1)=x^6-2
+  Divide the leading terms:  (x^6)/(x)=x^5
+  Multiply back and subtract:  (x^6-2)-x^5*(x-1)=x^5-2
+  Divide the leading terms:  (x^5)/(x)=x^4
+  Multiply back and subtract:  (x^5-2)-x^4*(x-1)=x^4-2
+  Divide the leading terms:  (x^4)/(x)=x^3
+  Multiply back and subtract:  (x^4-2)-x^3*(x-1)=x^3-2
+  Divide the leading terms:  (x^3)/(x)=x^2
+  Multiply back and subtract:  (x^3-2)-x^2*(x-1)=x^2-2
+  Divide the leading terms:  (x^2)/(x)=x
+  Multiply back and subtract:  (x^2-2)-x*(x-1)=x-2
+  Divide the leading terms:  (x)/(x)=1
+  Multiply back and subtract:  (x-2)-1*(x-1)=-1
+  The remainder's degree is lower: done:  -1
+  Check: divisor times quotient, plus remainder:  x^12-2=(x-1)*(x^11+x^10+x^9+x^8+x^7+x^6+x^5+x^4+x^3+x^2+x+1)-1
+   FlowCE answer: x^11+x^10+x^9+x^8+x^7+x^6+x^5+x^4+x^3+x^2+x+1
+== quo(x^11-2,x+1)   [ok, 27 steps]
+   method 2 of 2: synthetic division
+  Write c, where the divisor is 0:  x+1=0,x=-1
+  = [[-1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -2],  
+[undef, undef, undef, undef, undef, undef, undef, undef, undef, undef, undef, undef, undef],  
+[undef, undef, undef, undef, undef, undef, undef, undef, undef, undef, undef, undef, undef]]
+  Bring down the first coefficient:  [[-1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -2],  
+[undef, undef, undef, undef, undef, undef, undef, undef, undef, undef, undef, undef, undef],  
+[undef, 1, undef, undef, undef, undef, undef, undef, undef, undef, undef, undef, undef]]
+  Multiply by c, add down the column:  (-1)*1=-1,0+(-1)=-1
+  = [[-1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -2],  
+[undef, undef, -1, undef, undef, undef, undef, undef, undef, undef, undef, undef, undef],  
+[undef, 1, -1, undef, undef, undef, undef, undef, undef, undef, undef, undef, undef]]
+  Multiply by c, add down the column:  (-1)*(-1)=1,0+1=1
+  = [[-1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -2],  
+[undef, undef, -1, 1, undef, undef, undef, undef, undef, undef, undef, undef, undef],  
+[undef, 1, -1, 1, undef, undef, undef, undef, undef, undef, undef, undef, undef]]
+  Multiply by c, add down the column:  (-1)*1=-1,0+(-1)=-1
+  = [[-1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -2],  
+[undef, undef, -1, 1, -1, undef, undef, undef, undef, undef, undef, undef, undef],  
+[undef, 1, -1, 1, -1, undef, undef, undef, undef, undef, undef, undef, undef]]
+  Multiply by c, add down the column:  (-1)*(-1)=1,0+1=1
+  = [[-1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -2],  
+[undef, undef, -1, 1, -1, 1, undef, undef, undef, undef, undef, undef, undef],  
+[undef, 1, -1, 1, -1, 1, undef, undef, undef, undef, undef, undef, undef]]
+  Multiply by c, add down the column:  (-1)*1=-1,0+(-1)=-1
+  = [[-1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -2],  
+[undef, undef, -1, 1, -1, 1, -1, undef, undef, undef, undef, undef, undef],  
+[undef, 1, -1, 1, -1, 1, -1, undef, undef, undef, undef, undef, undef]]
+  Multiply by c, add down the column:  (-1)*(-1)=1,0+1=1
+  = [[-1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -2],  
+[undef, undef, -1, 1, -1, 1, -1, 1, undef, undef, undef, undef, undef],  
+[undef, 1, -1, 1, -1, 1, -1, 1, undef, undef, undef, undef, undef]]
+  Multiply by c, add down the column:  (-1)*1=-1,0+(-1)=-1
+  = [[-1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -2],  
+[undef, undef, -1, 1, -1, 1, -1, 1, -1, undef, undef, undef, undef],  
+[undef, 1, -1, 1, -1, 1, -1, 1, -1, undef, undef, undef, undef]]
+  Multiply by c, add down the column:  (-1)*(-1)=1,0+1=1
+  = [[-1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -2],  
+[undef, undef, -1, 1, -1, 1, -1, 1, -1, 1, undef, undef, undef],  
+[undef, 1, -1, 1, -1, 1, -1, 1, -1, 1, undef, undef, undef]]
+  Multiply by c, add down the column:  (-1)*1=-1,0+(-1)=-1
+  = [[-1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -2],  
+[undef, undef, -1, 1, -1, 1, -1, 1, -1, 1, -1, undef, undef],  
+[undef, 1, -1, 1, -1, 1, -1, 1, -1, 1, -1, undef, undef]]
+  Multiply by c, add down the column:  (-1)*(-1)=1,0+1=1
+  = [[-1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -2],  
+[undef, undef, -1, 1, -1, 1, -1, 1, -1, 1, -1, 1, undef],  
+[undef, 1, -1, 1, -1, 1, -1, 1, -1, 1, -1, 1, undef]]
+  Multiply by c, add down the column:  (-1)*1=-1,-2+(-1)=-3
+  = [[-1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -2],  
+[undef, undef, -1, 1, -1, 1, -1, 1, -1, 1, -1, 1, -1],  
+[undef, 1, -1, 1, -1, 1, -1, 1, -1, 1, -1, 1, -3]]
+  Bottom row: the quotient, then the remainder:  (x^11-2)/(x+1)=x^10-x^9+x^8-x^7+x^6-x^5+x^4-x^3+x^2-x+1-3/(x+1)
+  Check: divisor times quotient, plus remainder:  x^11-2=(x+1)*(x^10-x^9+x^8-x^7+x^6-x^5+x^4-x^3+x^2-x+1)-3
+   FlowCE answer: x^10-x^9+x^8-x^7+x^6-x^5+x^4-x^3+x^2-x+1
